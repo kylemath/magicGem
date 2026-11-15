@@ -58,6 +58,23 @@ Bernard Fr{\'e}nicle~de Bessy.
   Messieurs de l'Acad{\'e}mie Royale des Sciences}. Imprimerie Royale, Paris,
   1693.
 
+\bibitem{hoover2026classical}
+Benjamin Hoover, Hugh Blayney, and James C.~R. Whittington.
+\newblock Classical energies learn to reason $1{,}000\times$ faster than looped
+  models.
+\newblock {\em arXiv preprint arXiv:2611.17309}, 2026.
+
+\bibitem{hopfield2008searching}
+John~J. Hopfield.
+\newblock Searching for memories, {S}udoku, implicit check bits, and the
+  iterative use of not-always-correct rapid neural computation.
+\newblock {\em Neural Computation}, 20(5):1119--1164, 2008.
+
+\bibitem{hopfield1985neural}
+John~J. Hopfield and David~W. Tank.
+\newblock ``{N}eural'' computation of decisions in optimization problems.
+\newblock {\em Biological Cybernetics}, 52(3):141--152, 1985.
+
 \bibitem{kawasaki1966diffusion}
 Kyozi Kawasaki.
 \newblock Diffusion constants near the critical point for time-dependent

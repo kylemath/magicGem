@@ -774,6 +774,61 @@ def verify_section4_swap_landscape() -> dict:
         f"Greedy 2+(2,2) ground-state E=0={greedy2_plus_lp22_success}/{n_trials_4} ({100*greedy2_plus_lp22_success/n_trials_4:.2f}%)"
     )
 
+    # 3. CRAM Pairwise Potts Expansion vs. Lifted 0/1 Line-Tuple Conflict-Graph Coloring Duality (n = 3..8)
+    expected_T_n = {3: 8, 4: 86, 5: 1394, 6: 32134, 7: 957332, 8: 35154340}
+    lifted_conflict_graph = {}
+    for n_cg in range(3, 9):
+        N_cg = n_cg * n_cg
+        M_cg = n_cg * (N_cg + 1) // 2
+        dp = [[0] * (M_cg + 1) for _ in range(n_cg + 1)]
+        dp[0][0] = 1
+        for val in range(1, N_cg + 1):
+            for k in range(n_cg, 0, -1):
+                for s in range(M_cg, val - 1, -1):
+                    dp[k][s] += dp[k - 1][s - val]
+        T_n = dp[n_cg][M_cg]
+        assert T_n == expected_T_n[n_cg], f"Unexpected T_{n_cg}: {T_n} vs {expected_T_n[n_cg]}"
+        C_n = T_n * math.factorial(n_cg)
+        lifted_conflict_graph[f"n{n_cg}"] = {
+            "n": n_cg,
+            "magic_sum": M_cg,
+            "cell_colors_N": N_cg,
+            "unordered_magic_tuples_T_n": T_n,
+            "ordered_line_colors_C_n": C_n,
+            "pairwise_table_entries_C_n_sq": C_n * C_n,
+        }
+
+    # Verify exact 1-to-1 bijection at n=3 between 0/1 conflict-free 48-colorings of K_8 and the 8 Lo Shu squares:
+    lines_3_idx = [
+        (0, 1, 2), (3, 4, 5), (6, 7, 8),
+        (0, 3, 6), (1, 4, 7), (2, 5, 8),
+        (0, 4, 8), (2, 4, 6),
+    ]
+    magic_triples_ordered_3 = {
+        t for t in itertools.permutations(range(1, 10), 3) if sum(t) == 15
+    }
+    assert len(magic_triples_ordered_3) == 48
+    valid_k8_colorings = 0
+    for r0 in magic_triples_ordered_3:
+        s0 = set(r0)
+        for r1 in magic_triples_ordered_3:
+            if s0 & set(r1):
+                continue
+            s01 = s0 | set(r1)
+            for r2 in magic_triples_ordered_3:
+                if s01 & set(r2):
+                    continue
+                grid = r0 + r1 + r2
+                if all(tuple(grid[i] for i in ln) in magic_triples_ordered_3 for ln in lines_3_idx[3:]):
+                    valid_k8_colorings += 1
+    assert valid_k8_colorings == 8, f"Expected 8 valid K_8 colorings, got {valid_k8_colorings}"
+    lifted_conflict_graph["n3"]["valid_k8_proper_colorings"] = valid_k8_colorings
+    print(
+        f"  Lifted 0/1 Conflict-Graph Palette C_n = n! T_n (n=3..8): "
+        + ", ".join(f"n={k}: C_{k}={lifted_conflict_graph[f'n{k}']['ordered_line_colors_C_n']:,}" for k in range(3, 9))
+        + f" (n=3 K_8 proper colorings={valid_k8_colorings})"
+    )
+
     return {
         "n3_exhaustive": {
             "total_states": len(all_perms),
@@ -807,6 +862,7 @@ def verify_section4_swap_landscape() -> dict:
             "greedy_2_plus_lp22_magic_pct": round(100.0 * greedy2_plus_lp22_success / n_trials_4, 2),
             "terminal_H_histogram": {str(k): int(v) for k, v in sorted(Counter(greedy2_terminal_H).items())[:25]},
         },
+        "cram_conflict_graph_duality": lifted_conflict_graph,
     }
 
 

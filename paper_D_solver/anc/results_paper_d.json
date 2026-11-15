@@ -10293,6 +10293,57 @@
         "100": 1,
         "112": 1
       }
+    },
+    "cram_conflict_graph_duality": {
+      "n3": {
+        "n": 3,
+        "magic_sum": 15,
+        "cell_colors_N": 9,
+        "unordered_magic_tuples_T_n": 8,
+        "ordered_line_colors_C_n": 48,
+        "pairwise_table_entries_C_n_sq": 2304,
+        "valid_k8_proper_colorings": 8
+      },
+      "n4": {
+        "n": 4,
+        "magic_sum": 34,
+        "cell_colors_N": 16,
+        "unordered_magic_tuples_T_n": 86,
+        "ordered_line_colors_C_n": 2064,
+        "pairwise_table_entries_C_n_sq": 4260096
+      },
+      "n5": {
+        "n": 5,
+        "magic_sum": 65,
+        "cell_colors_N": 25,
+        "unordered_magic_tuples_T_n": 1394,
+        "ordered_line_colors_C_n": 167280,
+        "pairwise_table_entries_C_n_sq": 27982598400
+      },
+      "n6": {
+        "n": 6,
+        "magic_sum": 111,
+        "cell_colors_N": 36,
+        "unordered_magic_tuples_T_n": 32134,
+        "ordered_line_colors_C_n": 23136480,
+        "pairwise_table_entries_C_n_sq": 535296706790400
+      },
+      "n7": {
+        "n": 7,
+        "magic_sum": 175,
+        "cell_colors_N": 49,
+        "unordered_magic_tuples_T_n": 957332,
+        "ordered_line_colors_C_n": 4824953280,
+        "pairwise_table_entries_C_n_sq": 23280174154182758400
+      },
+      "n8": {
+        "n": 8,
+        "magic_sum": 260,
+        "cell_colors_N": 64,
+        "unordered_magic_tuples_T_n": 35154340,
+        "ordered_line_colors_C_n": 1417422988800,
+        "pairwise_table_entries_C_n_sq": 2009087929178724925440000
+      }
     }
   },
   "section5_bubble_trinity": {
@@ -10644,7 +10695,7 @@
         "mean_descents": 5.1,
         "mean_pair_evaluations": 182,
         "mean_restarts": 0.0,
-        "mean_ms": 0.09
+        "mean_ms": 0.1
       },
       "n4": {
         "n": 4,
@@ -10660,7 +10711,7 @@
         "mean_descents": 52.9,
         "mean_pair_evaluations": 6349,
         "mean_restarts": 0.7,
-        "mean_ms": 4.8
+        "mean_ms": 5.27
       },
       "n5": {
         "n": 5,
@@ -10676,7 +10727,7 @@
         "mean_descents": 466.6,
         "mean_pair_evaluations": 139986,
         "mean_restarts": 8.03,
-        "mean_ms": 104.39
+        "mean_ms": 115.56
       },
       "n6": {
         "n": 6,
@@ -10692,7 +10743,7 @@
         "mean_descents": 439.6,
         "mean_pair_evaluations": 276942,
         "mean_restarts": 7.16,
-        "mean_ms": 185.24
+        "mean_ms": 200.02
       },
       "n7": {
         "n": 7,
@@ -10708,7 +10759,7 @@
         "mean_descents": 299.3,
         "mean_pair_evaluations": 352024,
         "mean_restarts": 4.58,
-        "mean_ms": 207.17
+        "mean_ms": 227.67
       },
       "n8": {
         "n": 8,
@@ -10724,7 +10775,7 @@
         "mean_descents": 335.3,
         "mean_pair_evaluations": 675945,
         "mean_restarts": 5.0,
-        "mean_ms": 366.51
+        "mean_ms": 400.63
       }
     }
   }
