@@ -81,8 +81,8 @@ total & 11\,910\,864 & 2\,611\,472 & 117\,104 & 14\,639\,440 \\
 \label{tab:L4}
 \end{table}
 
-Exactly two or three rows with sum $34$ are impossible in $L_4$: the row deviations satisfy $\sum_i\rho_i=0$ and $\sum_ii\rho_i=0$, which cannot hold with exactly one or two nonzero $\rho_i$; the same holds for columns.
-Thus $7040/14{,}639{,}440\approx0.048\%$ of $L_4$ is magic, and $9{,}637{,}312$ members ($66\%$) have no row or column with sum $34$, among them the arrangement of \Cref{rem:four_term_insufficient}.
+Having exactly two or three balanced rows is impossible inside $L_4$, because the row deviations satisfy two linear constraints that cannot hold with only one or two nonzero entries ($\sum_i\rho_i=0$ and $\sum_ii\rho_i=0$), and the same holds for columns.
+Consequently, magic squares make up a tiny fraction of $L_4$ ($7{,}040/14{,}639{,}440\approx0.048\%$), whereas two-thirds of its members have no balanced row or column at all ($9{,}637{,}312$ arrangements, or $66\%$, including the example of \Cref{rem:four_term_insufficient}).
 
 \paragraph{A local-limit heuristic.}
 Under a uniformly random arrangement the vector $(U_1,\dots,U_4)$ has mean vector $\mu_U$ equal to the target vector and covariance matrix $\Sigma_U$ given by \eqref{eq:ww_identity}: $U_1,U_2$ are uncorrelated with each other and with the diagonal sums, which have correlation $-1/(n-1)$ for even $n$ and $0$ for odd $n$.
@@ -93,9 +93,9 @@ Because $\Sigma_U$ is asymptotically block-diagonal, its determinant scales as
 \det(\Sigma_U)^{1/2}\sim\Var(U_1)\Var(U_3)\sim\Bigl(\frac{n^8}{144}\Bigr)\Bigl(\frac{n^5}{12}\Bigr)=\frac{n^{13}}{1728},
 \label{eq:det_sigma_scaling}
 \end{equation}
-so a Gaussian local limit gives the heuristic estimate $|L_n|\approx N!\,(2\pi)^{-2}\det(\Sigma_U)^{-1/2}\asymp N!\,n^{-13}$.
-For $n=3$ the estimate is $13.6$, yielding the explicit ratio $8/13.6\approx0.59$ (against $|L_4|/(1.82\times10^7)\approx0.80$ at $n=4$); for the two-condition classes the ratios at $n=3,4$ are $0.59,0.91$ (first moments) and $1.10,0.96$ (diagonals).
-For $n=5,6$ Monte Carlo ($10^{10}$ and $2\times10^{10}$ samples, $328$ and $62$ members of $L_n$) gives $|L_5|\approx5.1\times10^{17}$ ($\pm6\%$) and $|L_6|\approx1.2\times10^{33}$ ($\pm13\%$), ratios $0.76$ and $0.78$ to the estimate.
+so a Gaussian local limit yields the heuristic estimate $|L_n|\approx N!\,(2\pi)^{-2}\det(\Sigma_U)^{-1/2}\asymp N!\,n^{-13}$.
+This heuristic tracks the exact counts closely at small orders (giving $13.6$ vs.\ $8$, ratio $0.59$, at $n=3$, and $1.82\times10^7$ vs.\ $|L_4|$, ratio $0.80$, at $n=4$; for the two-condition classes the corresponding ratios at $n=3,4$ are $0.59$ and $0.91$ for first moments, and $1.10$ and $0.96$ for diagonals).
+Large-scale Monte Carlo sampling at orders $5$ and $6$ shows the same stability ($10^{10}$ and $2\times10^{10}$ samples yielding $328$ and $62$ hits, giving $|L_5|\approx5.1\times10^{17}\ (\pm6\%)$ and $|L_6|\approx1.2\times10^{33}\ (\pm13\%)$, with ratios $0.76$ and $0.78$ to the heuristic).
 Local limit theorems for permutation statistics of this kind are studied in \cite{kuperberg2017probabilistic,eberhard2019additive}, and related counts of matrices with prescribed margins in \cite{canfield2010asymptotic}.
 
 \subsection{Single swaps}
@@ -114,5 +114,5 @@ For a magic square $S$, $N^2\Efull(S^{ab})=d^2\lambda(a,b)\ge2$, so no two magic
 The smallest increase $g_{\min}(S)=\min_{a\ne b}d^2\lambda(a,b)$ satisfies $2\le g_{\min}(S)\le6$: the value $2$ occurs if and only if two consecutive values lie in a common row or column and off both diagonals, and consecutive values give at most $6$.
 \end{remark}
 
-Call $S$ a local minimum with respect to transpositions if no transposition lowers the energy.
-For $n=3$ the local minima of $\Efull$ are the eight magic squares and eight non-magic arrangements with $N^2\Efull=2$, all strict; $\Efour$ has $344$ local minima, of which $336$ are non-magic, and only $72$ of them ($64$ non-magic) are strict.
+Call an arrangement a local minimum with respect to transpositions if no single swap lowers its energy.
+At order $3$, the full energy has only sixteen local minima—the eight magic squares and eight non-magic arrangements at the smallest possible positive energy—all of them strict ($N^2\Efull=2$), whereas the four-term energy has $344$ local minima, most of which are non-magic and non-strict ($336$ non-magic; only $72$ strict, including $64$ non-magic).

@@ -1,8 +1,8 @@
 \section{The energy of a random arrangement}
 \label{sec:random_energy}
 
-Whereas Section~\ref{sec:theory} investigated how far up the axial moment hierarchy $\langle x^m,z\rangle=\langle y^m,z\rangle=0$ one must ascend before the permutation constraint forces all line sums to balance, the remainder of this paper examines the lowest-degree moments under a complementary, statistical perspective.
-Specifically, Sections~\ref{sec:random_energy} and~\ref{sec:computations} focus on the first-degree axial moments ($m=1$) combined with the two main diagonals via the four-term energy $\Efour$, alongside Loly's second-degree ($m=2$) moment-of-inertia functional $\langle x^2+y^2,z\rangle$.
+Whereas Section~\ref{sec:theory} investigated how far up the axial moment hierarchy one must ascend before the permutation constraint forces all line sums to balance, the remainder of this paper examines the lowest-degree moments from a complementary statistical perspective.
+Specifically, Sections~\ref{sec:random_energy} and~\ref{sec:computations} focus on the four-term energy—combining the first-degree axial moments with the two main diagonals ($\Efour$)—alongside Loly's second-degree moment-of-inertia functional ($\langle x^2+y^2,z\rangle$).
 By analysing these low-degree observables over uniformly random arrangements, we obtain exact null moments, asymptotic distribution laws, and geometric estimates for the density of nearly balanced squares.
 
 This section specialises classical results on permutation statistics.
@@ -63,7 +63,7 @@ By \eqref{eq:loly_identity}, $I(S)-\frac{n^2(n^4-1)}{12}=N\,T_{x^2+y^2}$, so \Cr
 Since $x^2$ depends only on the column and $y^2$ only on the row, $\widetilde{x^2}\perp\widetilde{y^2}$, so $\|\widetilde{x^2+y^2}\|^2=2\bigl(\langle x^4,\mathbf 1\rangle-\langle x^2,\mathbf 1\rangle^2\bigr)$ with $\langle x^2,\mathbf 1\rangle=\frac{n^2-1}{12}$ and $\langle x^4,\mathbf 1\rangle=\frac{(n^2-1)(3n^2-7)}{240}$, which gives $\frac{(n^2-1)(n^2-4)}{90}$.
 \end{proof}
 
-For $n=3$, $\Var(I)=30$ and $I$ takes $29$ values from $46$ to $74$; for $n=4$, $\Var(I)=2176/3$ and $\Pr(I=340)=13049/450450\approx0.029$.
+At small orders, the distribution of Loly's invariant is discrete and concentrated around its null mean (for $n=3$, $\Var(I)=30$ across $29$ values from $46$ to $74$; for $n=4$, $\Var(I)=2176/3$ with $\Pr(I=340)=13049/450450\approx0.029$).
 
 \subsection{Variances}
 \label{sec:random_var}
@@ -120,7 +120,7 @@ Substituting $N=n^2$ and the explicit trace invariants \eqref{eq:inv_low}--\eqre
 \end{proof}
 
 
-At $n=3$ the formulas give $\Var(\Efour)=1532/2187$ and $\Var(\Efull)=398/2187$, the values obtained by enumerating all $9!$ arrangements.
+At order $3$, these closed forms match the exact values obtained by enumerating all $9!$ arrangements ($\Var(\Efour)=1532/2187$ and $\Var(\Efull)=398/2187$).
 
 \subsection{Limit law}
 
@@ -149,8 +149,8 @@ Because $\alpha^{\mathsf T}C_n\alpha\to\|\alpha\|_2^2$, Slutsky's theorem implie
 In $\Efour=\tau_1^2(W_{n,1}^2+W_{n,2}^2)+\tau_3^2(W_{n,3}^2+W_{n,4}^2)$ (with $\tau_1=\tau_2$ and $\tau_3=\tau_4$), the diagonal weights satisfy $\tau_3^2/\tau_1^2=12/(n^2(n+1))\to0$; by the continuous mapping theorem, $\Efour/(2\tau_1^2)\to\frac12\chi^2_2=\mathrm{Exp}(1)$, and since $\E[\Efour]/(2\tau_1^2)\to1$, \eqref{eq:low_limit} follows. The continuous mapping theorem similarly establishes the joint limit distribution for the scaled energies $(N^3\Efour(Z_\pi), N^3\Efull(Z_\pi))$.
 \end{proof}
 
-The diagonal terms are thus negligible in the limit: their share $\tau_3^2/(\tau_1^2+\tau_3^2)=12/(n^3+n^2+12)$ of $\E[\Efour]$ is $0.25$, $0.074$ and $0.020$ at $n=3,5,8$, and the same argument shows that $\langle x,z\rangle^2+\langle y,z\rangle^2$, divided by its mean, has the same limit $\mathrm{Exp}(1)$.
-The diagonals matter in the exact moments and in \Cref{sec:lowmode_n4}.
+The diagonal terms therefore become negligible in the large-$n$ limit: their share of the expected four-term energy drops rapidly with order ($\tau_3^2/(\tau_1^2+\tau_3^2)=12/(n^3+n^2+12)$, equal to $0.25$, $0.074$, and $0.020$ at $n=3,5,8$), and the same argument shows that the normalised first-moment energy alone converges to the same standard exponential law ($(\langle x,z\rangle^2+\langle y,z\rangle^2)/\E[\langle x,z\rangle^2+\langle y,z\rangle^2]\xrightarrow{d}\mathrm{Exp}(1)$).
+Nevertheless, the diagonals play an essential role in the exact finite-$n$ moments and in the small-order zero sets of \Cref{sec:lowmode_n4}.
 
 \begin{remark}[The $\chi^2$-mixture approximation at finite $n$]
 \label{rem:gauss_mixture}
