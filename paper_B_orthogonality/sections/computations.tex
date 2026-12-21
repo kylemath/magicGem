@@ -6,7 +6,7 @@ All counts below were computed in exact integer arithmetic; the methods are desc
 \subsection{The classes \texorpdfstring{$L_3$}{L3} and \texorpdfstring{$L_4$}{L4}}
 \label{sec:lowmode_n4}
 
-Let $L_n$ be the class of arrangements whose first moments vanish and whose diagonal sums equal $M(n)$, i.e.\ the arrangements with $\Efour=0$: $\langle x,z\rangle=\langle y,z\rangle=0$ and both diagonal sums equal to $M(n)$.
+To measure directly how far the bottom of the axial moment filtration lies from exact balance, let $L_n = \mathcal{Z}_1(n)\cap\{\delta_{\mathrm m}=\delta_{\mathrm a}=0\} = \{\Efour=0\}$ be the class of arrangements whose first moments vanish and whose diagonal sums equal $M(n)$ ($\langle x,z\rangle=\langle y,z\rangle=0$ and both diagonal sums equal to $M(n)$).
 With cells indexed by $(i,j)$, these are the conditions $U_1=U_2=\frac{n-1}2\cdot\frac{N(N+1)}2$ and $U_3=U_4=M(n)$ on the sums
 $U_1=\sum_{i,j}j\,s_{ij}$, $U_2=\sum_{i,j}i\,s_{ij}$, $U_3=\sum_is_{ii}$, $U_4=\sum_is_{i,n-1-i}$, which are additive over cells.
 
@@ -83,6 +83,7 @@ total & 11\,910\,864 & 2\,611\,472 & 117\,104 & 14\,639\,440 \\
 
 Having exactly two or three balanced rows is impossible inside $L_4$, because the row deviations satisfy two linear constraints that cannot hold with only one or two nonzero entries ($\sum_i\rho_i=0$ and $\sum_ii\rho_i=0$), and the same holds for columns.
 Consequently, magic squares make up a tiny fraction of $L_4$ ($7{,}040/14{,}639{,}440\approx0.048\%$), whereas two-thirds of its members have no balanced row or column at all ($9{,}637{,}312$ arrangements, or $66\%$, including the example of \Cref{rem:four_term_insufficient}).
+Contrasting $n=3$ and $n=4$ thus highlights why higher levels of the filtration become essential: at order $3$, intersecting $\mathcal{Z}_1(3)$ with the two diagonals already forces exact magicness ($|L_3|=8$), whereas at order $4$, $L_4$ is more than two thousand times larger than the set of magic squares.
 
 \paragraph{A local-limit heuristic.}
 Under a uniformly random arrangement the vector $(U_1,\dots,U_4)$ has mean vector $\mu_U$ equal to the target vector and covariance matrix $\Sigma_U$ given by \eqref{eq:ww_identity}: $U_1,U_2$ are uncorrelated with each other and with the diagonal sums, which have correlation $-1/(n-1)$ for even $n$ and $0$ for odd $n$.

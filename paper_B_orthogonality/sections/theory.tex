@@ -78,12 +78,16 @@ The energy $\Efour$ of \eqref{eq:Elow} combines the degree-$1$ conditions with t
 \label{sec:kstar}
 
 By \Cref{prop:hierarchy}, for real-valued $f$ the degree-$k$ conditions force equal row and column sums exactly when $k\ge n-1$.
-For arrangements the deviations are integers of bounded size, and the threshold drops.
+For arrangements of order $n$, let $\mathcal{Z}_k(n)$ denote the set of arrangements satisfying the degree-$k$ conditions. This gives a nested filtration
+\[
+S_{n^2}\ \supseteq\ \mathcal{Z}_1(n)\ \supseteq\ \mathcal{Z}_2(n)\ \supseteq\ \cdots\ \supseteq\ \mathcal{Z}_{n-1}(n)\ =\ \{\text{semi-magic squares of order }n\}.
+\]
+Because the deviations of an arrangement are integers of bounded size, the filtration collapses strictly before $n-1$ once $n$ is large enough.
 
 \begin{definition}
 \label{def:kstar}
-For $n\ge3$, $k^*(n)$ is the least $k\ge1$ such that every arrangement of order $n$ satisfying the degree-$k$ conditions is semi-magic.
-A \emph{witness} for $k^*(n)\ge K$ is an arrangement that satisfies the degree-$(K-1)$ conditions and is not semi-magic.
+For $n\ge3$, the \emph{permutation threshold} $k^*(n)$ is the least $k\ge1$ such that $\mathcal{Z}_k(n)=\mathcal{Z}_{n-1}(n)$, i.e.\ every arrangement of order $n$ satisfying the degree-$k$ conditions is semi-magic.
+A \emph{witness} for $k^*(n)\ge K$ is an arrangement in $\mathcal{Z}_{K-1}(n)$ that is not semi-magic.
 \end{definition}
 
 By \Cref{prop:hierarchy}(b), $k^*(n)\le n-1$.

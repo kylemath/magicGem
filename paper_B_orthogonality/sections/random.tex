@@ -1,9 +1,9 @@
 \section{The energy of a random arrangement}
 \label{sec:random_energy}
 
-Whereas Section~\ref{sec:theory} investigated how far up the axial moment hierarchy one must ascend before the permutation constraint forces all line sums to balance, the remainder of this paper examines the lowest-degree moments from a complementary statistical perspective.
-Specifically, Sections~\ref{sec:random_energy} and~\ref{sec:computations} focus on the four-term energy—combining the first-degree axial moments with the two main diagonals ($\Efour$)—alongside Loly's second-degree moment-of-inertia functional ($\langle x^2+y^2,z\rangle$).
-By analysing these low-degree observables over uniformly random arrangements, we obtain exact null moments, asymptotic distribution laws, and geometric estimates for the density of nearly balanced squares.
+Whereas Section~\ref{sec:theory} determined how far up the axial moment filtration one must ascend before $\mathcal{Z}_k(n)$ collapses to the semi-magic squares, the remainder of this paper examines the opposite end of the filtration from a probabilistic and enumerative perspective.
+Specifically, Sections~\ref{sec:random_energy} and~\ref{sec:computations} contrast the lowest level of the filtration—captured by the four-term energy $\Efour$, which combines the first-degree axial moments with the two main diagonals—against the full line-sum energy $\Efull$ (which projects onto the entire $2n$-dimensional line space $W$) and Loly's second-degree moment-of-inertia functional ($\langle x^2+y^2,z\rangle$).
+By analysing these observables over uniformly random arrangements, we obtain exact null moments, quantify how strongly permutation coupling separates the full line-sum constraints from the $k=1$ relaxation, and establish asymptotic distribution laws and local-limit estimates for the density of nearly balanced squares.
 
 This section specialises classical results on permutation statistics.
 The energies are quadratic forms $z^{\mathsf T}Az$ in a random permutation $z$ of fixed values, i.e.\ quadratic assignment statistics, a form that goes back to Daniels's generalised correlation coefficient \cite{daniels1944}; Bloemena \cite{bloemena1964} proved asymptotic normality for the number of edges of a graph joining randomly sampled points, and Mantel \cite{mantel1967} and Hubert \cite{hubert1987assignment} give the general mean and variance.
@@ -162,6 +162,7 @@ It has the exact mean but variance $2\sum_jw_j^2$, and by \Cref{thm:var_closed} 
 The $\chi^2$-mixture variance is $2\tr\bigl((\sigma_n^2\Gamma)^2\bigr)=N^2(N+1)^2\tr(A^2)/72$.
 In \eqref{eq:var_identity} the coefficient of $\tr(A^2)$ is this value times $1-(4N+6)/(5N(N+1))=1-4/(5n^2)+O(n^{-4})$, while the $(\tr A)^2$ and $\sum_aA_{aa}^2$ terms are negative—reflecting the negative fourth-cumulant correlations induced by sampling the permutation entries without replacement.
 For $\Efull$ these two negative terms produce the leading variance deficit $-4/(5n)-6/(5n)=-2/n$; for $\Efour$ all three terms contribute only at order $n^{-2}$ ($-4/5$, $-4/5$, $-42/25$, total $-82/25$).
+This $O(n^{-1})$ versus $O(n^{-2})$ contrast quantifies a structural difference between the two ends of the filtration: imposing all $2n$ line-sum constraints simultaneously ($\Efull$) induces far stronger finite-$n$ negative permutation coupling than the four-dimensional $k=1$ relaxation ($\Efour$).
 For $\Efull$ the number of statistics grows with $n$ and \Cref{cor:random_energy_clt} does not apply.
 The approximation is poor for small $n$: at $n=3$ the $\chi^2$-mixture standard deviation of $\Efull$ is about twice the exact one (\Cref{tab:random_energy}).
 \end{remark}
