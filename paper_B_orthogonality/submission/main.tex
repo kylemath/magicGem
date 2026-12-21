@@ -6,7 +6,6 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{graphicx}
-\graphicspath{{figures/}{./}}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage[hypertexnames=false,hidelinks,pdfauthor={Kyle Elliott Mathewson},pdftitle={Moments of Magic Squares: Line-Sum Conditions, a Permutation Threshold, and Random Energies}]{hyperref}
@@ -139,7 +138,7 @@
 \maketitle
 
 \begin{abstract}
-Every semi-magic square of order $n$ satisfies the axial moment identities $\sum_{i,j}s_{ij}j^m=\sum_{i,j}s_{ij}i^m=M(n)\sum_jj^m$ for all $m\ge1$, where $M(n)=n(n^2+1)/2$. For real matrices the converse requires $1\le m\le n-1$, whereas for arrangements of $\{1,\dots,n^2\}$ fewer moments suffice once $n\ge14$. We define the \emph{permutation threshold} $k^*(n)$ as the least $k$ such that every arrangement satisfying these identities for $1\le m\le k$ is semi-magic. In terms of the column-sum deviations $\gamma_j$, the degree-$k$ conditions state that $\sum_j\gamma_jt^j$ is divisible by $(t-1)^{k+1}$, linking $k^*(n)$ to the Prouhet--Tarry--Escott problem. While Schur's bound on real zeros gives $k^*(n)\le\sqrt{2(n-1)\log(n^4/4)}$, we prove the converse realisability bound $k^*(n)\ge(\sqrt2-o(1))\sqrt n$ (and $k^*(n)\ge(\sqrt6-o(1))\sqrt n$ when $4\mid n$) by perturbing semi-magic squares with complementary row pairs via horizontal swaps. We also show that $k^*(n)=n-1$ for $3\le n\le13$, $k^*(n)=n-2$ for $14\le n\le17$, and $k^*(n)\le n-3$ for $n\ge18$, and determine $k^*(n)$ for $18\le n\le40$ with computer assistance. Finally, at the $k=1$ level of the hierarchy, we specialise the Mantel--Hubert quadratic assignment variance formula to obtain exact means, variances, and limit laws under a uniform random arrangement for the full line-sum energy $\Efull$, for the four-term energy $\Efour$ combining the first moments and the two diagonals, and for Loly's moment of inertia, and find that $|L_4|=14{,}639{,}440$ arrangements of order $4$ satisfy $\Efour=0$.
+Every semi-magic square of order $n$ satisfies the axial moment identities $\sum_{i,j}s_{ij}j^m=\sum_{i,j}s_{ij}i^m=M(n)\sum_jj^m$ for all $m\ge1$, where $M(n)=n(n^2+1)/2$. For real matrices the converse requires $1\le m\le n-1$, whereas for arrangements of $\{1,\dots,n^2\}$ fewer moments suffice once $n\ge14$. We define the \emph{permutation threshold} $k^*(n)$ as the least $k$ such that every arrangement satisfying these identities for $1\le m\le k$ is semi-magic. In terms of the column-sum deviations $\gamma_j$, the degree-$k$ conditions state that $\sum_j\gamma_jt^j$ is divisible by $(t-1)^{k+1}$, linking $k^*(n)$ to the Prouhet--Tarry--Escott problem. While Schur's bound on real zeros gives $k^*(n)\le\sqrt{2(n-1)\log(n^4/4)}$, we prove the converse realisability bound $k^*(n)\ge(\sqrt2-o(1))\sqrt n$, and $k^*(n)\ge(\sqrt{12}-o(1))\sqrt n$ when $4\mid n$, by perturbing semi-magic squares with complementary row pairs via horizontal swaps and a pigeonhole argument on the binomial moments; $\sqrt{12}$ is the limit of the pigeonhole principle even for unrestricted integer vectors, so for $4\mid n$ realisability costs nothing at this order. We also show that $k^*(n)=n-1$ for $3\le n\le13$, $k^*(n)=n-2$ for $14\le n\le17$, and $k^*(n)\le n-3$ for $n\ge18$, and determine $k^*(n)$ for $18\le n\le40$ with computer assistance. Finally, at the $k=1$ level of the hierarchy, we specialise the Mantel--Hubert quadratic assignment variance formula to obtain exact means, variances, and limit laws under a uniform random arrangement for the full line-sum energy $\Efull$, for the four-term energy $\Efour$ combining the first moments and the two diagonals, and for Loly's moment of inertia, and find that $|L_4|=14{,}639{,}440$ arrangements of order $4$ satisfy $\Efour=0$.
 
 \medskip
 \noindent\textbf{Keywords:} magic squares; Prouhet--Tarry--Escott problem; integer polynomials; permutation threshold; permutation statistics; combinatorial central limit theorem; quadratic assignment
@@ -177,13 +176,13 @@ Our main result is the lower bound in \Cref{thm:perm_threshold}(b); together wit
 \[
 (\sqrt2-o(1))\sqrt n\ \le\ k^*(n)\ \le\ \sqrt{2(n-1)\log(n^4/4)}\ \le\ 2\sqrt2\,\sqrt{n\log n},
 \]
-with $\sqrt6$ in place of $\sqrt2$ when $4\mid n$.
+with $\sqrt{12}$ in place of $\sqrt2$ when $4\mid n$ (\Cref{prop:chain}); $\sqrt{12}$ is the constant that the pigeonhole principle gives for arbitrary integer vectors in $\Lambda_{n,k}$ (\Cref{sec:kstar_upper}), so for $4\mid n$ the requirement that $\gamma$ come from an arrangement costs nothing at this level.
 We also prove $k^*(n)=n-1$ for $3\le n\le13$, $k^*(n)=n-2$ for $14\le n\le17$ and $k^*(n)\le n-3$ for all $n\ge18$, with short proofs in which the lower bounds rest on explicit witness arrangements (printed in Appendix~\ref{sec:app_witnesses} for $n\le13$), and, separately and with computer assistance, we determine $k^*(n)$ for $18\le n\le40$ (\Cref{tab:kstar}).
 
 The upper bound does not use that $\gamma$ comes from an arrangement, only that it is a nonzero integer vector with $\|\gamma\|_1\le n^4/4$.
 For such vectors it is Schur's bound on the number of real zeros \cite{schur1933,erdosturan1950}; the same order follows from Mignotte's lower bound for the height of an integer polynomial with a zero of high order at $1$ \cite{mignotte1982,amoroso1995} and from \cite[Thm.~2.1]{BEK1999}.
 It is below $n-1$ from $n=24$ on and improves on $k^*(n)\le n-3$ from $n=30$ on.
-In the other direction, Amoroso's upper bound \cite[Thm.~2]{amoroso1995}, obtained from the Bombieri--Vaaler form of Siegel's lemma \cite{bombieri1987low}, gives, for large $n$, such vectors with a zero of order $(\sqrt{24}-o(1))\sqrt n$ at $1$, and between the orders $\sqrt{24n}$ and $\sqrt{8n\log n}$ lies the known gap, by a factor of order $\sqrt{\log n}$, between the constructions and the bounds for integer polynomials with a zero of prescribed order at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995,BEK1999}.
+In the other direction, the pigeonhole principle unconditionally gives such vectors with a zero of order $(\sqrt{12}-o(1))\sqrt n$ at $1$ (and Amoroso's upper bound \cite[Thm.~2]{amoroso1995}, as stated via the Bombieri--Vaaler form of Siegel's lemma \cite{bombieri1987low}, improves the constant to $\sqrt{24}$; see \Cref{sec:kstar_upper}), and between the orders $\sqrt n$ and $\sqrt{n\log n}$ lies the known gap, by a factor of order $\sqrt{\log n}$, between the constructions and the bounds for integer polynomials with a zero of prescribed order at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995,BEK1999}.
 The new ingredient is the realisability direction behind the lower bound: integer vectors of this kind must be column-deviation vectors of arrangements whose row sums all equal $M(n)$.
 We obtain them from semi-magic squares with many pairs of complementary rows, in which swaps realise prescribed column deviations, combined with the pigeonhole principle.
 Whether $k^*(n)$ grows like $\sqrt n$ or like $\sqrt{n\log n}$ remains open, and the computed values for $14\le n\le100$ (exact for $n\le40$, upper bounds beyond) do not decide it (\Cref{fig:kstar}).
@@ -489,7 +488,7 @@ The question is therefore how large $k$ can be for vectors that are column-devia
 \leavevmode
 \begin{enumerate}
 \item[(a)] For all $n\ge3$, $\displaystyle k^{*}(n)\le\Bigl\lfloor\sqrt{2(n-1)\log(n^{4}/4)}\Bigr\rfloor\le 2\sqrt2\,\sqrt{n\log n}$.
-\item[(b)] $\displaystyle\liminf_{n\to\infty}\frac{k^{*}(n)}{\sqrt n}\ge\sqrt2$, and $\displaystyle\liminf_{n\to\infty,\ 4\mid n}\frac{k^{*}(n)}{\sqrt n}\ge\sqrt6$.
+\item[(b)] $\displaystyle\liminf_{n\to\infty}\frac{k^{*}(n)}{\sqrt n}\ge\sqrt2$, and $\displaystyle\liminf_{n\to\infty,\ 4\mid n}\frac{k^{*}(n)}{\sqrt n}\ge\sqrt{12}$.
 \item[(c)] $k^{*}(n)=n-1$ for $3\le n\le13$, $k^{*}(n)=n-2$ for $14\le n\le17$, and $k^{*}(n)\le n-3$ for every $n\ge18$.
 \item[(d)] \textup{(Computer-assisted.)} For $18\le n\le40$, $k^*(n)$ is the value given in \Cref{tab:kstar}.
 \end{enumerate}
@@ -544,11 +543,11 @@ The second inequality follows from $(n-1)\log(n^4/4)<4n\log n$.
 \end{proof}
 
 \Cref{lem:schur} uses only that $\gamma$ is a nonzero integer vector with $\|\gamma\|_1\le n^4/4$, and \Cref{lem:col_feasible} does not restrict the order of vanishing much further.
-By Amoroso's upper bound \cite[Thm.~2]{amoroso1995}, obtained from the Bombieri--Vaaler form of Siegel's lemma \cite{bombieri1987low}, as $D,K\to\infty$ with $K/D\to0$ and $K\sqrt{\log D/D}\to\infty$ there are nonzero integer polynomials of degree less than $D$ with a zero of order $K$ at $1$ whose coefficients are at most $\exp\bigl((\frac14+o(1))\frac{K^2}D\log\frac DK\bigr)$ in absolute value.\footnote{Amoroso \cite[Thm.~2]{amoroso1995} obtains the constant $\frac14$ in the exponent $\exp\bigl((\frac14+o(1))\frac{K^2}D\log\frac DK\bigr)$ by forcing the polynomial to vanish at cyclotomic points of small degree. However, the auxiliary construction in his proof operates in the asymptotic regime $\sqrt{D\log D}/K\to0$, which does not hold at the critical scaling $K\asymp\sqrt D$ where $\sqrt{D\log D}/K\asymp\sqrt{\log D}\to\infty$. While Amoroso's result motivates the potential order $\sqrt{24n}$, applying Dirichlet's box principle directly to $\Lambda_{n,k}$ unconditionally establishes the $(\sqrt{12}-o(1))\sqrt n$ bound of \Cref{thm:perm_threshold}(b) without relying on cyclotomic vanishing or on \cite{amoroso1995}.}
-For $D=n$ and $K=\lfloor\alpha\sqrt n\rfloor$ with $\alpha<\sqrt{24}$ this is $n^{\alpha^2/8+o(1)}<n^3/4$ for large $n$; then $\|\gamma\|_1\le n^4/4$, and $|\sum_{j\in J}\gamma_j|\le pn^3/4\le pn(N-pn)/2$ for $|J|=p\le n/2$, and also for $p>n/2$ since $\sum_j\gamma_j=0$.
-So for large $n$ the lattice $\Lambda_{n,k}$ with $k=(\sqrt{24}-o(1))\sqrt n$ contains nonzero vectors satisfying \eqref{eq:col_feasible}, and an upper bound for $k^*(n)$ below this order must use more than \Cref{lem:col_feasible}.
-The pigeonhole principle alone, as in the proof of (b) below, gives the constant $\sqrt{12}$ in place of $\sqrt{24}$.
-Between $\sqrt{24n}$ and \Cref{lem:schur} lies the gap, by a factor of order $\log(D/K)$ in the height, between the known lower and upper bounds for the least height of an integer polynomial of degree less than $D$ with a zero of order $K$ at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995}; for coefficients in $\{-1,0,1\}$ the analogous gap is between the orders $\sqrt{n/\log n}$ and $\sqrt n$, and closing it ``looks quite difficult'' \cite[Sect.~2]{BEK1999}.
+By Amoroso's upper bound \cite[Thm.~2]{amoroso1995}, obtained from the Bombieri--Vaaler form of Siegel's lemma \cite{bombieri1987low}, as $D,K\to\infty$ with $K/D\to0$ and $K\sqrt{\log D/D}\to\infty$ there are nonzero integer polynomials of degree less than $D$ with a zero of order $K$ at $1$ whose coefficients are at most $\exp\bigl((\frac14+o(1))\frac{K^2}D\log\frac DK\bigr)$ in absolute value.\footnote{Amoroso \cite[Thm.~2]{amoroso1995} obtains the constant $\frac14$ in the exponent $\exp\bigl((\frac14+o(1))\frac{K^2}D\log\frac DK\bigr)$ by forcing the polynomial to vanish at cyclotomic points of small degree. However, the auxiliary construction in his proof operates in the asymptotic regime $\sqrt{D\log D}/K\to0$, which does not hold at the critical scaling $K\asymp\sqrt D$ where $\sqrt{D\log D}/K\asymp\sqrt{\log D}\to\infty$. While Amoroso's result motivates the potential order $\sqrt{24n}$, applying Dirichlet's box principle directly to $\Lambda_{n,k}$ unconditionally gives vectors with a zero of order $(\sqrt{12}-o(1))\sqrt n$ in a box of side $n^{3-\varepsilon}$, which is the order realised for $4\mid n$ by \Cref{prop:chain}, without relying on cyclotomic vanishing or on \cite{amoroso1995}.}
+Taken as stated, for $D=n$ and $K=\lfloor\alpha\sqrt n\rfloor$ with $\alpha<\sqrt{24}$ this gives coefficient bound $n^{\alpha^2/8+o(1)}<n^3/4$ for large $n$; then $\|\gamma\|_1\le n^4/4$, and $|\sum_{j\in J}\gamma_j|\le pn^3/4\le pn(N-pn)/2$ for $|J|=p\le n/2$, and also for $p>n/2$ since $\sum_j\gamma_j=0$, which would yield nonzero vectors in $\Lambda_{n,k}$ satisfying \eqref{eq:col_feasible} up to $k=(\sqrt{24}-o(1))\sqrt n$.
+Unconditionally, the pigeonhole principle alone gives the constant $\sqrt{12}$: for every $\varepsilon>0$ and $k=\lfloor\alpha\sqrt n\rfloor$ with $\alpha^2/4<3-\varepsilon$, the box $\{|\gamma_j|\le n^{3-\varepsilon}\}$ contains $n^{(3-\varepsilon+o(1))n}$ integer vectors, while the $k+1$ moments $\sum_j\gamma_j\binom js$ ($0\le s\le k$) take at most $n^{(1/4+o(1))k^2}=n^{(\alpha^2/4+o(1))n}$ joint values, so two vectors with equal moments differ by a nonzero vector of $\Lambda_{n,k}$ in the box $\{|\gamma_j|\le 2n^{3-\varepsilon}\}$, which satisfies \eqref{eq:col_feasible} for large $n$.
+Thus an upper bound for $k^*(n)$ below $(\sqrt{12}-o(1))\sqrt n$ (or $(\sqrt{24}-o(1))\sqrt n$ under Amoroso's theorem as stated) must use more than \Cref{lem:col_feasible}; and for $4\mid n$ this unconditional $\sqrt{12}$ count is attained by the realisable vectors of \Cref{prop:chain}.
+Between the order $\sqrt n$ (with constant $\sqrt{12}$ unconditionally, or $\sqrt{24}$ under \cite[Thm.~2]{amoroso1995} as stated) and \Cref{lem:schur} lies the gap, by a factor of order $\log(D/K)$ in the height, between the known lower and upper bounds for the least height of an integer polynomial of degree less than $D$ with a zero of order $K$ at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995}; for coefficients in $\{-1,0,1\}$ the analogous gap is between the orders $\sqrt{n/\log n}$ and $\sqrt n$, and closing it ``looks quite difficult'' \cite[Sect.~2]{BEK1999}.
 Arguments that use integrality only through the size of one coefficient cannot close it: rescaled, \cite[Thm.~2.3]{BEK1999} gives real polynomials of degree $n$ with constant coefficient $1$ and all coefficients at most $H\ge1$ in absolute value that have a zero of order at least $\min\{\frac16\sqrt{n(1+\log H)}-1,n\}$ at $1$; see \cite[Thms.~2.1 and 2.2]{erdelyi2016} for explicit constants in the $\ell^p$ normalisations.
 
 \subsection{Proof of the lower bound: complementary-row swaps and a pigeonhole collision}
@@ -684,15 +683,65 @@ The bound for the right side in the proof of \Cref{thm:perm_threshold}(b) uses o
 Since $\alpha^2/4<3/2$, \eqref{eq:box} holds for large $n$, and \Cref{prop:box} gives $k^*(n)\ge\lfloor\alpha\sqrt n\rfloor+1$.
 \end{proof}
 
-\Cref{prop:subset}(iii) is the second part of \Cref{thm:perm_threshold}(b).
+\Cref{prop:subset}(iii) already improves the constant for $4\mid n$ from $\sqrt2$ to $\sqrt6$.
 The proof of (i) uses only that $h$ is even, so it re-proves \Cref{lem:twin_squares}(1) for even $h$.
 For $h$ even, $|F_q|$ is at least $\binom{h+1}2+1$ for every $q$, against $\lceil h/2\rceil+1$ in the count used for the first part.
-The convergence is slow: with $|F_q|\ge\lceil r_q/2\rceil+1$, \eqref{eq:box} gives $k^*(n)\ge2$ at $n=14$ and $k^*(n)\ge7$ at $n=100$, and with the exact $|F_q|$ for the square of \Cref{prop:subset} it gives $k^*(40)\ge8$ and $k^*(100)\ge16$, against $k^*(40)=26$ and $k^*(100)\le45$ (\Cref{fig:kstar}).
-Thus
-\[
-(\sqrt6-o(1))\sqrt n\le k^*(n)\le2\sqrt2\,\sqrt{n\log n}\qquad(4\mid n),
-\]
-with $\sqrt2$ in place of $\sqrt6$ for general $n$.
+The convergence is slow: with $|F_q|\ge\lceil r_q/2\rceil+1$, \eqref{eq:box} gives $k^*(n)\ge2$ at $n=14$ and $k^*(n)\ge7$ at $n=100$, and with the exact $|F_q|$ for the square of \Cref{prop:subset} it gives $k^*(40)\ge8$ and $k^*(100)\ge16$, against $k^*(40)=26$ and $k^*(100)\le45$.
+Thus $(\sqrt6-o(1))\sqrt n\le k^*(n)$ for $4\mid n$ already from \Cref{prop:subset}; the interleaving below doubles the number of dipoles and improves the constant to $\sqrt{12}$, its limit for this method.
+
+\begin{proposition}[Interleaved dipoles]
+\label{prop:chain}
+Let $n=2h$ with $h\ge4$ even, $N=n^2$, and use the square $S$ of \Cref{prop:subset}(i) with each row $r<h$ shifted cyclically by $p=r\bmod 2$ columns, i.e.\ $s_{r,2q+p}=\frac12\bigl(N+1+\epsilon_q(4\theta+1)\bigr)$ and $s_{r,2q+p+1}=\frac12\bigl(N+1-\epsilon_q(4\theta+3)\bigr)$ with $\theta=qh+r$ and $\epsilon_q=(-1)^q$, column indices read modulo $n$, and $s_{h+r,j}=N+1-s_{r,j}$.
+\begin{enumerate}
+\item[(i)] $S$ is semi-magic and its rows $r$ and $h+r$ are complementary on all columns.
+\item[(ii)] For $0\le j\le n-2$ let $R_j=\{r<h:r\equiv j\pmod 2\}$, so $|R_j|=h/2$.
+For $j\ne j'$ in $\{0,\dots,n-2\}$ with $|j-j'|=1$ the sets $R_j,R_{j'}$ are disjoint, and for $|j-j'|\ge2$ the column pairs $\{j,j+1\},\{j',j'+1\}$ are disjoint.
+Let $F_j$ be the set of subset sums of $\{s_{r,j+1}-s_{r,j}:r\in R_j\}$ and $q=\lfloor j/2\rfloor$.  Then $|F_j|\ge qh^2/384$ for $1\le q<h$.
+\item[(iii)] $k^*(n)\ge(\sqrt{12}-o(1))\sqrt n$ as $n\to\infty$ with $4\mid n$.
+\end{enumerate}
+\end{proposition}
+
+The proof of (iii) uses the following version of \Cref{prop:box} in which the column pairs overlap, so that adjacent dipoles $e_j-e_{j+1}$ and $e_{j+1}-e_{j+2}$ draw on disjoint sets of rows.
+
+\begin{lemma}[Box principle for overlapping dipoles]
+\label{lem:box2}
+Let $S$ be a semi-magic square of order $n$ and $J\subseteq\{0,\dots,n-2\}$.
+For $j\in J$ let $r_j\ge1$ pairs of rows be complementary on the columns $j,j+1$, with all rows occurring in the pairs of $j$ and $j'$ distinct whenever $|j-j'|=1$ (and within one $j$), and let $F_j$ be the set of subset sums of the differences $s_{i,j+1}-s_{i,j}$ over the first rows $i$ of these pairs.
+If $K\ge2$ and
+\begin{equation}
+\prod_{j\in J}|F_j|\ >\ \prod_{s=0}^{K-2}\Bigl((N-1)\sum_{j\in J}r_j\binom js+1\Bigr),
+\label{eq:box2}
+\end{equation}
+then $k^*(n)\ge K$.
+\end{lemma}
+
+\begin{proof}
+As in \Cref{prop:box}, with $\zeta_j=g_j-g_j'$ now indexed by $j\in J$: two distinct $g\ne g'$ in $\prod_jF_j$ have equal binomial moments $\sum_jg_j\binom js$ ($0\le s\le K-2$) by the pigeonhole principle, since these moments lie in integer intervals of length at most $(N-1)\sum_jr_j\binom js$.
+Performing the exchanges of \Cref{lem:twin} in the first rows for $I_j\setminus I_j'$ and in the second rows for $I_j'\setminus I_j$ involves pairwise disjoint cells: cells of different dipoles $j,j'$ with $|j-j'|\ge2$ lie in different columns, and for $|j-j'|=1$ in different rows.
+The row sums stay $M(n)$, and $\gamma=\sum_{j\in J}\zeta_j(e_j-e_{j+1})$, that is $P_\gamma(t)=(1-t)\sum_j\zeta_jt^j$.
+Since $\sum_j\zeta_j\binom js=0$ for $s\le K-2$, \Cref{lem:poly_form} gives $(t-1)^{K-1}\mid\sum_j\zeta_jt^j$, hence $(t-1)^K\mid P_\gamma$, and $\gamma\ne0$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{prop:chain}]
+(i) Row $r$ consists of the $h$ pairs of entries in the columns $2q+p,2q+p+1$ (mod $n$), $q<h$, which run over all columns, and the entries of the pair $q$ add up to $N+1-\epsilon_q$; as in \Cref{prop:subset}(i), all values occur once, each row sum is $h(N+1)-\sum_q\epsilon_q=M(n)$ because $h$ is even, and every column sum is $\sum_{r<h}(s_{rj}+s_{h+r,j})=h(N+1)=M(n)$.
+
+(ii) The disjointness statements are immediate: $R_j$ consists of the rows of parity $j\bmod2$.
+For $j=2q+p$ and $r\in R_j$ the difference is $s_{r,j+1}-s_{r,j}=-2\epsilon_q(2qh+2r+1)$, so $|F_j|$ is the number of subset sums of $A=\{c+4u:0\le u<m\}$, where $m=h/2$, $r=p+2u$ and $c=2qh+2p+1>2qh$.
+The $\kappa$-element subsets of $\{0,\dots,m-1\}$ have as sums every integer of $[\binom\kappa2,\binom\kappa2+\kappa(m-\kappa)]$, so those of $A$ form a set $E_\kappa$ of $\kappa(m-\kappa)+1$ integers inside $[\kappa c+2\kappa(\kappa-1),\ \kappa c+2\kappa(\kappa-1)+4\kappa(m-\kappa)]$.
+Put $\lambda=\lceil h/(8q)\rceil$.
+If $\kappa'\ge\kappa+\lambda$ then $\min E_{\kappa'}\ge\kappa c+2\kappa(\kappa-1)+\lambda c>\kappa c+2\kappa(\kappa-1)+m^2\ge\max E_\kappa$, as $\lambda c>2qh\lambda\ge h^2/4=m^2\ge4\kappa(m-\kappa)$.
+Hence the sets $E_\kappa$ with $\kappa=\lceil m/4\rceil+i\lambda\le3m/4$ $(i\ge0)$ are pairwise disjoint, each has more than $\kappa(m-\kappa)\ge3m^2/16=3h^2/64$ elements, and there are more than $(2m-3)/(4\lambda)>\frac{2q(h-3)}{9h}$ of them (using $\lambda<9h/(8q)$ for $q<h$).
+Thus $|F_j|>\frac{3h^2}{64}\cdot\frac{2q(h-3)}{9h}=\frac{qh(h-3)}{96}\ge\frac{qh^2}{384}$ for $h\ge4$.
+
+(iii) Take $J=\{0,\dots,n-2\}$, associating to each $j\in J$ the $r_j=h/2$ complementary row pairs $\{(r,h+r):r\in R_j\}$; for $|j-j'|=1$, the disjointness of $R_j,R_{j'}\subset\{0,\dots,h-1\}$ implies that all rows occurring in the pairs of $j$ and $j'$ (both $r$ and $h+r$) are distinct. Fix $\alpha<\sqrt{12}$, $k=\lfloor\alpha\sqrt n\rfloor$, $K=k+1$.
+By (ii) each $q$ with $1\le q\le h-2$ occurs for two values of $j$ ($j=2q,2q+1$), while $|F_j|\ge1$ for $j\in\{0,1,n-2\}$ from the empty subset sum, so $\log\prod_{j\in J}|F_j|\ge2\sum_{q=1}^{h-2}\log\frac{qh^2}{384}=2\log\bigl((h-2)!\bigr)+4(h-2)\log h-O(h)=6h\log h-O(h)=3n\log n-O(n)$.
+On the right of \eqref{eq:box2}, $\sum_{j\in J}r_j\binom js\le n\binom n{s+1}$ and $N\le n^2$, exactly the estimate in the proof of the first part of \Cref{thm:perm_threshold}(b), so its logarithm is at most $\frac{\alpha^2}4n\log n+O(n)$.
+Since $\alpha^2/4<3$, \eqref{eq:box2} holds for large $n$, and \Cref{lem:box2} gives $k^*(n)\ge k+1$.
+\end{proof}
+
+\Cref{prop:chain}(iii) is the second part of \Cref{thm:perm_threshold}(b), and is the best that this scheme can give: the column deviations satisfy $|\gamma_j|\le n^3/2$, so at most $n^{(3+o(1))n}$ vectors are available, and the pigeonhole principle on the $k$ moment conditions needs $3>\alpha^2/4$, i.e.\ $\alpha^2<12$; so for $4\mid n$ the realisable vectors found here vanish at $1$ to as high an order as those that the box principle gives in $\Lambda_{n,k}$ without the realisability requirement.
+In the numerical range the improvement is moderate: with the exact $|F_j|$, \eqref{eq:box2} gives $k^*(n)\ge10,19,31,48$ at $n=40,100,200,400$, against $8,16$ at $n=40,100$ from \Cref{prop:subset}, and $\sqrt{12n}=21.9,34.6,49.0,69.3$ (\Cref{fig:kstar}; \texttt{anc/kstar\_chain.py}); the exact value at $n=40$ is $26$.
+For $n\not\equiv0\pmod 4$ we have not carried out the interleaving: the squares of \Cref{lem:twin_squares} have a different row structure, and the constant $\sqrt2$ of the first part of (b) is what we can prove there.
 
 \subsection{Exact values}
 \label{sec:kstar_exact}
@@ -752,7 +801,7 @@ $n^2(n-1)/2$ & 10584&11774&13050&14415&15872&17424&19074&20825&22680&24642&26714
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{fig_kstar.pdf}
-\caption{The permutation threshold. (a) Exact values of $k^*(n)$ for $3\le n\le40$ (dots), computer-assisted upper bounds $U(n)$ for $41\le n\le100$ (two independent implementations agree, not certified; open circles), the linear-algebra threshold $n-1$, the bound of \Cref{thm:perm_threshold}(a), the lower bounds given by \eqref{eq:box} with $|F_q|\ge\lceil r_q/2\rceil+1$ (open squares, shown where they give $K\ge2$) and for $4\mid n$ with the square of \Cref{prop:subset} (crosses), and $\sqrt{6n}$, the asymptotic order of (b) for $4\mid n$. (b) The same exact values and upper bounds divided by $\sqrt n$ and by $\sqrt{n\log n}$.}
+\caption{The permutation threshold. (a) Exact values of $k^*(n)$ for $3\le n\le40$ (dots), computer-assisted upper bounds $U(n)$ for $41\le n\le100$ (two independent implementations agree, not certified; open circles), the linear-algebra threshold $n-1$, the bound of \Cref{thm:perm_threshold}(a), the lower bounds given by \eqref{eq:box} with $|F_q|\ge\lceil r_q/2\rceil+1$ (open squares, shown where they give $K\ge2$) and for $4\mid n$ by \eqref{eq:box2} with the interleaved-dipole square of \Cref{prop:chain} (crosses), and $\sqrt{12n}$, the asymptotic order of \Cref{thm:perm_threshold}(b) for $4\mid n$. (b) The same exact values and upper bounds divided by $\sqrt n$ and by $\sqrt{n\log n}$.}
 \label{fig:kstar}
 \end{figure}
 
@@ -774,7 +823,7 @@ So $k^*(n)\ge U(n)$, i.e.\ $k^*(n)\ge26,27,27,27,28,28$, holds unconditionally f
 The hardest case was $n=42$, where the ball contains a single such vector up to sign, with slack $7$ in one instance of \eqref{eq:col_feasible} with $p=3$; it and one of the $50$ vectors for $n=46$ were realised only by a longer two-stage annealing.
 Beyond $n=40$ the values $U(n)$ are computer-assisted upper bounds for $k^*(n)$ (two independent implementations agree for every $n\le100$, but the values are labeled ``not certified'' in \Cref{fig:kstar} because the Fincke--Pohst tree visits up to millions of nodes, precluding an exportable lightweight certificate); for instance $k^*(50)\le30$, $k^*(80)\le39$ and $k^*(100)\le45$.
 In \Cref{fig:kstar}(b), $k^*(n)/\sqrt n$ (and $U(n)/\sqrt n$ beyond $n=40$) grows from $3.2$ at $n=14$ to $4.5$ at $n=100$, while the same values divided by $\sqrt{n\log n}$ stay between $2.06$ and $2.18$ for $20\le n\le100$.
-These data do not discriminate between the orders $\sqrt n$ and $\sqrt{n\log n}$: by \Cref{sec:kstar_upper}, the unconditional pigeonhole bound already gives $U(n)\ge(\sqrt{12}-o(1))\sqrt n\approx3.46\sqrt n$ (and Amoroso's bound gives $\sqrt{24}\approx4.90$), so a steady rise of $U(n)/\sqrt n$ across $n\le100$ is expected even if $U(n)$ is of order $\sqrt n$.
+These data do not discriminate between the orders $\sqrt n$ and $\sqrt{n\log n}$: by \Cref{sec:kstar_upper}, the unconditional pigeonhole bound already gives $U(n)\ge(\sqrt{12}-o(1))\sqrt n\approx3.46\sqrt n$ (and Amoroso's bound as stated gives $\sqrt{24}\approx4.90$), so a steady rise of $U(n)/\sqrt n$ across $n\le100$ is expected even if $U(n)$ is of order $\sqrt n$.
 
 
 \section{The energy of a random arrangement}
@@ -1101,15 +1150,15 @@ For $n=3$ the local minima of $\Efull$ are the eight magic squares and eight non
 \section{Open questions}
 \label{sec:discussion}
 
-The main results are the lower bounds $k^*(n)\ge(\sqrt2-o(1))\sqrt n$, and $k^*(n)\ge(\sqrt6-o(1))\sqrt n$ for $4\mid n$, for the permutation threshold, which together with Schur's bound give $(\sqrt2-o(1))\sqrt n\le k^*(n)\le2\sqrt2\,\sqrt{n\log n}$; the exact values for $n\le40$ (computer-assisted when $18\le n\le40$); and exact second moments of the line-sum energies of a random arrangement.
+The main results are the lower bounds $k^*(n)\ge(\sqrt2-o(1))\sqrt n$, and $k^*(n)\ge(\sqrt{12}-o(1))\sqrt n$ for $4\mid n$, for the permutation threshold, which together with Schur's bound give $(\sqrt2-o(1))\sqrt n\le k^*(n)\le2\sqrt2\,\sqrt{n\log n}$; the exact values for $n\le40$ (computer-assisted when $18\le n\le40$); and exact second moments of the line-sum energies of a random arrangement.
 The following questions remain.
 
 \begin{enumerate}\setlength\itemsep{2pt}
 \item \emph{The order of $k^*(n)$.} Is $k^*(n)$ of order $\sqrt n$ or of order $\sqrt{n\log n}$?
 The question has two parts.
-The upper bound uses only that $\gamma$ is a nonzero integer vector with $\|\gamma\|_1\le n^4/4$, and among the vectors satisfying \eqref{eq:col_feasible} there are, for large $n$, vectors vanishing to order $(\sqrt{24}-o(1))\sqrt n$ at $1$ (\Cref{sec:kstar_upper}); whether there are vectors of larger order, up to $\sqrt{n\log n}$, is the known logarithmic gap between the bounds for the least height of an integer polynomial with a zero of high order at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995}.
+The upper bound uses only that $\gamma$ is a nonzero integer vector with $\|\gamma\|_1\le n^4/4$, and among the vectors satisfying \eqref{eq:col_feasible} there are, for large $n$, vectors vanishing to order $(\sqrt{12}-o(1))\sqrt n$ unconditionally (and $(\sqrt{24}-o(1))\sqrt n$ under Amoroso's theorem as stated; \Cref{sec:kstar_upper}); whether there are vectors of larger order, up to $\sqrt{n\log n}$, is the known logarithmic gap between the bounds for the least height of an integer polynomial with a zero of high order at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995}.
 The part specific to arrangements is realisability: which vectors satisfying \eqref{eq:col_feasible} are column-deviation vectors.
-Our constructions realise vectors with a zero of order $(\sqrt2-o(1))\sqrt n$ at $1$, and $(\sqrt6-o(1))\sqrt n$ for $4\mid n$; \Cref{conj:lattice} asserts that realisability is no restriction at the threshold, so that $k^*(n)=U(n)$ and the question reduces to the lattice problem.
+Our constructions realise vectors with a zero of order $(\sqrt2-o(1))\sqrt n$ at $1$, and $(\sqrt{12}-o(1))\sqrt n$ for $4\mid n$, the order of the vectors that the pigeonhole principle produces in $\Lambda_{n,k}$ without any realisability requirement; \Cref{conj:lattice} asserts that realisability is no restriction at the threshold, so that $k^*(n)=U(n)$ and the question reduces to the lattice problem.
 \item \emph{The lattice threshold.} Prove \Cref{conj:lattice}, or find $n$ with $k^*(n)<U(n)$.  It holds for $n\le40$; for $41\le n\le46$ witnesses prove $k^*(n)\ge U(n)$, and equality holds if the uncertified values of $U(n)$ are correct.
 \item \emph{The size of $L_n$.} Is $|L_n|\sim N!\,(2\pi)^{-2}\det(\Sigma_U)^{-1/2}\,c_n$ with $c_n$ bounded away from $0$ and $\infty$, i.e.\ does a local limit theorem hold for the four statistics $(U_1,\dots,U_4)$ of \Cref{sec:lowmode_n4}?  The ratio $c_n$ is $0.59$, $0.80$ for $n=3,4$ and about $0.76$, $0.78$ for $n=5,6$.
 \item \emph{Other families.} The orthogonality formulation applies to pandiagonal and Franklin squares \cite{loly2007franklin}, with $W$ replaced by the span of the relevant line indicators.  The corresponding thresholds and random energies have not been worked out.
@@ -1127,264 +1176,8 @@ Our constructions realise vectors with a zero of order $(\sqrt2-o(1))\sqrt n$ at
 During the preparation of this work the author used Anthropic's Claude and Google's Gemini to assist with mathematical exploration, software implementation, and manuscript editing. After using these tools, the author reviewed and edited the content as needed, verified all proofs and exact computational certificates, and takes full responsibility for the content of the published article.
 
 
-\begin{thebibliography}{99}
-
-\bibitem{ahmed2003polyhedral}
-Maya~M. Ahmed, Jes{\'u}s~A. De~Loera, and Raymond Hemmecke.
-\newblock Polyhedral cones of magic cubes and squares.
-\newblock In {\em Discrete and Computational Geometry}, volume~25 of {\em
-  Algorithms and Combinatorics}, pages 25--41. Springer, 2003.
-
-\bibitem{allouche1999ubiquitous}
-Jean-Paul Allouche and Jeffrey Shallit.
-\newblock The ubiquitous {P}rouhet--{T}hue--{M}orse sequence.
-\newblock In {\em Sequences and Their Applications (Singapore, 1998)}, Springer
-  Ser. Discrete Math. Theor. Comput. Sci., pages 1--16. Springer, London, 1999.
-
-\bibitem{amoroso1995}
-Francesco Amoroso.
-\newblock Polynomials with prescribed vanishing at roots of unity.
-\newblock {\em Bollettino della Unione Matematica Italiana B (7)},
-  9(4):1021--1042, 1995.
-
-\bibitem{andrews1960magic}
-W.~S. Andrews.
-\newblock {\em Magic Squares and Cubes}.
-\newblock Dover Publications, 2nd edition, 1960.
-
-\bibitem{beck2010enumeration}
-Matthias Beck and Andrew van Herick.
-\newblock Enumeration of 4 $\times$ 4 magic squares.
-\newblock {\em Mathematics of Computation}, 80(273):617--621, 2011.
-
-\bibitem{beck2006insideout}
-Matthias Beck and Thomas Zaslavsky.
-\newblock Inside-out polytopes.
-\newblock {\em Advances in Mathematics}, 205(1):134--162, 2006.
-
-\bibitem{bloemena1964}
-A.~R. Bloemena.
-\newblock {\em Sampling from a Graph}, volume~2 of {\em Mathematical Centre
-  Tracts}.
-\newblock Mathematisch Centrum, Amsterdam, 1964.
-
-\bibitem{bolthausen1984}
-Erwin Bolthausen.
-\newblock An estimate of the remainder in a combinatorial central limit
-  theorem.
-\newblock {\em Zeitschrift f{\"u}r Wahrscheinlichkeitstheorie und Verwandte
-  Gebiete}, 66:379--386, 1984.
-
-\bibitem{bombieri1987low}
-E.~Bombieri and J.~D. Vaaler.
-\newblock Polynomials with low height and prescribed vanishing.
-\newblock In {\em Analytic Number Theory and Diophantine Problems (Stillwater,
-  1984)}, volume~70 of {\em Progress in Mathematics}, pages 53--73.
-  Birkh{\"a}user, Boston, 1987.
-
-\bibitem{borwein2002computational}
-Peter Borwein.
-\newblock {\em Computational Excursions in Analysis and Number Theory}.
-\newblock CMS Books in Mathematics. Springer, New York, 2002.
-
-\bibitem{BEK1999}
-Peter Borwein, Tam{\'a}s Erd{\'e}lyi, and G{\'e}za K{\'o}s.
-\newblock Littlewood-type problems on $[0,1]$.
-\newblock {\em Proceedings of the London Mathematical Society (3)},
-  79(1):22--46, 1999.
-
-\bibitem{borwein2000height}
-Peter Borwein and Michael~J. Mossinghoff.
-\newblock Polynomials with height 1 and prescribed vanishing at 1.
-\newblock {\em Experimental Mathematics}, 9(3):425--433, 2000.
-
-\bibitem{cameron2013signatura}
-Ian Cameron, Adam Rogers, and Peter~D. Loly.
-\newblock Signatura of magic and {L}atin integer squares: isentropic clans and
-  indexing.
-\newblock {\em Discussiones Mathematicae Probability and Statistics},
-  33(1-2):121--149, 2013.
-
-\bibitem{canfield2010asymptotic}
-E.~Rodney Canfield and Brendan~D. McKay.
-\newblock Asymptotic enumeration of integer matrices with large equal row and
-  column sums.
-\newblock {\em Combinatorica}, 30:655--680, 2010.
-
-\bibitem{daniels1944}
-H.~E. Daniels.
-\newblock The relation between measures of correlation in the universe of
-  sample permutations.
-\newblock {\em Biometrika}, 33(2):129--135, 1944.
-
-\bibitem{eberhard2019additive}
-Sean Eberhard, Freddie Manners, and Rudi Mrazovi{\'c}.
-\newblock Additive triples of bijections, or the toroidal semiqueens problem.
-\newblock {\em Journal of the European Mathematical Society}, 21:441--463,
-  2019.
-
-\bibitem{ehrhart1973magic}
-Eug{\`e}ne Ehrhart.
-\newblock Sur les carr{\'e}s magiques.
-\newblock {\em Comptes Rendus de l'Acad{\'e}mie des Sciences, S{\'e}rie A},
-  277:651--654, 1973.
-
-\bibitem{erdelyi2016}
-Tam{\'a}s Erd{\'e}lyi.
-\newblock Coppersmith--{R}ivlin type inequalities and the order of vanishing of
-  polynomials at 1.
-\newblock {\em Acta Arithmetica}, 172(3):271--284, 2016.
-
-\bibitem{erdosturan1950}
-P.~Erd{\H o}s and P.~Tur{\'a}n.
-\newblock On the distribution of roots of polynomials.
-\newblock {\em Annals of Mathematics (2)}, 51(1):105--119, 1950.
-
-\bibitem{frenicle1693}
-Bernard Fr{\'e}nicle~de Bessy.
-\newblock Des quarrez ou tables magiques.
-\newblock In {\em Divers ouvrages de math{\'e}matique et de physique, par
-  Messieurs de l'Acad{\'e}mie Royale des Sciences}, pages 423--483. Imprimerie
-  Royale, Paris, 1693.
-
-\bibitem{gardner1976}
-Martin Gardner.
-\newblock Mathematical games: A breakthrough in magic squares, and the first
-  perfect magic cube.
-\newblock {\em Scientific American}, 234(1):118--123, 1976.
-
-\bibitem{hoeffding1951}
-Wassily Hoeffding.
-\newblock A combinatorial central limit theorem.
-\newblock {\em Annals of Mathematical Statistics}, 22(4):558--566, 1951.
-
-\bibitem{hubert1987assignment}
-Lawrence Hubert.
-\newblock {\em Assignment Methods in Combinatorial Data Analysis}.
-\newblock Marcel Dekker, New York, 1987.
-
-\bibitem{imhof1961}
-J.~P. Imhof.
-\newblock Computing the distribution of quadratic forms in normal variables.
-\newblock {\em Biometrika}, 48(3/4):419--426, 1961.
-
-\bibitem{kuperberg2017probabilistic}
-Greg Kuperberg, Shachar Lovett, and Ron Peled.
-\newblock Probabilistic existence of regular combinatorial structures.
-\newblock {\em Geometric and Functional Analysis}, 27:919--972, 2017.
-
-\bibitem{loly2004invariance}
-Peter~D. Loly.
-\newblock The invariance of the moment of inertia of magic squares.
-\newblock {\em The Mathematical Gazette}, 88(511):151--153, 2004.
-\newblock Note 88.30.
-
-\bibitem{loly2007franklin}
-Peter~D. Loly.
-\newblock Franklin squares: A chapter in the scientific studies of magical
-  squares.
-\newblock {\em Complex Systems}, 17(2):143--161, 2007.
-
-\bibitem{loly2009spectra}
-Peter~D. Loly, Ian Cameron, Walter Trump, and Daniel Schindel.
-\newblock Magic square spectra.
-\newblock {\em Linear Algebra and its Applications}, 430(10):2659--2680, 2009.
-
-\bibitem{mantel1967}
-Nathan Mantel.
-\newblock The detection of disease clustering and a generalized regression
-  approach.
-\newblock {\em Cancer Research}, 27:209--220, 1967.
-
-\bibitem{mathewson_gems}
-Kyle~Elliott Mathewson.
-\newblock Magic gems: Convex hulls of lifted magic squares.
-\newblock arXiv:2512.09170, 2025.
-
-\bibitem{mignotte1982}
-Maurice Mignotte.
-\newblock Estimations {\'e}l{\'e}mentaires effectives sur les nombres
-  alg{\'e}briques.
-\newblock In J.~V. Armitage, editor, {\em Journ{\'e}es Arithm{\'e}tiques 1980},
-  volume~56 of {\em London Mathematical Society Lecture Note Series}, pages
-  364--371. Cambridge University Press, Cambridge, 1982.
-
-\bibitem{motoo1957}
-Minoru Motoo.
-\newblock On the {H}oeffding's combinatorial central limit theorem.
-\newblock {\em Annals of the Institute of Statistical Mathematics}, 8:145--154,
-  1957.
-
-\bibitem{noether1949}
-Gottfried~E. Noether.
-\newblock On a theorem by {W}ald and {W}olfowitz.
-\newblock {\em Annals of Mathematical Statistics}, 20:455--458, 1949.
-
-\bibitem{nordgren2012properties}
-R.~P. Nordgren.
-\newblock On properties of special magic square matrices.
-\newblock {\em Linear Algebra and its Applications}, 437(8):2009--2025, 2012.
-
-\bibitem{nordgren2014spectra}
-R.~P. Nordgren.
-\newblock Spectra of order-4 special magic squares.
-\newblock {\em Linear Algebra and its Applications}, 458:80--98, 2014.
-
-\bibitem{pickover2002zen}
-Clifford~A. Pickover.
-\newblock {\em The Zen of Magic Squares, Circles, and Stars}.
-\newblock Princeton University Press, 2002.
-
-\bibitem{pinn1998number}
-K.~Pinn and C.~Wieczerkowski.
-\newblock Number of magic squares from parallel tempering {M}onte {C}arlo.
-\newblock {\em International Journal of Modern Physics C}, 9(4):541--546, 1998.
-
-\bibitem{rogers2004inertia}
-Adam Rogers and Peter~D. Loly.
-\newblock The inertia tensor of a magic cube.
-\newblock {\em American Journal of Physics}, 72(6):786--789, 2004.
-
-\bibitem{rogers2005multipole}
-Adam Rogers and Peter~D. Loly.
-\newblock The electric multipole expansion for a magic cube.
-\newblock {\em European Journal of Physics}, 26(5):809--813, 2005.
-
-\bibitem{schur1933}
-Issai Schur.
-\newblock Untersuchungen {\"u}ber algebraische {G}leichungen.
-\newblock {\em Sitzungsberichte der Preu{\ss}ischen Akademie der
-  Wissenschaften, Physikalisch-Mathematische Klasse}, pages 403--428, 1933.
-
-\bibitem{stanley1973magic}
-Richard~P. Stanley.
-\newblock Linear homogeneous {D}iophantine equations and magic labelings of
-  graphs.
-\newblock {\em Duke Mathematical Journal}, 40:607--632, 1973.
-
-\bibitem{trump2012enumeration}
-Walter Trump.
-\newblock Notes on magic squares and cubes.
-\newblock \url{https://www.trump.de/magic-squares/}.
-\newblock Accessed March 2026.
-
-\bibitem{waldwolfowitz1944}
-Abraham Wald and Jacob Wolfowitz.
-\newblock Statistical tests based on permutations of the observations.
-\newblock {\em Annals of Mathematical Statistics}, 15(4):358--372, 1944.
-
-\bibitem{ward1980vector}
-James~E. Ward, III.
-\newblock Vector spaces of magic squares.
-\newblock {\em Mathematics Magazine}, 53(2):108--111, 1980.
-
-\bibitem{wright1959prouhet}
-E.~M. Wright.
-\newblock Prouhet's 1851 solution of the {T}arry--{E}scott problem of 1910.
-\newblock {\em American Mathematical Monthly}, 66:199--201, 1959.
-
-\end{thebibliography}
-
+\bibliographystyle{plain}
+\bibliography{references}
 
 \appendix
 \section{Computational methods}
@@ -1411,7 +1204,7 @@ Because the input vectors $b_i$ are integer vectors, all $b_i^*$, $\|b_i^*\|_2^2
 The script checks that the enumerated vectors are precisely the listed vectors (this happens for $n\in\{20,22,24,26,34,36,38\}$), and checks each violated instance.
 For $n\le33$ the upper bounds were also reproduced by floating-point integer programming (\texttt{anc/kstar\_crosscheck/}).
 The witnesses were found with \texttt{anc/realise.py} and \texttt{anc/anneal2.c}, starting from the squares of \Cref{lem:twin_squares} (\texttt{anc/constructions.py}; an independent implementation of the construction is \texttt{anc/twin\_squares.py}).
-\texttt{anc/kstar\_subset\_sums.py} checks \Cref{prop:subset}(i) for $h\le100$ and the counting in the proof of (ii) for $h\le60$, and evaluates \eqref{eq:box} with the exact $|F_q|$; \texttt{anc/kstar\_beyond40.py} reruns or checks the tests of \Cref{conj:lattice} for $41\le n\le46$, which were run under Linux.
+\texttt{anc/kstar\_subset\_sums.py} checks \Cref{prop:subset}(i) for $h\le100$ and the counting in the proof of (ii) for $h\le60$, and evaluates \eqref{eq:box} with the exact $|F_q|$; \texttt{anc/kstar\_chain.py} checks \Cref{prop:chain}(i), the counting in the proof of (ii), and the bound $|F_j|\ge qh^2/384$ in exact arithmetic for every $n\in\{8,12,\dots,100,200,400\}$ and evaluates \eqref{eq:box2} in exact arithmetic with the exact $|F_j|$ and with the lower bound $qh^2/384$; \texttt{anc/kstar\_beyond40.py} reruns or checks the tests of \Cref{conj:lattice} for $41\le n\le46$, which were run under Linux.
 
 \paragraph{Variances.}
 \texttt{anc/variance\_proof.py} derives \eqref{eq:var_identity} symbolically by M\"obius inversion over the $15$ set partitions of $\{1,2,3,4\}$, checks it by enumerating all permutations for random matrices with $N\le7$, computes the invariants \eqref{eq:inv_low}--\eqref{eq:inv_full} symbolically and checks them against the explicit matrices for $3\le n\le25$, and compares the result with the enumeration of all $9!$ arrangements for $n=3$.

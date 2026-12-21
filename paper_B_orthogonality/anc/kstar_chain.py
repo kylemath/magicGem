@@ -1,35 +1,39 @@
 #!/usr/bin/env python3
-"""Proposition "Interleaved dipoles" of Section 3 (, n = 2h with h even): checks and the pigeonhole lower bounds.
+"""Proposition 3.16 ("Interleaved dipoles", n = 2h with h >= 4 even): exact checks and pigeonhole lower bounds.
 
-* builds the square of the proposition (rows r and h+r complementary, row r with pairs in the columns
+* builds the square of Proposition 3.16(i) (rows r and h+r complementary, row r with pairs in the columns
   (2q+p, 2q+p+1) mod n, p = r mod 2) and checks in exact integer arithmetic that it is a permutation of
   1..n^2 and semi-magic;
-* for each dipole j (columns j, j+1; rows r = j mod 2 (mod 2), r < h) computes the exact number |F_j| of
-  subset sums of the swap differences and checks the bound |F_j| >= q h^2/384 (q = floor(j/2), q >= 1)
-  used in the proof;
-* evaluates the pigeonhole criterion (box2) with the exact |F_j| and reports the largest K for which it holds,
-  i.e. the lower bound k*(n) >= K; both for the exact |F_j| and for the bound q h^2/384.
-Usage: python3 kstar_chain.py [n ...]      (default: 16 20 ... 100, 200, 400; about 2 minutes)
+* for each dipole j in {0, ..., n-2} (columns j, j+1; rows r < h with r = j (mod 2)) verifies the exact
+  swap-difference formula, computes the exact number |F_j| of subset sums, verifies every counting step
+  in the proof of Proposition 3.16(ii), and checks the bound |F_j| >= q h^2 / 384 (q = floor(j/2), q >= 1);
+* evaluates the pigeonhole criterion (13) of Lemma 3.17 in exact integer/rational arithmetic and reports
+  the largest K >= 2 for which it holds (i.e. k*(n) >= K), both for exact |F_j| and for q h^2 / 384.
+
+Usage: python3 kstar_chain.py [n ...]      (default: 8 12 ... 100, 200, 400; a few seconds)
 """
 import sys
-from math import comb, log
+from fractions import Fraction
+from math import comb
+
 
 def square(n):
     h = n // 2
-    assert n % 4 == 0 and n >= 16
+    assert n % 4 == 0 and h >= 4
     N = n * n
     S = [[0] * n for _ in range(n)]
     for r in range(h):
         p = r % 2
         for q in range(h):
             th = q * h + r
-            e = (-1) ** q
+            e = 1 if q % 2 == 0 else -1
             a = (N + 1 + e * (4 * th + 1)) // 2
             b = (N + 1 - e * (4 * th + 3)) // 2
             c0, c1 = (2 * q + p) % n, (2 * q + p + 1) % n
             S[r][c0], S[r][c1] = a, b
             S[h + r][c0], S[h + r][c1] = N + 1 - a, N + 1 - b
     return S
+
 
 def check(S):
     n = len(S); N = n * n; M = n * (N + 1) // 2
@@ -38,6 +42,7 @@ def check(S):
     assert all(sum(S[i][j] for i in range(n)) == M for j in range(n))
     h = n // 2
     assert all(S[r][j] + S[h + r][j] == N + 1 for r in range(h) for j in range(n))
+
 
 def subset_sum_counts(S):
     n = len(S); h = n // 2
@@ -50,25 +55,70 @@ def subset_sum_counts(S):
         out.append(bin(bits).count("1"))
     return out
 
+
+def check_counting(S, F):
+    """Verify the swap-difference formula and every inequality in the proof of Proposition 3.16(ii)."""
+    n = len(S); h = n // 2; m = h // 2
+    for j in range(n - 1):
+        p = j % 2; q = j // 2; e = 1 if q % 2 == 0 else -1
+        for u in range(m):
+            r = p + 2 * u
+            assert S[r][j + 1] - S[r][j] == -2 * e * (2 * q * h + 2 * r + 1)
+        if q >= 1:
+            c = 2 * q * h + 2 * p + 1
+            assert c > 2 * q * h
+            lam = -(-h // (8 * q))                      # ceil(h / (8q))
+            assert 8 * q * lam < 9 * h
+            k0 = -(-m // 4)                             # ceil(m / 4)
+            kappas = [k for k in range(k0, m + 1, lam) if 4 * k <= 3 * m]
+            intervals = [(k * c + 2 * k * (k - 1), k * c + 2 * k * (k - 1) + 4 * k * (m - k)) for k in kappas]
+            assert all(a[1] < b[0] for a, b in zip(intervals, intervals[1:]))
+            assert all(16 * k * (m - k) >= 3 * m * m for k in kappas)
+            assert 4 * lam * len(kappas) > 2 * m - 3
+            assert 9 * h * (2 * m - 3) > 8 * q * lam * (h - 3)
+            lb = sum(k * (m - k) + 1 for k in kappas)
+            assert F[j] >= lb
+            assert 96 * lb > q * h * (h - 3)
+            assert F[j] * 384 >= q * h * h
+
+
 def best_K(n, F):
-    """largest K with  prod_j F_j > prod_{s=0}^{K-2} ((N-1) sum_j r_j C(j,s) + 1),  r_j = h/2."""
+    """Largest K >= 2 with prod_j F_j > prod_{s=0}^{K-2} ((N-1) sum_j r_j C(j,s) + 1), r_j = h/2, or None.
+
+    Uses exact arbitrary-precision integer arithmetic when F contains ints, and exact rational
+    arithmetic (Fraction) otherwise.
+    """
     N = n * n; r = n // 4
-    lhs = sum(log(f) for f in F)
-    rhs, K = 0.0, 1
-    for s in range(n):
-        rhs += log((N - 1) * r * sum(comb(j, s) for j in range(n - 1)) + 1)
+    exact_int = all(isinstance(f, int) for f in F)
+    lhs = 1 if exact_int else Fraction(1)
+    for f in F:
+        lhs *= f
+    rhs = 1
+    best = None
+    for s in range(n - 1):
+        rhs *= (N - 1) * r * comb(n - 1, s + 1) + 1    # sum_{j=0}^{n-2} C(j, s) = C(n-1, s+1)
         if lhs > rhs:
-            K = s + 2
+            best = s + 2
         else:
             break
-    return K
+    return best
+
+
+def lower_bound_chain(n):
+    """Exact K >= 2 given by Lemma 3.17 for the interleaved-dipole square of Proposition 3.16 (4 | n, n >= 8)."""
+    if n % 4 or n < 8:
+        return None
+    return best_K(n, subset_sum_counts(square(n)))
+
 
 if __name__ == "__main__":
-    ns = [int(a) for a in sys.argv[1:]] or [16, 20, 24, 28, 32, 36, 40, 60, 80, 100, 200, 400]
+    ns = [int(a) for a in sys.argv[1:]] or list(range(8, 101, 4)) + [200, 400]
     print("n   K(exact |F_j|)  K(bound q h^2/384)  sqrt(12 n)")
     for n in ns:
         S = square(n); check(S); h = n // 2
         F = subset_sum_counts(S)
-        assert all(F[j] * 384 >= (j // 2) * h * h for j in range(2, n - 1)), n   # bound of the proof
-        Fb = [max(1, (j // 2) * h * h / 384) for j in range(n - 1)]
-        print(n, best_K(n, F), best_K(n, Fb), round((12 * n) ** 0.5, 1), flush=True)
+        check_counting(S, F)
+        Fb = [max(Fraction(1), Fraction((j // 2) * h * h, 384)) for j in range(n - 1)]
+        ke = best_K(n, F)
+        kb = best_K(n, Fb)
+        print(f"{n:3d}  {str(ke):>14s}  {str(kb):>18s}  {(12 * n) ** 0.5:10.1f}", flush=True)
