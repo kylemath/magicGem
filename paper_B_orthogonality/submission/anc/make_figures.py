@@ -276,7 +276,7 @@ def fig_balance():
 
 
 def lower_bound_34(n):
-    """Largest K >= 2 for which the pigeonhole criterion (11) holds, or None (orders covered by Lemma 3.12 only)."""
+    """Precursor non-overlapping-dipole bound (superseded by lower_bound_chain for Proposition 3.15; uses Lemma B.1)."""
     from math import comb
     if n % 2 == 0:
         h = n // 2
@@ -304,9 +304,10 @@ def lower_bound_34(n):
 
 def fig_kstar():
     """k*(n): (a) exact values (n<=40), computer-assisted upper bounds U(n) (41<=n<=100), Theorem (a) bound, n-1,
-    the lower bounds given by the pigeonhole criterion (with |F_q| >= ceil(r_q/2)+1, and with all subset sums for
-    4 | n, kstar_subset_sums.py), and sqrt(6n); (b) the same values divided by sqrt(n) and by sqrt(n log n)."""
-    from kstar_subset_sums import lower_bound_subset
+    the lower bounds given by eq. (11) (Lemma 3.13) for the interleaved-dipole squares of Proposition 3.15 across
+    all residue classes (exact |F_j| and analytical bound q m^2/96, kstar_chain.py), and sqrt(12n);
+    (b) the same values divided by sqrt(n) and by sqrt(n log n)."""
+    from kstar_chain import lower_bound_chain, lower_bound_chain_analytic
     jp = os.path.join(HERE, 'kstar_verify.json')
     if os.path.exists(jp):
         d = json.load(open(jp))
@@ -320,22 +321,21 @@ def fig_kstar():
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(TEXTWIDTH, 2.35), gridspec_kw=dict(width_ratios=[1.35, 1]))
     nmax = max(up) if up else 40
     ns = np.arange(3, nmax + 1)
-    ax.plot(ns, ns - 1, color=GREY, lw=0.9, ls='--', label=r'$n-1$ (real-valued $z$)')
+    ax.plot(ns, ns - 1, color=GREY, lw=0.9, ls='--', label=r'$n-1$ (real $z$)')
     A = np.floor(np.sqrt(2 * (ns - 1) * np.log(ns ** 4 / 4.0)))
-    ax.plot(ns, A, color=VERM, lw=1.0, label=r'upper bound $\lfloor\sqrt{2(n-1)\log(n^4/4)}\rfloor$')
-    lb = {n: lower_bound_34(n) for n in range(9, nmax + 1)}
-    xl = [n for n in sorted(lb) if lb[n] is not None and lb[n] >= 2]
-    ax.plot(xl, [lb[n] for n in xl], 's', color=GREEN, ms=2.2, mfc='white', mew=0.6, label=r'lower bound, $|F_q|\geq\lceil r_q/2\rceil+1$')
-    ls = {n: lower_bound_subset(n) for n in range(8, nmax + 1, 4)}
-    xs = [n for n in sorted(ls) if ls[n] is not None and ls[n] >= 2]
-    ax.plot(xs, [ls[n] for n in xs], 'x', color=GREEN, ms=3.0, mew=0.8, label=r'lower bound, all subset sums ($4\mid n$)')
-    ax.plot(ns, np.sqrt(6 * ns), color=GREEN, lw=1.0, ls=':', label=r'$\sqrt{6n}$')
+    ax.plot(ns, A, color=VERM, lw=1.0, label=r'upper bound, Thm. (a)')
+    la = {n: lower_bound_chain_analytic(n) for n in range(8, nmax + 1)}
+    xa = [n for n in sorted(la) if la[n] is not None and la[n] >= 2]
+    ax.plot(xa, [la[n] for n in xa], 's', color=GREEN, ms=2.0, mfc='white', mew=0.55, label=r'(11), bound $qm^2/96$')
+    lc = {n: lower_bound_chain(n) for n in range(8, nmax + 1)}
+    xc = [n for n in sorted(lc) if lc[n] is not None and lc[n] >= 2]
+    ax.plot(xc, [lc[n] for n in xc], 'x', color=GREEN, ms=2.4, mew=0.65, label=r'(11), exact $|F_j|$')
+    ax.plot(ns, np.sqrt(12 * ns), color=GREEN, lw=1.0, ls=':', label=r'$\sqrt{12n}$')
     xe = sorted(exact); ax.plot(xe, [exact[n] for n in xe], 'o', color=BLUE, ms=3.0, label=r'$k^*(n)$, exact')
-    xu = sorted(up); ax.plot(xu, [up[n] for n in xu], 'o', color=BLUE, ms=3.0, mfc='white', mew=0.7, label=r'$U(n)\geq k^*(n)$, computed (not certified)')
-    ax.set_xlim(0, nmax + 2); ax.set_ylim(0, 0.68 * nmax)
+    xu = sorted(up); ax.plot(xu, [up[n] for n in xu], 'o', color=BLUE, ms=3.0, mfc='white', mew=0.7, label=r'$U(n)$, not certified')
+    ax.set_xlim(0, nmax + 2); ax.set_ylim(0, 0.78 * nmax)
     ax.set_xlabel('$n$'); ax.set_ylabel('degree $k$')
-    leg = ax.legend(loc='upper left', fontsize=5.4, handlelength=1.5, labelspacing=0.12, borderaxespad=0.25, frameon=True)
-    leg.get_frame().set_facecolor('white'); leg.get_frame().set_edgecolor('none'); leg.get_frame().set_alpha(0.85)
+    leg = ax.legend(loc='upper left', fontsize=5.4, handlelength=1.5, labelspacing=0.14, borderaxespad=0.25, frameon=False)
     ax.grid(True, color=LGREY, lw=0.5); ax.set_axisbelow(True)
     panel_label(ax, '(a)', x=-0.13)
     # (b) normalised values
@@ -355,8 +355,8 @@ def fig_kstar():
     fig.subplots_adjust(left=0.065, right=0.99, top=0.91, bottom=0.17, wspace=0.22)
     fig.savefig(os.path.join(FIG, 'fig_kstar.pdf'))
     plt.close(fig)
-    print('kstar figure written; (11) lower bounds:', {n: lb[n] for n in xl if n in (14, 20, 30, 40, 60, 80, 100)},
-          ' all subset sums:', {n: ls[n] for n in xs if n in (16, 20, 40, 60, 80, 100)})
+    print('kstar figure written; analytic:', {n: la[n] for n in xa if n in (24, 35, 40, 60, 80, 99, 100)},
+          ' exact |F_j|:', {n: lc[n] for n in xc if n in (8, 18, 25, 39, 40, 41, 42, 99, 100)})
     r2 = {n: vals[n] / math.sqrt(n * math.log(n)) for n in range(20, nmax + 1)}
     print('  k/sqrt(n): %.2f at n = 14, %.2f at n = %d;  k/sqrt(n log n) over 20 <= n <= %d: min %.3f (n = %d), max %.3f (n = %d)'
           % (vals[14] / math.sqrt(14), vals[nmax] / math.sqrt(nmax), nmax, nmax, min(r2.values()), min(r2, key=r2.get),

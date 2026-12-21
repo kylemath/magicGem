@@ -6,7 +6,6 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{graphicx}
-\graphicspath{{figures/}{./}}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage[hypertexnames=false,hidelinks,pdfauthor={Kyle Elliott Mathewson},pdftitle={Moments of Magic Squares: Line-Sum Conditions, a Permutation Threshold, and Random Energies}]{hyperref}
@@ -139,7 +138,7 @@
 \maketitle
 
 \begin{abstract}
-Every semi-magic square of order $n$ satisfies the axial moment identities $\sum_{i,j}s_{ij}j^m=\sum_{i,j}s_{ij}i^m=M(n)\sum_jj^m$ for all $m\ge1$, where $M(n)=n(n^2+1)/2$. For real matrices the converse requires $1\le m\le n-1$, whereas for arrangements of $\{1,\dots,n^2\}$ fewer moments suffice once $n\ge14$. We define the \emph{permutation threshold} $k^*(n)$ as the least $k$ such that every arrangement satisfying these identities for $1\le m\le k$ is semi-magic. In terms of the column-sum deviations $\gamma_j$, the degree-$k$ conditions state that $\sum_j\gamma_jt^j$ is divisible by $(t-1)^{k+1}$, linking $k^*(n)$ to the Prouhet--Tarry--Escott problem. While Schur's bound on real zeros gives $k^*(n)\le\sqrt{2(n-1)\log(n^4/4)}$, we prove the converse realisability bound $k^*(n)\ge(\sqrt2-o(1))\sqrt n$ (and $k^*(n)\ge(\sqrt6-o(1))\sqrt n$ when $4\mid n$) by perturbing semi-magic squares with complementary row pairs via horizontal swaps. We also show that $k^*(n)=n-1$ for $3\le n\le13$, $k^*(n)=n-2$ for $14\le n\le17$, and $k^*(n)\le n-3$ for $n\ge18$, and determine $k^*(n)$ for $18\le n\le40$ with computer assistance. Finally, at the $k=1$ level of the hierarchy, we specialise the Mantel--Hubert quadratic assignment variance formula to obtain exact means, variances, and limit laws under a uniform random arrangement for the full line-sum energy $\Efull$, for the four-term energy $\Efour$ combining the first moments and the two diagonals, and for Loly's moment of inertia, and find that $|L_4|=14{,}639{,}440$ arrangements of order $4$ satisfy $\Efour=0$.
+Every semi-magic square of order $n$ satisfies the axial moment identities $\sum_{i,j}s_{ij}j^m=\sum_{i,j}s_{ij}i^m=M(n)\sum_jj^m$ for all $m\ge1$, where $M(n)=n(n^2+1)/2$. For real matrices the converse requires $1\le m\le n-1$, whereas for arrangements of $\{1,\dots,n^2\}$ fewer moments suffice once $n\ge14$. We define the \emph{permutation threshold} $k^*(n)$ as the least $k$ such that every arrangement satisfying these identities for $1\le m\le k$ is semi-magic. In terms of the column-sum deviations $\gamma_j$, the degree-$k$ conditions state that $\sum_j\gamma_jt^j$ is divisible by $(t-1)^{k+1}$, linking $k^*(n)$ to the Prouhet--Tarry--Escott problem. While Schur's bound on real zeros gives $k^*(n)\le\sqrt{2(n-1)\log(n^4/4)}$, we prove the converse realisability bound $k^*(n)\ge(\sqrt{12}-o(1))\sqrt n$ for all $n$ by perturbing semi-magic squares with complementary row pairs via interleaved horizontal swaps and a pigeonhole argument on the binomial moments; $\sqrt{12}$ is the limit of the pigeonhole principle even for unrestricted integer vectors, so realisability costs nothing at this order. We also show that $k^*(n)=n-1$ for $3\le n\le13$, $k^*(n)=n-2$ for $14\le n\le17$, and $k^*(n)\le n-3$ for $n\ge18$, and determine $k^*(n)$ for $18\le n\le40$ with computer assistance. Finally, at the $k=1$ level of the hierarchy, we specialise the Mantel--Hubert quadratic assignment variance formula to obtain exact means, variances, and limit laws under a uniform random arrangement for the full line-sum energy $\Efull$, for the four-term energy $\Efour$ combining the first moments and the two diagonals, and for Loly's moment of inertia, and find that $|L_4|=14{,}639{,}440$ arrangements of order $4$ satisfy $\Efour=0$.
 
 \medskip
 \noindent\textbf{Keywords:} magic squares; Prouhet--Tarry--Escott problem; integer polynomials; permutation threshold; permutation statistics; combinatorial central limit theorem; quadratic assignment
@@ -175,15 +174,15 @@ A \emph{witness} for $k^*(n)\ge K$ is an arrangement that satisfies the degree-$
 The degree-$k$ conditions say that the polynomial $\sum_j\gamma_jt^j$ formed from the column deviations is divisible by $(t-1)^{k+1}$, and similarly for the rows, so that the positive and negative parts of $\gamma$ form a solution of a Prouhet--Tarry--Escott system \cite{wright1959prouhet,borwein2002computational}.
 Our main result is the lower bound in \Cref{thm:perm_threshold}(b); together with Schur's bound, \Cref{thm:perm_threshold}(a), it gives
 \[
-(\sqrt2-o(1))\sqrt n\ \le\ k^*(n)\ \le\ \sqrt{2(n-1)\log(n^4/4)}\ \le\ 2\sqrt2\,\sqrt{n\log n},
+(\sqrt{12}-o(1))\sqrt n\ \le\ k^*(n)\ \le\ \sqrt{2(n-1)\log(n^4/4)}\ \le\ 2\sqrt2\,\sqrt{n\log n}
 \]
-with $\sqrt6$ in place of $\sqrt2$ when $4\mid n$.
+for all $n$ (\Cref{prop:chain}); $\sqrt{12}$ is the constant that the pigeonhole principle gives for arbitrary integer vectors in $\Lambda_{n,k}$ (\Cref{sec:kstar_upper}), so the requirement that $\gamma$ come from an arrangement costs nothing at this level.
 We also prove $k^*(n)=n-1$ for $3\le n\le13$, $k^*(n)=n-2$ for $14\le n\le17$ and $k^*(n)\le n-3$ for all $n\ge18$, with short proofs in which the lower bounds rest on explicit witness arrangements (printed in Appendix~\ref{sec:app_witnesses} for $n\le13$), and, separately and with computer assistance, we determine $k^*(n)$ for $18\le n\le40$ (\Cref{tab:kstar}).
 
 The upper bound does not use that $\gamma$ comes from an arrangement, only that it is a nonzero integer vector with $\|\gamma\|_1\le n^4/4$.
 For such vectors it is Schur's bound on the number of real zeros \cite{schur1933,erdosturan1950}; the same order follows from Mignotte's lower bound for the height of an integer polynomial with a zero of high order at $1$ \cite{mignotte1982,amoroso1995} and from \cite[Thm.~2.1]{BEK1999}.
 It is below $n-1$ from $n=24$ on and improves on $k^*(n)\le n-3$ from $n=30$ on.
-In the other direction, Amoroso's upper bound \cite[Thm.~2]{amoroso1995}, obtained from the Bombieri--Vaaler form of Siegel's lemma \cite{bombieri1987low}, gives, for large $n$, such vectors with a zero of order $(\sqrt{24}-o(1))\sqrt n$ at $1$, and between the orders $\sqrt{24n}$ and $\sqrt{8n\log n}$ lies the known gap, by a factor of order $\sqrt{\log n}$, between the constructions and the bounds for integer polynomials with a zero of prescribed order at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995,BEK1999}.
+In the other direction, the pigeonhole principle unconditionally gives such vectors with a zero of order $(\sqrt{12}-o(1))\sqrt n$ at $1$ (and Amoroso's upper bound \cite[Thm.~2]{amoroso1995}, as stated via the Bombieri--Vaaler form of Siegel's lemma \cite{bombieri1987low}, improves the constant to $\sqrt{24}$; see \Cref{sec:kstar_upper}), and between the orders $\sqrt n$ and $\sqrt{n\log n}$ lies the known gap, by a factor of order $\sqrt{\log n}$, between the constructions and the bounds for integer polynomials with a zero of prescribed order at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995,BEK1999}.
 The new ingredient is the realisability direction behind the lower bound: integer vectors of this kind must be column-deviation vectors of arrangements whose row sums all equal $M(n)$.
 We obtain them from semi-magic squares with many pairs of complementary rows, in which swaps realise prescribed column deviations, combined with the pigeonhole principle.
 Whether $k^*(n)$ grows like $\sqrt n$ or like $\sqrt{n\log n}$ remains open, and the computed values for $14\le n\le100$ (exact for $n\le40$, upper bounds beyond) do not decide it (\Cref{fig:kstar}).
@@ -489,7 +488,7 @@ The question is therefore how large $k$ can be for vectors that are column-devia
 \leavevmode
 \begin{enumerate}
 \item[(a)] For all $n\ge3$, $\displaystyle k^{*}(n)\le\Bigl\lfloor\sqrt{2(n-1)\log(n^{4}/4)}\Bigr\rfloor\le 2\sqrt2\,\sqrt{n\log n}$.
-\item[(b)] $\displaystyle\liminf_{n\to\infty}\frac{k^{*}(n)}{\sqrt n}\ge\sqrt2$, and $\displaystyle\liminf_{n\to\infty,\ 4\mid n}\frac{k^{*}(n)}{\sqrt n}\ge\sqrt6$.
+\item[(b)] $\displaystyle\liminf_{n\to\infty}\frac{k^{*}(n)}{\sqrt n}\ge\sqrt{12}$.
 \item[(c)] $k^{*}(n)=n-1$ for $3\le n\le13$, $k^{*}(n)=n-2$ for $14\le n\le17$, and $k^{*}(n)\le n-3$ for every $n\ge18$.
 \item[(d)] \textup{(Computer-assisted.)} For $18\le n\le40$, $k^*(n)$ is the value given in \Cref{tab:kstar}.
 \end{enumerate}
@@ -544,27 +543,25 @@ The second inequality follows from $(n-1)\log(n^4/4)<4n\log n$.
 \end{proof}
 
 \Cref{lem:schur} uses only that $\gamma$ is a nonzero integer vector with $\|\gamma\|_1\le n^4/4$, and \Cref{lem:col_feasible} does not restrict the order of vanishing much further.
-By Amoroso's upper bound \cite[Thm.~2]{amoroso1995}, obtained from the Bombieri--Vaaler form of Siegel's lemma \cite{bombieri1987low}, as $D,K\to\infty$ with $K/D\to0$ and $K\sqrt{\log D/D}\to\infty$ there are nonzero integer polynomials of degree less than $D$ with a zero of order $K$ at $1$ whose coefficients are at most $\exp\bigl((\frac14+o(1))\frac{K^2}D\log\frac DK\bigr)$ in absolute value.\footnote{Amoroso \cite[Thm.~2]{amoroso1995} obtains the constant $\frac14$ in the exponent $\exp\bigl((\frac14+o(1))\frac{K^2}D\log\frac DK\bigr)$ by forcing the polynomial to vanish at cyclotomic points of small degree. However, the auxiliary construction in his proof operates in the asymptotic regime $\sqrt{D\log D}/K\to0$, which does not hold at the critical scaling $K\asymp\sqrt D$ where $\sqrt{D\log D}/K\asymp\sqrt{\log D}\to\infty$. While Amoroso's result motivates the potential order $\sqrt{24n}$, applying Dirichlet's box principle directly to $\Lambda_{n,k}$ unconditionally establishes the $(\sqrt{12}-o(1))\sqrt n$ bound of \Cref{thm:perm_threshold}(b) without relying on cyclotomic vanishing or on \cite{amoroso1995}.}
-For $D=n$ and $K=\lfloor\alpha\sqrt n\rfloor$ with $\alpha<\sqrt{24}$ this is $n^{\alpha^2/8+o(1)}<n^3/4$ for large $n$; then $\|\gamma\|_1\le n^4/4$, and $|\sum_{j\in J}\gamma_j|\le pn^3/4\le pn(N-pn)/2$ for $|J|=p\le n/2$, and also for $p>n/2$ since $\sum_j\gamma_j=0$.
-So for large $n$ the lattice $\Lambda_{n,k}$ with $k=(\sqrt{24}-o(1))\sqrt n$ contains nonzero vectors satisfying \eqref{eq:col_feasible}, and an upper bound for $k^*(n)$ below this order must use more than \Cref{lem:col_feasible}.
-The pigeonhole principle alone, as in the proof of (b) below, gives the constant $\sqrt{12}$ in place of $\sqrt{24}$.
-Between $\sqrt{24n}$ and \Cref{lem:schur} lies the gap, by a factor of order $\log(D/K)$ in the height, between the known lower and upper bounds for the least height of an integer polynomial of degree less than $D$ with a zero of order $K$ at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995}; for coefficients in $\{-1,0,1\}$ the analogous gap is between the orders $\sqrt{n/\log n}$ and $\sqrt n$, and closing it ``looks quite difficult'' \cite[Sect.~2]{BEK1999}.
+By Amoroso's upper bound \cite[Thm.~2]{amoroso1995}, obtained from the Bombieri--Vaaler form of Siegel's lemma \cite{bombieri1987low}, as $D,K\to\infty$ with $K/D\to0$ and $K\sqrt{\log D/D}\to\infty$ there are nonzero integer polynomials of degree less than $D$ with a zero of order $K$ at $1$ whose coefficients are at most $\exp\bigl((\frac14+o(1))\frac{K^2}D\log\frac DK\bigr)$ in absolute value.\footnote{Amoroso \cite[Thm.~2]{amoroso1995} obtains the constant $\frac14$ in the exponent $\exp\bigl((\frac14+o(1))\frac{K^2}D\log\frac DK\bigr)$ by forcing the polynomial to vanish at cyclotomic points of small degree. However, the auxiliary construction in his proof operates in the asymptotic regime $\sqrt{D\log D}/K\to0$, which does not hold at the critical scaling $K\asymp\sqrt D$ where $\sqrt{D\log D}/K\asymp\sqrt{\log D}\to\infty$. While Amoroso's result motivates the potential order $\sqrt{24n}$, applying Dirichlet's box principle directly to $\Lambda_{n,k}$ unconditionally gives vectors with a zero of order $(\sqrt{12}-o(1))\sqrt n$ in a box of side $n^{3-\varepsilon}$, which is the order realised for all $n$ by \Cref{thm:perm_threshold}(b), without relying on cyclotomic vanishing or on \cite{amoroso1995}.}
+Taken as stated, for $D=n$ and $K=\lfloor\alpha\sqrt n\rfloor$ with $\alpha<\sqrt{24}$ this gives coefficient bound $n^{\alpha^2/8+o(1)}<n^3/4$ for large $n$; then $\|\gamma\|_1\le n^4/4$, and $|\sum_{j\in J}\gamma_j|\le pn^3/4\le pn(N-pn)/2$ for $|J|=p\le n/2$, and also for $p>n/2$ since $\sum_j\gamma_j=0$, which would yield nonzero vectors in $\Lambda_{n,k}$ satisfying \eqref{eq:col_feasible} up to $k=(\sqrt{24}-o(1))\sqrt n$.
+Unconditionally, the pigeonhole principle alone gives the constant $\sqrt{12}$: for every $\varepsilon>0$ and $k=\lfloor\alpha\sqrt n\rfloor$ with $\alpha^2/4<3-\varepsilon$, the box $\{|\gamma_j|\le n^{3-\varepsilon}\}$ contains $n^{(3-\varepsilon+o(1))n}$ integer vectors, while the $k+1$ moments $\sum_j\gamma_j\binom js$ ($0\le s\le k$) take at most $n^{(1/4+o(1))k^2}=n^{(\alpha^2/4+o(1))n}$ joint values, so two vectors with equal moments differ by a nonzero vector of $\Lambda_{n,k}$ in the box $\{|\gamma_j|\le 2n^{3-\varepsilon}\}$, which satisfies \eqref{eq:col_feasible} for large $n$.
+Thus an upper bound for $k^*(n)$ below $(\sqrt{12}-o(1))\sqrt n$ (or $(\sqrt{24}-o(1))\sqrt n$ under Amoroso's theorem as stated) must use more than \Cref{lem:col_feasible}; and this unconditional $\sqrt{12}$ count is attained for all $n$ by the realisable vectors of \Cref{sec:kstar_lower}.
+Between the order $\sqrt n$ (with constant $\sqrt{12}$ unconditionally, or $\sqrt{24}$ under \cite[Thm.~2]{amoroso1995} as stated) and \Cref{lem:schur} lies the gap, by a factor of order $\log(D/K)$ in the height, between the known lower and upper bounds for the least height of an integer polynomial of degree less than $D$ with a zero of order $K$ at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995}; for coefficients in $\{-1,0,1\}$ the analogous gap is between the orders $\sqrt{n/\log n}$ and $\sqrt n$, and closing it ``looks quite difficult'' \cite[Sect.~2]{BEK1999}.
 Arguments that use integrality only through the size of one coefficient cannot close it: rescaled, \cite[Thm.~2.3]{BEK1999} gives real polynomials of degree $n$ with constant coefficient $1$ and all coefficients at most $H\ge1$ in absolute value that have a zero of order at least $\min\{\frac16\sqrt{n(1+\log H)}-1,n\}$ at $1$; see \cite[Thms.~2.1 and 2.2]{erdelyi2016} for explicit constants in the $\ell^p$ normalisations.
 
-\subsection{Proof of the lower bound: complementary-row swaps and a pigeonhole collision}
+\subsection{Proof of the lower bound: interleaved dipoles and a pigeonhole collision}
 \label{sec:kstar_lower}
 
 To prove a lower bound $k^*(n)\ge K$, we must construct a witness arrangement whose row sums all equal $M(n)$ (so $\rho=0$), whose column-deviation vector $\gamma$ is nonzero, and whose polynomial $P_\gamma(t)=\sum_j\gamma_jt^j$ is divisible by $(t-1)^K$. The difficulty is that $\gamma$ cannot be chosen freely in the lattice $\Lambda_{n,K-1}$: it must arise from an actual permutation of $\{1,\dots,n^2\}$ with balanced rows.
 
-Our strategy is to start from a semi-magic square $S$ and perturb it by horizontal transpositions—swapping two entries within the same row—which automatically preserve every row sum. Specifically, we group the columns into $Q\approx n/2$ adjacent pairs $(j_q, j_q+1)$ with $j_q=j_0+2q$. Any horizontal swap between columns $j_q$ and $j_q+1$ changes the column-deviation vector by a multiple of $e_{j_q}-e_{j_q+1}$, which contributes a dipole term $\zeta_q t^{j_q}(1-t)$ to $P_\gamma(t)$. Summing over all $q<Q$, the resulting polynomial factors as
+Our strategy is to start from a semi-magic square $S$ containing $H\approx n/2$ pairs of \emph{complementary rows} (summing to $N+1$ in every column) and perturb it by horizontal transpositions between adjacent columns $(j,j+1)$, $j\in J\subseteq\{0,\dots,n-2\}$, which automatically preserve every row sum. A horizontal swap between columns $j$ and $j+1$ changes the column-deviation vector by a multiple of the dipole $e_j-e_{j+1}$, so net amplitudes $\zeta_j$ across $j\in J$ produce
 \[
-P_\gamma(t)=t^{j_0}(1-t)P_\zeta(t^2),\qquad\text{where}\quad P_\zeta(u)=\sum_{q<Q}\zeta_q u^q.
+\gamma=\sum_{j\in J}\zeta_j(e_j-e_{j+1}),\qquad P_\gamma(t)=(1-t)\sum_{j\in J}\zeta_j t^j.
 \]
-Thus, if we can choose the net swap amplitudes $\zeta_q$ so that the first $K-1$ binomial moments $B_s(\zeta)=\sum_q\zeta_q\binom qs$ ($0\le s\le K-2$) all vanish, then $(u-1)^{K-1}\mid P_\zeta(u)$, which implies $(t^2-1)^{K-1}\mid P_\zeta(t^2)$ and hence $(t-1)^K\mid P_\gamma(t)$.
+Adjacent column pairs $\{j,j+1\}$ and $\{j+1,j+2\}$ share column $j+1$, so to perform swaps simultaneously across all $j\in J$ on pairwise disjoint cells we interleave the rows by parity: even $j$ draws on even-indexed complementary row pairs and odd $j$ on odd-indexed pairs. If the net amplitudes $\zeta_j$ have vanishing binomial moments $B_s(\zeta)=\sum_{j\in J}\zeta_j\binom js=0$ for $0\le s\le K-2$, then $(t-1)^{K-1}\mid\sum_{j\in J}\zeta_j t^j$ and hence $(t-1)^K\mid P_\gamma(t)$.
 
-How do we find a nonzero vector $\zeta$ of achievable swap amplitudes with $K-1$ vanishing moments? By the pigeonhole principle (in the spirit of Siegel's lemma): in each column pair $q$, we select $r_q$ rows and consider all subset sums $g_q \in F_q$ of their swap differences $d_{q,i}=s_{i,j_q+1}-s_{i,j_q}$. If the box $\prod_{q<Q} F_q$ has more elements than the number of possible moment tuples $(B_0(g),\dots,B_{K-2}(g))$, two distinct subset-sum vectors $g\ne g'$ must share the exact same moments, so their difference $\zeta = g - g'$ has $B_s(\zeta)=0$ for all $s\le K-2$.
-
-There is just one catch: $\zeta_q = g_q - g'_q$ is a \emph{difference} of two subset sums, meaning we must apply $+d_{q,i}$ for $i\in I_q\setminus I'_q$ and $-d_{q,i}$ for $i\in I'_q\setminus I_q$ simultaneously in disjoint rows. This is why we build our starting semi-magic squares out of \emph{complementary pairs of rows}: if row $i$ and row $i'$ sum to $N+1$ in every column, then the entry difference in row $i'$ is the exact negative of the entry difference in row $i$, giving us both $+d_{q,i}$ and $-d_{q,i}$ on disjoint cells.
+To obtain a nonzero $\zeta$ with $K-1$ vanishing moments, we apply the pigeonhole principle to the product $\prod_{j\in J}F_j$, where $F_j$ is the set of subset sums of the swap differences $d_{j,i}=s_{i,j+1}-s_{i,j}$ over the first rows $i$ assigned to dipole $j$. Two distinct $g\ne g'$ sharing all moments $B_s$ ($s\le K-2$) yield $\zeta=g-g'\ne0$; implementing $+d_{j,i}$ in the first row for $i\in I_j\setminus I'_j$ and $-d_{j,i}$ in the complementary second row for $i\in I'_j\setminus I_j$ uses pairwise disjoint cells. Because we design $S$ so that the swap differences in dipole $j$ form a shifted arithmetic progression of step $8$, each $|F_j|$ grows like $\Theta(jn^2)$ rather than $\Theta(n)$, giving $\log\prod_{j\in J}|F_j|=3n\log n-O(n)$ across all $|J|=n-O(1)$ dipoles and matching the unrestricted Dirichlet box-principle constant $\sqrt{12}$ for every $n$.
 
 \begin{definition}
 Rows $i\ne i'$ of an arrangement are \emph{complementary on} a set $J$ of columns if $s_{ij}+s_{i'j}=N+1$ for all $j\in J$.
@@ -581,118 +578,121 @@ Exchanges involving pairwise disjoint sets of cells can be combined, and their e
 $s_{i'j}-s_{i'j'}=(N+1-s_{ij})-(N+1-s_{ij'})=d$.
 \end{proof}
 
-\begin{lemma}[Squares with many complementary rows]
-\label{lem:twin_squares}
-\leavevmode
-\begin{enumerate}
-\item If $n=2h$ with $h$ even, or with $h$ odd and $h\ge7$, there is a semi-magic square of order $n$ in which rows $r$ and $h+r$ are complementary on all columns, for $0\le r<h$.
-\item If $n\ge9$ is odd, there is a semi-magic square of order $n$ in which rows $\ell$ and $n-1-\ell$ are complementary on the columns $\ell+1,\dots,n-2-\ell$, for $0\le\ell\le(n-9)/2$.
-\end{enumerate}
-\end{lemma}
-
-Part (1) does not cover $n=6,10$; this is irrelevant for \Cref{thm:perm_threshold}(b), which concerns large $n$.
-The proof is a direct construction, given in Appendix~\ref{sec:app_twin}.
-
-\begin{proposition}[Pigeonhole criterion]
-\label{prop:box}
-Let $S$ be a semi-magic square of order $n$, let $Q\ge1$ and $j_0\ge0$ with $j_0+2Q\le n$, and put $j_q=j_0+2q$ for $q<Q$.
-For each $q<Q$ let $r_q$ pairwise disjoint pairs of rows be complementary on the columns $j_q,j_q+1$, let $d_{q,1},\dots,d_{q,r_q}$ be the differences $s_{i,j_q+1}-s_{i,j_q}$ for the first rows $i$ of these pairs, and let $F_q$ be the set of subset sums $\sum_{i\in I}d_{q,i}$, $I\subseteq\{1,\dots,r_q\}$.
+\begin{lemma}[Box principle for overlapping dipoles]
+\label{lem:box2}
+Let $S$ be a semi-magic square of order $n$ and $J\subseteq\{0,\dots,n-2\}$.
+For each $j\in J$ let $r_j\ge1$ pairs of rows be complementary on the columns $j,j+1$, with all rows occurring in the pairs of $j$ and $j'$ distinct whenever $|j-j'|=1$ (and within one $j$), and let $F_j$ be the set of subset sums of the differences $d_{j,t}=s_{i,j+1}-s_{i,j}$ over the first rows $i$ of these pairs.
 If $K\ge2$ and
 \begin{equation}
-\prod_{q<Q}|F_q|\ >\ \prod_{s=0}^{K-2}\Bigl((N-1)\sum_{q<Q}r_q\binom qs+1\Bigr),
-\label{eq:box}
+\prod_{j\in J}|F_j|\ >\ \prod_{s=0}^{K-2}\Bigl((N-1)\sum_{j\in J}r_j\binom js+1\Bigr),
+\label{eq:box2}
 \end{equation}
 then there is an arrangement with all row sums $M(n)$ and $\gamma\ne0$ that satisfies the degree-$(K-1)$ conditions; hence $k^*(n)\ge K$.
-\end{proposition}
+\end{lemma}
 
 \begin{proof}
-The elements of $F_q$ lie in an interval of length $\sum_i|d_{q,i}|\le r_q(N-1)$.
-For $g\in\prod_qF_q$ the binomial moments $B_s(g)=\sum_qg_q\binom qs$, $0\le s\le K-2$, are integers in intervals of lengths at most $(N-1)\sum_qr_q\binom qs$, so by \eqref{eq:box} there are $g\ne g'$ with $B_s(g)=B_s(g')$ for all $s\le K-2$.
-Write $g_q=\sum_{i\in I_q}d_{q,i}$ and $g'_q=\sum_{i\in I'_q}d_{q,i}$.
-For distinct column pairs $q\ne q'$, the column sets $\{j_q, j_q+1\}=\{j_0+2q, j_0+2q+1\}$ and $\{j_{q'}, j_{q'}+1\}$ are disjoint because the index advances by $2$.
-Within each column pair $q$, the $r_q$ pairs of complementary rows are pairwise disjoint by hypothesis.
-For every $q$, we perform the exchange of \Cref{lem:twin} in the first row of each pair in $I_q\setminus I'_q$ and in the second row of each pair in $I'_q\setminus I_q$.
-Because the symmetric differences $I_q\setminus I'_q$ and $I'_q\setminus I_q$ are disjoint (omitting any common indices in $I_q\cap I'_q$), and the rows in each complementary pair are distinct, every cell $(i,j)$ in the entire grid is swapped at most once, so all exchanges involve pairwise disjoint cells.
-The resulting arrangement retains all row sums $M(n)$ and has column deviations $\gamma=\sum_{q<Q}\zeta_q(e_{j_q}-e_{j_q+1})$ with $\zeta=g-g'\ne0$.
-Its generating polynomial expands explicitly as
-\begin{equation}
-\sum_{j=0}^{n-1}\gamma_jt^j=\sum_{q<Q}\zeta_q(t^{j_q}-t^{j_q+1})=\sum_{q<Q}\zeta_qt^{j_0+2q}(1-t)=t^{j_0}(1-t)\sum_{q<Q}\zeta_q(t^2)^q=t^{j_0}(1-t)P_\zeta(t^2),
-\label{eq:box_poly_step}
-\end{equation}
-where $P_\zeta(u)=\sum_{q<Q}\zeta_qu^q\ne0$.
-Since $B_s(\zeta)=0$ for $s\le K-2$, \Cref{lem:poly_form} gives $(u-1)^{K-1}\mid P_\zeta(u)$, so $(t^2-1)^{K-1}\mid P_\zeta(t^2)$ and $(t-1)^{K}\mid P_\gamma$.
-With $\rho=0$, the arrangement satisfies the degree-$(K-1)$ conditions, and $\gamma\ne0$.
+The elements of $F_j$ lie in an interval of length $\sum_{t=1}^{r_j}|d_{j,t}|\le r_j(N-1)$.
+For $g\in\prod_{j\in J}F_j$ the binomial moments $B_s(g)=\sum_{j\in J}g_j\binom js$, $0\le s\le K-2$, are integers in intervals of lengths at most $(N-1)\sum_{j\in J}r_j\binom js$, so by \eqref{eq:box2} there exist $g\ne g'$ with $B_s(g)=B_s(g')$ for all $s\le K-2$.
+Write $g_j=\sum_{t\in I_j}d_{j,t}$ and $g'_j=\sum_{t\in I'_j}d_{j,t}$ with $I_j,I'_j\subseteq\{1,\dots,r_j\}$.
+For every $j\in J$, perform the exchange of \Cref{lem:twin} in columns $j,j+1$ in the first row of each pair in $I_j\setminus I'_j$ and in the second row of each pair in $I'_j\setminus I_j$.
+Because $I_j\setminus I'_j$ and $I'_j\setminus I_j$ are disjoint and the $2r_j$ rows within dipole $j$ are distinct, no cell is used twice within one dipole; across distinct dipoles $j\ne j'$, cells lie in disjoint columns when $|j-j'|\ge2$ and in disjoint rows when $|j-j'|=1$.
+Thus all exchanges involve pairwise disjoint cells.
+The resulting arrangement retains all row sums $M(n)$ and has column deviations $\gamma=\sum_{j\in J}\zeta_j(e_j-e_{j+1})$ with $\zeta=g-g'\ne0$, so $P_\gamma(t)=(1-t)\sum_{j\in J}\zeta_jt^j$.
+Since $J\subseteq\{0,\dots,n-2\}$ and $\zeta\ne0$, the polynomial $\sum_{j\in J}\zeta_jt^j$ is nonzero, hence $\gamma\ne0$; and since $\sum_{j\in J}\zeta_j\binom js=0$ for $0\le s\le K-2$, \Cref{lem:poly_form} gives $(t-1)^{K-1}\mid\sum_{j\in J}\zeta_jt^j$, hence $(t-1)^K\mid P_\gamma$.
+With $\rho=0$, the arrangement satisfies the degree-$(K-1)$ conditions.
 \end{proof}
 
-The $d_{q,i}$ are nonzero, and at least $\lceil r_q/2\rceil$ of them have the same sign; their partial sums, together with $0$, are distinct, so $|F_q|\ge\lceil r_q/2\rceil+1$.
-For the squares of \Cref{lem:twin_squares} we take $j_0=0$, $Q=n/2$ and $r_q=n/2$ for even $n$, and $j_0=1$, $Q=(n-3)/2$ and $r_q=\min(2q,\,n-4-2q,\,(n-9)/2)+1$ for odd $n$: the $q$-th pair then consists of the columns $2q+1,2q+2$, and the complementary rows $\ell,n-1-\ell$ of \Cref{lem:twin_squares}(2) cover both columns if and only if $\ell\le2q$ and $\ell\le n-4-2q$.
+\begin{lemma}[Subset sums of a shifted arithmetic progression]
+\label{lem:ap_sums}
+Let $A=\{a+du:0\le u<m\}$ with integers $m\ge2$, $d\ge1$, and $a>qmd$ for an integer $1\le q<2m$.
+Then the set $F$ of subset sums of $A$ satisfies $|F|>qm^2/96$.
+\end{lemma}
 
-\begin{proof}[Proof of \Cref{thm:perm_threshold}(b), first part]
-Fix $\alpha<\sqrt2$ and let $K-1=k=\lfloor\alpha\sqrt n\rfloor$; we show that \eqref{eq:box} holds, with $|F_q|$ replaced by $\lceil r_q/2\rceil+1$, for all large $n$ covered by \Cref{lem:twin_squares} (every $n\ge14$ is covered).
-
-\emph{Right side.} $\sum_{q<Q}\binom qs=\binom Q{s+1}\le\binom n{s+1}$, $r_q\le n$ and $N\le n^2$, so each factor is at most $n^4\binom n{s+1}\le n^4\,n^{s+1}/(s+1)!$.
-From $\log s!\ge s\log s-s$ and $\sum_{s\le k}s\log s\ge\int_0^kx\log x\,dx=\frac{k^2}2\log k-\frac{k^2}4$,
+\begin{proof}
+For $0\le\kappa\le m$, the sums of the $\kappa$-element subsets of $\{0,\dots,m-1\}$ are every integer in $[\binom\kappa2,\binom\kappa2+\kappa(m-\kappa)]$ (pass from $\{0,\dots,\kappa-1\}$ to $\{m-\kappa,\dots,m-1\}$ by raising one element by $1$ at a time).
+Hence the $\kappa$-element subset sums of $A$ form a set $E_\kappa$ of $\kappa(m-\kappa)+1$ integers inside $\bigl[\kappa a+d\binom\kappa2,\ \kappa a+d\binom\kappa2+d\kappa(m-\kappa)\bigr]$.
+Put $\lambda=\lceil m/(4q)\rceil$.
+If $\kappa'\ge\kappa+\lambda$, then
 \[
-\sum_{s=1}^{k}\log s!\ \ge\ \frac{k^2}2\log k-\frac34k^2-\frac k2 ,
+\min E_{\kappa'}\ge\kappa a+d\binom\kappa2+\lambda a>\kappa a+d\binom\kappa2+\frac{dm^2}{4}\ge\max E_\kappa,
 \]
-hence $\sum_{s=1}^{k}(s\log n-\log s!)\le\frac{k^2}2\log\frac nk+O(k^2+k\log n)$ and
+since $\lambda a>\frac{m}{4q}\cdot qmd=\frac{dm^2}{4}\ge d\kappa(m-\kappa)$.
+Because $m\ge2$, we have $\lceil m/4\rceil\le(m+3)/4\le3m/4$, so the sets $E_\kappa$ with $\kappa=\lceil m/4\rceil+i\lambda\le3m/4$ ($i\ge0$) are pairwise disjoint, each has more than $\kappa(m-\kappa)\ge3m^2/16$ elements, and their number is
 \[
-\log(\text{right side})\le4k\log n+\sum_{s=1}^{k}\bigl(s\log n-\log s!\bigr)\le\frac{k^2}2\log\frac nk+O(k^2+k\log n)=\frac{\alpha^2}4\,n\log n+O(n).
+\Bigl\lfloor\frac{3m/4-\lceil m/4\rceil}{\lambda}\Bigr\rfloor+1>\frac{2m-3}{4\lambda}>\frac{q(2m-3)}{9m},
 \]
-
-\emph{Left side.} For even $n$ it is at least $(\lceil n/4\rceil+1)^{n/2}$, with logarithm $\frac n2\log n-O(n)$.
-For odd $n$, with $Q=(n-3)/2$, $r_q=\min(2q+1,\,2(Q-q),\,Q-2)\ge\min(q+1,\,Q-q)$ once $Q\ge5$ ($n\ge13$), so $\lceil r_q/2\rceil+1\ge\min(q+1,Q-q)/2$.
-Hence
-\[
-\log(\text{left side})\ \ge\ \sum_{q<Q}\log\min(q+1,Q-q)-Q\log2\ \ge\ 2\log\bigl(\lfloor Q/2\rfloor!\bigr)-Q\log2=\frac n2\log n-O(n).
-\]
-Since $\alpha^2/4<1/2$, \eqref{eq:box} holds for large $n$, and $k^*(n)\ge\lfloor\alpha\sqrt n\rfloor+1$.
+using $\lambda<\frac{m}{4q}+1<\frac{m}{4q}+\frac{2m}{q}=\frac{9m}{4q}$ for $q<2m$.
+Therefore $|F|>\frac{3m^2}{16}\cdot\frac{q(2m-3)}{9m}=\frac{qm(2m-3)}{48}\ge\frac{qm^2}{96}$ for $m\ge2$.
 \end{proof}
 
-The odd case thus gives the same constant $\sqrt2$ as the even case, but more slowly: \eqref{eq:box} with $|F_q|\ge\lceil r_q/2\rceil+1$ first gives $k^*(n)\ge2$ at $n=14$ for even $n$ and only at $n=21$ for odd $n$, and $k^*(n)\ge29$ at $n=999$ and $n=1001$ against $k^*(1000)\ge32$.
-Notice why the general bound above stops at $\sqrt{2n}$: it uses only the generic estimate $|F_q|\ge\lceil r_q/2\rceil+1=\Theta(n)$, which gives $\log\prod_{q<Q}|F_q|=\frac12n\log n-O(n)$. When $n\equiv0\pmod 4$, we can construct a semi-magic square whose swap differences $d_{q,r}$ in column pair $q$ form a shifted arithmetic progression $\mp2(2qh+2r+1)$, expanding the subset-sum set $|F_q|$ from $\Theta(n)$ to $\Theta(qn^2)$ and tripling $\log\prod_{q<Q}|F_q|$ to $\frac32n\log n-O(n)$, which boosts the threshold from $\sqrt{2n}$ to $\sqrt{6n}$.
-
-\begin{proposition}[All subset sums]
-\label{prop:subset}
-Let $n=2h$ with $h\ge4$ even, and for $0\le q,r<h$ put $\theta=qh+r$ and $\epsilon_q=(-1)^q$.
+\begin{proposition}[Interleaved-dipole semi-magic squares]
+\label{prop:chain}
+Let $n\ge8$ with $4\mid n$, or $n\ge18$ with $n\equiv2\pmod4$, or $n\ge35$ odd, and set $N=n^2$.
+Then there exist a semi-magic square $S$ of order $n$, an integer $H$, and an even integer $D\le H$ given by
+\[
+(H,D)=\begin{cases}
+(h,\,h) & \text{if }n=2h,\ h\ge4\text{ even},\\
+(h,\,h-7) & \text{if }n=2h,\ h\ge9\text{ odd},\\
+\bigl((n-K)/2,\,H-3\bigr) & \text{if }n\ge35\text{ is odd, }K\in\{7,5,3,9\}\text{ for }n\equiv1,3,5,7\pmod8,
+\end{cases}
+\]
+such that:
 \begin{enumerate}
-\item[(i)] The square with $s_{r,2q}=\frac12\bigl(N+1+\epsilon_q(4\theta+1)\bigr)$, $s_{r,2q+1}=\frac12\bigl(N+1-\epsilon_q(4\theta+3)\bigr)$ and $s_{h+r,j}=N+1-s_{r,j}$ is semi-magic, and its rows $r$ and $h+r$ are complementary on all columns.
-\item[(ii)] With $j_0=0$, $Q=h$ and the $r_q=h$ pairs of rows $(r,h+r)$, the sets $F_q$ of \Cref{prop:box} satisfy $|F_q|\ge qh^2/40$ for $1\le q<h$.
-\item[(iii)] Hence $k^*(n)\ge(\sqrt6-o(1))\sqrt n$ as $n\to\infty$ with $4\mid n$.
+\item[(i)] rows $r$ and $H+r$ ($0\le r<H$) are complementary on all $n$ columns;
+\item[(ii)] for every $j\in\{0,\dots,2D-2\}$, setting $R_j=\{r<H:r\equiv j\pmod2\}$, $m=\lfloor H/2\rfloor$, and $q=\lfloor j/2\rfloor$, the swap differences $\{s_{r,j+1}-s_{r,j}:r\in R_j\}$ have constant sign and their absolute values contain an arithmetic progression $\{a_j+8u:0\le u<m\}$ with $a_j>8qm$ whenever $q\ge1$.
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}
-(i) As $\theta$ runs over $0,\dots,h^2-1$, the numbers $4\theta+1$ and $4\theta+3$ run over the odd numbers $1,\dots,N-1$, so the entries $\frac12(N+1\pm(4\theta+1))$, $\frac12(N+1\pm(4\theta+3))$ of rows $r$ and $h+r$ are $1,\dots,N$, each once.
-In row $r$ the two entries in columns $2q,2q+1$ add up to $N+1-\epsilon_q$, so the row sum is $h(N+1)=M(n)$ since $h$ is even; the same holds for row $h+r$.
-Each column contains $h$ pairs of entries adding up to $N+1$.
-
-(ii) Here $d_{q,r}=s_{r,2q+1}-s_{r,2q}=-2\epsilon_q(2qh+2r+1)$, so $|F_q|$ is the number of subset sums of $A_q=\{2qh+2r+1:0\le r<h\}$.
-For $0\le\kappa\le h$ the sums of the $\kappa$-element subsets of $\{0,\dots,h-1\}$ are all integers in $[\frac{\kappa(\kappa-1)}2,\frac{\kappa(\kappa-1)}2+\kappa(h-\kappa)]$ (pass from $\{0,\dots,\kappa-1\}$ to $\{h-\kappa,\dots,h-1\}$ by raising one element by $1$ at a time), so the sums of the $\kappa$-element subsets of $A_q$ form a set $E_\kappa$ of $\kappa(h-\kappa)+1$ integers in $[2qh\kappa+\kappa^2,\,2qh\kappa+\kappa^2+2\kappa(h-\kappa)]$.
-Let $\lambda=\lceil h/(4q)\rceil$.
-If $\kappa'\ge\kappa+\lambda$, then $\min E_{\kappa'}\ge2qh(\kappa+\lambda)+(\kappa+\lambda)^2>2qh\kappa+\frac{h^2}2+\kappa^2\ge\max E_\kappa$, since $2qh\lambda\ge h^2/2$ and $2\kappa(h-\kappa)\le h^2/2$.
-So the sets $E_\kappa$ with $\kappa=\lceil h/4\rceil+i\lambda\le 3h/4$, $i\ge0$, are pairwise disjoint; each has more than $\kappa(h-\kappa)\ge3h^2/16$ elements, and their number is
+\begin{proof}[Proof for $4\mid n$]
+Let $n=2h$ with $h\ge4$ even, $H=D=h$, and $m=h/2$.
+For $0\le r,q<h$ put $p=r\bmod2$, $\theta=qh+r$, and $\epsilon_q=(-1)^q$, and set
 \[
-\Bigl\lfloor\frac{3h/4-\lceil h/4\rceil}{\lambda}\Bigr\rfloor+1>\frac{2h-3}{4\lambda}\ge\frac{q(2h-3)}{h+4q}\ge\frac{q(2h-3)}{5h},
+s_{r,2q+p}=\tfrac12\bigl(N+1+\epsilon_q(4\theta+1)\bigr),\qquad
+s_{r,2q+p+1}=\tfrac12\bigl(N+1-\epsilon_q(4\theta+3)\bigr),
 \]
-using $\lceil h/4\rceil\le(h+3)/4$, $\lambda\le(h+4q)/(4q)$ and $q<h$.
-Hence $|F_q|>\frac{3h^2}{16}\cdot\frac{q(2h-3)}{5h}=\frac{3qh(2h-3)}{80}\ge\frac{qh^2}{40}$ (since $h\ge 4$, which implies $3(2h-3)=6h-9\ge 2h$).
+with column indices read modulo $n$, and $s_{h+r,j}=N+1-s_{r,j}$.
+As $\theta$ runs over $0,\dots,h^2-1$, the numbers $4\theta+1$ and $4\theta+3$ run over the odd integers $1,\dots,N-1$, so all entries $1,\dots,N$ occur once.
+In row $r$, the column pairs $(2q+p,2q+p+1)\pmod n$ ($0\le q<h$) partition $\{0,\dots,n-1\}$ and pair $q$ sums to $N+1-\epsilon_q$, so row $r$ sums to $h(N+1)-\sum_{q<h}\epsilon_q=h(N+1)=M(n)$ because $h$ is even; row $h+r$ sums to $n(N+1)-M(n)=M(n)$, and every column sums to $\sum_{r<h}(s_{r,j}+s_{h+r,j})=h(N+1)=M(n)$.
+This proves (i).
 
-(iii) Fix $\alpha<\sqrt6$ and let $K-1=k=\lfloor\alpha\sqrt n\rfloor$.
-For $q=0$, the empty subset sum gives $|F_0|\ge 1$. Combined with (ii) for $1\le q<h$, the left side of \eqref{eq:box} satisfies $\prod_{q<h}|F_q|\ge |F_0|\prod_{q=1}^{h-1}\frac{qh^2}{40}\ge(h-1)!\bigl(\frac{h^2}{40}\bigr)^{h-1}$, so its logarithm is at least $\log((h-1)!)+(h-1)\log(h^2/40)=3h\log h-O(h)=\frac32n\log n-O(n)$.
-The bound for the right side in the proof of \Cref{thm:perm_threshold}(b) uses only $Q\le n$ and $r_q\le n$, so its logarithm is at most $\frac{\alpha^2}4n\log n+O(n)$.
-Since $\alpha^2/4<3/2$, \eqref{eq:box} holds for large $n$, and \Cref{prop:box} gives $k^*(n)\ge\lfloor\alpha\sqrt n\rfloor+1$.
+For (ii), let $j=2q+p\in\{0,\dots,n-2\}$ ($p=j\bmod2$) and $r\in R_j$; since $j+1\le n-1<n$, no wrap-around occurs and $r=p+2u$ ($0\le u<m$).
+Then
+\[
+s_{r,j+1}-s_{r,j}=-2\epsilon_q(2\theta+1)=-\epsilon_q\bigl((4qh+4p+2)+8u\bigr),
+\]
+which has constant sign $-\epsilon_q$ and absolute value $a_j+8u$ with $a_j=4qh+4p+2>4qh=8qm$.
+The explicit constructions for $n\equiv2\pmod4$ ($n\ge18$) and odd $n\ge35$ are given in Appendix~\ref{sec:app_twin}.
 \end{proof}
 
-\Cref{prop:subset}(iii) is the second part of \Cref{thm:perm_threshold}(b).
-The proof of (i) uses only that $h$ is even, so it re-proves \Cref{lem:twin_squares}(1) for even $h$.
-For $h$ even, $|F_q|$ is at least $\binom{h+1}2+1$ for every $q$, against $\lceil h/2\rceil+1$ in the count used for the first part.
-The convergence is slow: with $|F_q|\ge\lceil r_q/2\rceil+1$, \eqref{eq:box} gives $k^*(n)\ge2$ at $n=14$ and $k^*(n)\ge7$ at $n=100$, and with the exact $|F_q|$ for the square of \Cref{prop:subset} it gives $k^*(40)\ge8$ and $k^*(100)\ge16$, against $k^*(40)=26$ and $k^*(100)\le45$ (\Cref{fig:kstar}).
-Thus
+\begin{proof}[Proof of \Cref{thm:perm_threshold}(b)]
+Fix $\alpha<\sqrt{12}$, set $k=\lfloor\alpha\sqrt n\rfloor$ and $K=k+1$, and let $n\ge35$.
+Take the square $S$ and parameters $(H,D)$ of \Cref{prop:chain}, with $J=\{0,\dots,2D-2\}$ and $m=\lfloor H/2\rfloor\ge2$.
+For each $j\in J$, associate the $r_j=|R_j|$ complementary row pairs $\{(r,H+r):r\in R_j\}$.
+Whenever $j,j'\in J$ satisfy $|j-j'|=1$, the sets $R_j,R_{j'}\subset\{0,\dots,H-1\}$ have opposite parity and are disjoint, so all rows occurring in the pairs of $j$ and $j'$ (both $r$ and $H+r$) are distinct, verifying the hypothesis of \Cref{lem:box2}.
+
+\emph{Left side of \eqref{eq:box2}.}
+In all three cases of \Cref{prop:chain}, $D-2<2m$ (for $4\mid n$, $D=2m$; for $n\equiv2\pmod4$, $D=h-7=2m-6$; for odd $n$, $D=H-3=2m-2$), and both $D=\frac n2-O(1)$ and $m=\frac n4-O(1)$.
+Every $q\in\{1,\dots,D-2\}$ occurs for two values of $j\in J$ ($j=2q,2q+1$), and \Cref{prop:chain}(ii) together with \Cref{lem:ap_sums} (scaling a set by $-1$ preserves its subset-sum count, and adding elements cannot decrease it) gives $|F_j|>qm^2/96$; for $j\in\{0,1,2D-2\}$ the empty subset sum gives $|F_j|\ge1$.
+Hence
 \[
-(\sqrt6-o(1))\sqrt n\le k^*(n)\le2\sqrt2\,\sqrt{n\log n}\qquad(4\mid n),
+\log\prod_{j\in J}|F_j|\ \ge\ 2\sum_{q=1}^{D-2}\log\frac{qm^2}{96}
+=2\log\bigl((D-2)!\bigr)+4(D-2)\log m-O(n)=3n\log n-O(n).
 \]
-with $\sqrt2$ in place of $\sqrt6$ for general $n$.
+
+\emph{Right side of \eqref{eq:box2}.}
+Since $J\subseteq\{0,\dots,n-2\}$, $r_j\le H\le n$, and $N=n^2$, we have $\sum_{j\in J}r_j\binom js\le n\sum_{j=0}^{n-2}\binom js=n\binom{n-1}{s+1}\le n\binom n{s+1}$, so each factor on the right of \eqref{eq:box2} is at most $n^4\binom n{s+1}\le n^4\,n^{s+1}/(s+1)!$.
+From $\log t!\ge t\log t-t$ and $\sum_{t=1}^{k}t\log t\ge\int_0^kx\log x\,dx=\frac{k^2}2\log k-\frac{k^2}4$, we get $\sum_{t=1}^{k}\log t!\ge\frac{k^2}2\log k-\frac34k^2-\frac k2$, and therefore
+\[
+\log(\text{right side})\ \le\ 4k\log n+\sum_{t=1}^{k}\bigl(t\log n-\log t!\bigr)\ \le\ \frac{k^2}2\log\frac nk+O(k^2+k\log n)=\frac{\alpha^2}4\,n\log n+O(n).
+\]
+Since $\alpha^2/4<3$, \eqref{eq:box2} holds for all sufficiently large $n$, and \Cref{lem:box2} gives $k^*(n)\ge k+1=\lfloor\alpha\sqrt n\rfloor+1$.
+\end{proof}
+
+\Cref{thm:perm_threshold}(b) is the best that this scheme can give: column deviations satisfy $|\gamma_j|\le n^3/2$, so at most $n^{(3+o(1))n}$ vectors are available, and the pigeonhole principle on the $k$ moment conditions needs $3>\alpha^2/4$, i.e.\ $\alpha^2<12$.
+Thus, for every $n$ regardless of parity, the realisable vectors constructed here vanish at $1$ to as high an order as those that the box principle produces in $\Lambda_{n,k}$ without any realisability requirement.
+(By comparison, non-overlapping dipoles spaced by $2$ yield only $\sqrt{2n}$ with generic subset-sum bounds and $\sqrt{6n}$ for $4\mid n$ with shifted arithmetic progressions; interleaving adjacent dipoles doubles the count to $\sqrt{12n}$ across all residue classes.)
+In the numerical range the convergence is slow: with the exact $|F_j|$, \eqref{eq:box2} gives $k^*(n)\ge6,10,7,8$ at $n=39,40,41,42$, $k^*(n)\ge18,19,19,18$ at $n=99,100,101,102$, $k^*(n)\ge30,31,30,30$ at $n=199,200,201,202$, and $k^*(400)\ge48$, against $\sqrt{12n}=21.9,34.6,49.0,69.3$ at $n=40,100,200,400$ and the exact value $k^*(40)=26$ (\Cref{fig:kstar}; \texttt{anc/kstar\_chain.py}, where the odd construction is also verified down to $n=25$ with $D=H-5$ and $n=33$ with $D=H-3$).
+For small orders not covered by \Cref{prop:chain}, simpler complementary-row squares (\Cref{lem:twin_squares} in Appendix~\ref{sec:app_twin}, which also seed the witness search of \Cref{sec:kstar_exact}) already give $k^*(n)\ge2$ from $n=14$ (even) and $n=21$ (odd).
 
 \subsection{Exact values}
 \label{sec:kstar_exact}
@@ -752,7 +752,7 @@ $n^2(n-1)/2$ & 10584&11774&13050&14415&15872&17424&19074&20825&22680&24642&26714
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{fig_kstar.pdf}
-\caption{The permutation threshold. (a) Exact values of $k^*(n)$ for $3\le n\le40$ (dots), computer-assisted upper bounds $U(n)$ for $41\le n\le100$ (two independent implementations agree, not certified; open circles), the linear-algebra threshold $n-1$, the bound of \Cref{thm:perm_threshold}(a), the lower bounds given by \eqref{eq:box} with $|F_q|\ge\lceil r_q/2\rceil+1$ (open squares, shown where they give $K\ge2$) and for $4\mid n$ with the square of \Cref{prop:subset} (crosses), and $\sqrt{6n}$, the asymptotic order of (b) for $4\mid n$. (b) The same exact values and upper bounds divided by $\sqrt n$ and by $\sqrt{n\log n}$.}
+\caption{The permutation threshold. (a) Exact values of $k^*(n)$ for $3\le n\le40$ (dots), computer-assisted upper bounds $U(n)$ for $41\le n\le100$ (two independent implementations agree, not certified; open circles), the linear-algebra threshold $n-1$, the upper bound of \Cref{thm:perm_threshold}(a), the lower bounds given by \eqref{eq:box2} for the interleaved-dipole squares of \Cref{prop:chain} across all residue classes with exact $|F_j|$ (crosses; shown for $n\in\{8,12,16,18,20,22,24\}$ and every $n\ge25$) and with the analytical bound $|F_j|>qm^2/96$ of \Cref{lem:ap_sums} (open squares, where they give $K\ge2$), and $\sqrt{12n}$, the asymptotic order of \Cref{thm:perm_threshold}(b). (b) The same exact values and upper bounds divided by $\sqrt n$ and by $\sqrt{n\log n}$.}
 \label{fig:kstar}
 \end{figure}
 
@@ -774,7 +774,7 @@ So $k^*(n)\ge U(n)$, i.e.\ $k^*(n)\ge26,27,27,27,28,28$, holds unconditionally f
 The hardest case was $n=42$, where the ball contains a single such vector up to sign, with slack $7$ in one instance of \eqref{eq:col_feasible} with $p=3$; it and one of the $50$ vectors for $n=46$ were realised only by a longer two-stage annealing.
 Beyond $n=40$ the values $U(n)$ are computer-assisted upper bounds for $k^*(n)$ (two independent implementations agree for every $n\le100$, but the values are labeled ``not certified'' in \Cref{fig:kstar} because the Fincke--Pohst tree visits up to millions of nodes, precluding an exportable lightweight certificate); for instance $k^*(50)\le30$, $k^*(80)\le39$ and $k^*(100)\le45$.
 In \Cref{fig:kstar}(b), $k^*(n)/\sqrt n$ (and $U(n)/\sqrt n$ beyond $n=40$) grows from $3.2$ at $n=14$ to $4.5$ at $n=100$, while the same values divided by $\sqrt{n\log n}$ stay between $2.06$ and $2.18$ for $20\le n\le100$.
-These data do not discriminate between the orders $\sqrt n$ and $\sqrt{n\log n}$: by \Cref{sec:kstar_upper}, the unconditional pigeonhole bound already gives $U(n)\ge(\sqrt{12}-o(1))\sqrt n\approx3.46\sqrt n$ (and Amoroso's bound gives $\sqrt{24}\approx4.90$), so a steady rise of $U(n)/\sqrt n$ across $n\le100$ is expected even if $U(n)$ is of order $\sqrt n$.
+These data do not discriminate between the orders $\sqrt n$ and $\sqrt{n\log n}$: by \Cref{sec:kstar_upper}, the unconditional pigeonhole bound already gives $U(n)\ge(\sqrt{12}-o(1))\sqrt n\approx3.46\sqrt n$ (and Amoroso's bound as stated gives $\sqrt{24}\approx4.90$), so a steady rise of $U(n)/\sqrt n$ across $n\le100$ is expected even if $U(n)$ is of order $\sqrt n$.
 
 
 \section{The energy of a random arrangement}
@@ -1101,15 +1101,15 @@ For $n=3$ the local minima of $\Efull$ are the eight magic squares and eight non
 \section{Open questions}
 \label{sec:discussion}
 
-The main results are the lower bounds $k^*(n)\ge(\sqrt2-o(1))\sqrt n$, and $k^*(n)\ge(\sqrt6-o(1))\sqrt n$ for $4\mid n$, for the permutation threshold, which together with Schur's bound give $(\sqrt2-o(1))\sqrt n\le k^*(n)\le2\sqrt2\,\sqrt{n\log n}$; the exact values for $n\le40$ (computer-assisted when $18\le n\le40$); and exact second moments of the line-sum energies of a random arrangement.
+The main results are the universal lower bound $k^*(n)\ge(\sqrt{12}-o(1))\sqrt n$ for the permutation threshold, which together with Schur's bound gives $(\sqrt{12}-o(1))\sqrt n\le k^*(n)\le2\sqrt2\,\sqrt{n\log n}$; the exact values for $n\le40$ (computer-assisted when $18\le n\le40$); and exact second moments of the line-sum energies of a random arrangement.
 The following questions remain.
 
 \begin{enumerate}\setlength\itemsep{2pt}
 \item \emph{The order of $k^*(n)$.} Is $k^*(n)$ of order $\sqrt n$ or of order $\sqrt{n\log n}$?
 The question has two parts.
-The upper bound uses only that $\gamma$ is a nonzero integer vector with $\|\gamma\|_1\le n^4/4$, and among the vectors satisfying \eqref{eq:col_feasible} there are, for large $n$, vectors vanishing to order $(\sqrt{24}-o(1))\sqrt n$ at $1$ (\Cref{sec:kstar_upper}); whether there are vectors of larger order, up to $\sqrt{n\log n}$, is the known logarithmic gap between the bounds for the least height of an integer polynomial with a zero of high order at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995}.
+The upper bound uses only that $\gamma$ is a nonzero integer vector with $\|\gamma\|_1\le n^4/4$, and among the vectors satisfying \eqref{eq:col_feasible} there are, for large $n$, vectors vanishing to order $(\sqrt{12}-o(1))\sqrt n$ unconditionally (and $(\sqrt{24}-o(1))\sqrt n$ under Amoroso's theorem as stated; \Cref{sec:kstar_upper}); whether there are vectors of larger order, up to $\sqrt{n\log n}$, is the known logarithmic gap between the bounds for the least height of an integer polynomial with a zero of high order at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995}.
 The part specific to arrangements is realisability: which vectors satisfying \eqref{eq:col_feasible} are column-deviation vectors.
-Our constructions realise vectors with a zero of order $(\sqrt2-o(1))\sqrt n$ at $1$, and $(\sqrt6-o(1))\sqrt n$ for $4\mid n$; \Cref{conj:lattice} asserts that realisability is no restriction at the threshold, so that $k^*(n)=U(n)$ and the question reduces to the lattice problem.
+Our interleaved-dipole constructions realise vectors with a zero of order $(\sqrt{12}-o(1))\sqrt n$ at $1$ for every $n$, matching the order of the vectors that the pigeonhole principle produces in $\Lambda_{n,k}$ without any realisability requirement; \Cref{conj:lattice} asserts that realisability is no restriction at the threshold, so that $k^*(n)=U(n)$ and the question reduces to the lattice problem.
 \item \emph{The lattice threshold.} Prove \Cref{conj:lattice}, or find $n$ with $k^*(n)<U(n)$.  It holds for $n\le40$; for $41\le n\le46$ witnesses prove $k^*(n)\ge U(n)$, and equality holds if the uncertified values of $U(n)$ are correct.
 \item \emph{The size of $L_n$.} Is $|L_n|\sim N!\,(2\pi)^{-2}\det(\Sigma_U)^{-1/2}\,c_n$ with $c_n$ bounded away from $0$ and $\infty$, i.e.\ does a local limit theorem hold for the four statistics $(U_1,\dots,U_4)$ of \Cref{sec:lowmode_n4}?  The ratio $c_n$ is $0.59$, $0.80$ for $n=3,4$ and about $0.76$, $0.78$ for $n=5,6$.
 \item \emph{Other families.} The orthogonality formulation applies to pandiagonal and Franklin squares \cite{loly2007franklin}, with $W$ replaced by the span of the relevant line indicators.  The corresponding thresholds and random energies have not been worked out.
@@ -1127,264 +1127,8 @@ Our constructions realise vectors with a zero of order $(\sqrt2-o(1))\sqrt n$ at
 During the preparation of this work the author used Anthropic's Claude and Google's Gemini to assist with mathematical exploration, software implementation, and manuscript editing. After using these tools, the author reviewed and edited the content as needed, verified all proofs and exact computational certificates, and takes full responsibility for the content of the published article.
 
 
-\begin{thebibliography}{99}
-
-\bibitem{ahmed2003polyhedral}
-Maya~M. Ahmed, Jes{\'u}s~A. De~Loera, and Raymond Hemmecke.
-\newblock Polyhedral cones of magic cubes and squares.
-\newblock In {\em Discrete and Computational Geometry}, volume~25 of {\em
-  Algorithms and Combinatorics}, pages 25--41. Springer, 2003.
-
-\bibitem{allouche1999ubiquitous}
-Jean-Paul Allouche and Jeffrey Shallit.
-\newblock The ubiquitous {P}rouhet--{T}hue--{M}orse sequence.
-\newblock In {\em Sequences and Their Applications (Singapore, 1998)}, Springer
-  Ser. Discrete Math. Theor. Comput. Sci., pages 1--16. Springer, London, 1999.
-
-\bibitem{amoroso1995}
-Francesco Amoroso.
-\newblock Polynomials with prescribed vanishing at roots of unity.
-\newblock {\em Bollettino della Unione Matematica Italiana B (7)},
-  9(4):1021--1042, 1995.
-
-\bibitem{andrews1960magic}
-W.~S. Andrews.
-\newblock {\em Magic Squares and Cubes}.
-\newblock Dover Publications, 2nd edition, 1960.
-
-\bibitem{beck2010enumeration}
-Matthias Beck and Andrew van Herick.
-\newblock Enumeration of 4 $\times$ 4 magic squares.
-\newblock {\em Mathematics of Computation}, 80(273):617--621, 2011.
-
-\bibitem{beck2006insideout}
-Matthias Beck and Thomas Zaslavsky.
-\newblock Inside-out polytopes.
-\newblock {\em Advances in Mathematics}, 205(1):134--162, 2006.
-
-\bibitem{bloemena1964}
-A.~R. Bloemena.
-\newblock {\em Sampling from a Graph}, volume~2 of {\em Mathematical Centre
-  Tracts}.
-\newblock Mathematisch Centrum, Amsterdam, 1964.
-
-\bibitem{bolthausen1984}
-Erwin Bolthausen.
-\newblock An estimate of the remainder in a combinatorial central limit
-  theorem.
-\newblock {\em Zeitschrift f{\"u}r Wahrscheinlichkeitstheorie und Verwandte
-  Gebiete}, 66:379--386, 1984.
-
-\bibitem{bombieri1987low}
-E.~Bombieri and J.~D. Vaaler.
-\newblock Polynomials with low height and prescribed vanishing.
-\newblock In {\em Analytic Number Theory and Diophantine Problems (Stillwater,
-  1984)}, volume~70 of {\em Progress in Mathematics}, pages 53--73.
-  Birkh{\"a}user, Boston, 1987.
-
-\bibitem{borwein2002computational}
-Peter Borwein.
-\newblock {\em Computational Excursions in Analysis and Number Theory}.
-\newblock CMS Books in Mathematics. Springer, New York, 2002.
-
-\bibitem{BEK1999}
-Peter Borwein, Tam{\'a}s Erd{\'e}lyi, and G{\'e}za K{\'o}s.
-\newblock Littlewood-type problems on $[0,1]$.
-\newblock {\em Proceedings of the London Mathematical Society (3)},
-  79(1):22--46, 1999.
-
-\bibitem{borwein2000height}
-Peter Borwein and Michael~J. Mossinghoff.
-\newblock Polynomials with height 1 and prescribed vanishing at 1.
-\newblock {\em Experimental Mathematics}, 9(3):425--433, 2000.
-
-\bibitem{cameron2013signatura}
-Ian Cameron, Adam Rogers, and Peter~D. Loly.
-\newblock Signatura of magic and {L}atin integer squares: isentropic clans and
-  indexing.
-\newblock {\em Discussiones Mathematicae Probability and Statistics},
-  33(1-2):121--149, 2013.
-
-\bibitem{canfield2010asymptotic}
-E.~Rodney Canfield and Brendan~D. McKay.
-\newblock Asymptotic enumeration of integer matrices with large equal row and
-  column sums.
-\newblock {\em Combinatorica}, 30:655--680, 2010.
-
-\bibitem{daniels1944}
-H.~E. Daniels.
-\newblock The relation between measures of correlation in the universe of
-  sample permutations.
-\newblock {\em Biometrika}, 33(2):129--135, 1944.
-
-\bibitem{eberhard2019additive}
-Sean Eberhard, Freddie Manners, and Rudi Mrazovi{\'c}.
-\newblock Additive triples of bijections, or the toroidal semiqueens problem.
-\newblock {\em Journal of the European Mathematical Society}, 21:441--463,
-  2019.
-
-\bibitem{ehrhart1973magic}
-Eug{\`e}ne Ehrhart.
-\newblock Sur les carr{\'e}s magiques.
-\newblock {\em Comptes Rendus de l'Acad{\'e}mie des Sciences, S{\'e}rie A},
-  277:651--654, 1973.
-
-\bibitem{erdelyi2016}
-Tam{\'a}s Erd{\'e}lyi.
-\newblock Coppersmith--{R}ivlin type inequalities and the order of vanishing of
-  polynomials at 1.
-\newblock {\em Acta Arithmetica}, 172(3):271--284, 2016.
-
-\bibitem{erdosturan1950}
-P.~Erd{\H o}s and P.~Tur{\'a}n.
-\newblock On the distribution of roots of polynomials.
-\newblock {\em Annals of Mathematics (2)}, 51(1):105--119, 1950.
-
-\bibitem{frenicle1693}
-Bernard Fr{\'e}nicle~de Bessy.
-\newblock Des quarrez ou tables magiques.
-\newblock In {\em Divers ouvrages de math{\'e}matique et de physique, par
-  Messieurs de l'Acad{\'e}mie Royale des Sciences}, pages 423--483. Imprimerie
-  Royale, Paris, 1693.
-
-\bibitem{gardner1976}
-Martin Gardner.
-\newblock Mathematical games: A breakthrough in magic squares, and the first
-  perfect magic cube.
-\newblock {\em Scientific American}, 234(1):118--123, 1976.
-
-\bibitem{hoeffding1951}
-Wassily Hoeffding.
-\newblock A combinatorial central limit theorem.
-\newblock {\em Annals of Mathematical Statistics}, 22(4):558--566, 1951.
-
-\bibitem{hubert1987assignment}
-Lawrence Hubert.
-\newblock {\em Assignment Methods in Combinatorial Data Analysis}.
-\newblock Marcel Dekker, New York, 1987.
-
-\bibitem{imhof1961}
-J.~P. Imhof.
-\newblock Computing the distribution of quadratic forms in normal variables.
-\newblock {\em Biometrika}, 48(3/4):419--426, 1961.
-
-\bibitem{kuperberg2017probabilistic}
-Greg Kuperberg, Shachar Lovett, and Ron Peled.
-\newblock Probabilistic existence of regular combinatorial structures.
-\newblock {\em Geometric and Functional Analysis}, 27:919--972, 2017.
-
-\bibitem{loly2004invariance}
-Peter~D. Loly.
-\newblock The invariance of the moment of inertia of magic squares.
-\newblock {\em The Mathematical Gazette}, 88(511):151--153, 2004.
-\newblock Note 88.30.
-
-\bibitem{loly2007franklin}
-Peter~D. Loly.
-\newblock Franklin squares: A chapter in the scientific studies of magical
-  squares.
-\newblock {\em Complex Systems}, 17(2):143--161, 2007.
-
-\bibitem{loly2009spectra}
-Peter~D. Loly, Ian Cameron, Walter Trump, and Daniel Schindel.
-\newblock Magic square spectra.
-\newblock {\em Linear Algebra and its Applications}, 430(10):2659--2680, 2009.
-
-\bibitem{mantel1967}
-Nathan Mantel.
-\newblock The detection of disease clustering and a generalized regression
-  approach.
-\newblock {\em Cancer Research}, 27:209--220, 1967.
-
-\bibitem{mathewson_gems}
-Kyle~Elliott Mathewson.
-\newblock Magic gems: Convex hulls of lifted magic squares.
-\newblock arXiv:2512.09170, 2025.
-
-\bibitem{mignotte1982}
-Maurice Mignotte.
-\newblock Estimations {\'e}l{\'e}mentaires effectives sur les nombres
-  alg{\'e}briques.
-\newblock In J.~V. Armitage, editor, {\em Journ{\'e}es Arithm{\'e}tiques 1980},
-  volume~56 of {\em London Mathematical Society Lecture Note Series}, pages
-  364--371. Cambridge University Press, Cambridge, 1982.
-
-\bibitem{motoo1957}
-Minoru Motoo.
-\newblock On the {H}oeffding's combinatorial central limit theorem.
-\newblock {\em Annals of the Institute of Statistical Mathematics}, 8:145--154,
-  1957.
-
-\bibitem{noether1949}
-Gottfried~E. Noether.
-\newblock On a theorem by {W}ald and {W}olfowitz.
-\newblock {\em Annals of Mathematical Statistics}, 20:455--458, 1949.
-
-\bibitem{nordgren2012properties}
-R.~P. Nordgren.
-\newblock On properties of special magic square matrices.
-\newblock {\em Linear Algebra and its Applications}, 437(8):2009--2025, 2012.
-
-\bibitem{nordgren2014spectra}
-R.~P. Nordgren.
-\newblock Spectra of order-4 special magic squares.
-\newblock {\em Linear Algebra and its Applications}, 458:80--98, 2014.
-
-\bibitem{pickover2002zen}
-Clifford~A. Pickover.
-\newblock {\em The Zen of Magic Squares, Circles, and Stars}.
-\newblock Princeton University Press, 2002.
-
-\bibitem{pinn1998number}
-K.~Pinn and C.~Wieczerkowski.
-\newblock Number of magic squares from parallel tempering {M}onte {C}arlo.
-\newblock {\em International Journal of Modern Physics C}, 9(4):541--546, 1998.
-
-\bibitem{rogers2004inertia}
-Adam Rogers and Peter~D. Loly.
-\newblock The inertia tensor of a magic cube.
-\newblock {\em American Journal of Physics}, 72(6):786--789, 2004.
-
-\bibitem{rogers2005multipole}
-Adam Rogers and Peter~D. Loly.
-\newblock The electric multipole expansion for a magic cube.
-\newblock {\em European Journal of Physics}, 26(5):809--813, 2005.
-
-\bibitem{schur1933}
-Issai Schur.
-\newblock Untersuchungen {\"u}ber algebraische {G}leichungen.
-\newblock {\em Sitzungsberichte der Preu{\ss}ischen Akademie der
-  Wissenschaften, Physikalisch-Mathematische Klasse}, pages 403--428, 1933.
-
-\bibitem{stanley1973magic}
-Richard~P. Stanley.
-\newblock Linear homogeneous {D}iophantine equations and magic labelings of
-  graphs.
-\newblock {\em Duke Mathematical Journal}, 40:607--632, 1973.
-
-\bibitem{trump2012enumeration}
-Walter Trump.
-\newblock Notes on magic squares and cubes.
-\newblock \url{https://www.trump.de/magic-squares/}.
-\newblock Accessed March 2026.
-
-\bibitem{waldwolfowitz1944}
-Abraham Wald and Jacob Wolfowitz.
-\newblock Statistical tests based on permutations of the observations.
-\newblock {\em Annals of Mathematical Statistics}, 15(4):358--372, 1944.
-
-\bibitem{ward1980vector}
-James~E. Ward, III.
-\newblock Vector spaces of magic squares.
-\newblock {\em Mathematics Magazine}, 53(2):108--111, 1980.
-
-\bibitem{wright1959prouhet}
-E.~M. Wright.
-\newblock Prouhet's 1851 solution of the {T}arry--{E}scott problem of 1910.
-\newblock {\em American Mathematical Monthly}, 66:199--201, 1959.
-
-\end{thebibliography}
-
+\bibliographystyle{plain}
+\bibliography{references}
 
 \appendix
 \section{Computational methods}
@@ -1411,7 +1155,7 @@ Because the input vectors $b_i$ are integer vectors, all $b_i^*$, $\|b_i^*\|_2^2
 The script checks that the enumerated vectors are precisely the listed vectors (this happens for $n\in\{20,22,24,26,34,36,38\}$), and checks each violated instance.
 For $n\le33$ the upper bounds were also reproduced by floating-point integer programming (\texttt{anc/kstar\_crosscheck/}).
 The witnesses were found with \texttt{anc/realise.py} and \texttt{anc/anneal2.c}, starting from the squares of \Cref{lem:twin_squares} (\texttt{anc/constructions.py}; an independent implementation of the construction is \texttt{anc/twin\_squares.py}).
-\texttt{anc/kstar\_subset\_sums.py} checks \Cref{prop:subset}(i) for $h\le100$ and the counting in the proof of (ii) for $h\le60$, and evaluates \eqref{eq:box} with the exact $|F_q|$; \texttt{anc/kstar\_beyond40.py} reruns or checks the tests of \Cref{conj:lattice} for $41\le n\le46$, which were run under Linux.
+\texttt{anc/kstar\_chain.py} constructs the interleaved-dipole squares of \Cref{prop:chain} across all residue classes ($n\in\{8,12,16,18,20,22,24\}$, every $25\le n\le102$, and $n\in\{199,200,201,202,400\}$), checks semi-magicness, complementary rows, the shifted arithmetic-progression hypothesis, and every step of \Cref{lem:ap_sums} in exact arithmetic, and evaluates \eqref{eq:box2} in exact integer/rational arithmetic with both the exact $|F_j|$ and the bound $qm^2/96$; \texttt{anc/kstar\_subset\_sums.py} checks the non-overlapping precursor; \texttt{anc/kstar\_beyond40.py} reruns or checks the tests of \Cref{conj:lattice} for $41\le n\le46$, which were run under Linux.
 
 \paragraph{Variances.}
 \texttt{anc/variance\_proof.py} derives \eqref{eq:var_identity} symbolically by M\"obius inversion over the $15$ set partitions of $\{1,2,3,4\}$, checks it by enumerating all permutations for random matrices with $N\le7$, computes the invariants \eqref{eq:inv_low}--\eqref{eq:inv_full} symbolically and checks them against the explicit matrices for $3\le n\le25$, and compares the result with the enumeration of all $9!$ arrangements for $n=3$.
@@ -1426,32 +1170,112 @@ The NumPy programs \texttt{anc/lowmode\_recount.py} and \texttt{anc/table4\_reco
 
 \texttt{anc/verify\_numbers.py}, \texttt{anc/n3\_lowmode\_proof.py} and \texttt{anc/algorithms.py} recompute the remaining small-order counts and local-minimum statistics in exact arithmetic.
 
-\section{Squares with many complementary rows}
+\section{Interleaved-dipole and complementary-row squares}
 \label{sec:app_twin}
 
-\begin{proof}[Proof of \Cref{lem:twin_squares}(1)]
-Give the value $v$ the weight $|2v-(N+1)|$, an odd number in $\{1,3,\dots,N-1\}$; each weight $w$ belongs to exactly the two complementary values $(N+1\pm w)/2$.
-Index the weights by $\iota=(w-1)/2\in\{0,\dots,2h^2-1\}$, $w_\iota=2\iota+1$.
-It suffices to partition the indices into $h$ sets $R_0,\dots,R_{h-1}$ of size $n$ and choose signs $\sigma_\iota\in\{\pm1\}$ with $\sum_{\iota\in R_r}\sigma_\iota w_\iota=0$ for every $r$: then row $r$ receives the values $(N+1+\sigma_\iota w_\iota)/2$, $\iota\in R_r$, in any order, and row $h+r$ their complements in the same columns.
-Every value occurs once, row $r$ sums to $n\frac{N+1}2=M(n)$, row $h+r$ to $n(N+1)-M(n)=M(n)$, and every column to $h(N+1)=M(n)$.
-A \emph{domino} $\{\iota,\iota+1\}$ (for odd $h$, any two consecutive unused indices; they need not be of the form $\{2t,2t+1\}$) with signs $(+,-)$ or $(-,+)$ contributes $\mp2$.
-If $h$ is even, give each row $h$ of the dominoes $\{2t,2t+1\}$ with alternating sign patterns.
-If $h\ge7$ is odd, $h-3$ is even, so assigning $h-3$ dominoes with alternating sign patterns $(+,-)$ and $(-,+)$ contributes $\frac{h-3}{2}(-2+2)=0$ to the row weight sum.
-Give row $r$ the four indices $4r,\dots,4r+3$ with signs $(+,+,+,-)$, contributing $(8r+1)+(8r+3)+(8r+5)-(8r+7)=16r+2$; the two indices $\alpha_r=5h-1-r$ and $\beta_r=5h+7r$ with signs $(+,-)$, contributing $2(\alpha_r-\beta_r)=-16r-2$; and $h-3$ dominoes with alternating sign patterns, giving total signed weight sum $(16r+2)+(-16r-2)+0=0$.
-The quadruples fill $[0,4h-1]$ and the $\alpha_r$ fill $[4h,5h-1]$.
-In the range $[5h, 2h^2-1]$, the only used indices are $\beta_r = 5h+7r$ ($0\le r < h$); consecutive $\beta_r$ and $\beta_{r+1}$ leave gaps of exactly $6$ consecutive unused indices, each partitioning into $3$ consecutive dominoes $\{\iota,\iota+1\}$, while the remaining interval $[12h-6,\,2h^2-1]$ consists of consecutive indices of even length $2h^2-12h+6 = 2(h^2-6h+3) \ge 0$ (since $h\ge7$), which partitions into $h^2-6h+3$ consecutive dominoes.
-So all unused indices in $[5h, 2h^2-1]$ partition into $3(h-1)+(h^2-6h+3)=h(h-3)$ consecutive dominoes, as required.
+We first complete the proof of \Cref{prop:chain} for $n\equiv2\pmod4$ ($n\ge18$) and for odd $n\ge35$, and then record the small-order complementary-row squares (\Cref{lem:twin_squares}) used to seed the witness search of \Cref{sec:kstar_exact}.
+
+\begin{proof}[Proof of \Cref{prop:chain} for $n\equiv2\pmod4$]
+Let $n=2h$ with $h\ge9$ odd, $N=n^2$, $H=h$, $m=(h-1)/2$, and $D=h-7\ge2$ (even).
+Give each value $v\in\{1,\dots,N\}$ its odd weight $|2v-(N+1)|\in\{1,3,\dots,N-1\}$; each weight $w_\iota=2\iota+1$ ($\iota\in\{0,\dots,2h^2-1\}$) corresponds to the complementary pair $(N+1\pm w_\iota)/2$.
+To make rows $r$ and $h+r$ ($0\le r<h$) complementary on all columns and all line sums equal to $M(n)$, it suffices to partition $\{0,\dots,2h^2-1\}$ into $h$ rows of $n$ indices with signs $\sigma_\iota\in\{\pm1\}$ satisfying $\sum\sigma_\iota w_\iota=0$ in each row, and place $(N+1+\sigma_\iota w_\iota)/2$ in row $r$ and its complement in row $h+r$.
+A \emph{domino} $\{\iota,\iota+1\}$ of two consecutive indices with signs $(\epsilon,-\epsilon)$ contributes $-2\epsilon$ to the signed weight sum.
+
+For each $0\le r<h$, reserve six special indices: the quadruple $4r,\dots,4r+3$ with signs $(+,+,+,-)$, contributing $(8r+1)+(8r+3)+(8r+5)-(8r+7)=16r+2$, and the pair $\alpha_r=5h-1-r$, $\beta_r=5h+7r$ with signs $(+,-)$, contributing $2(\alpha_r-\beta_r)=-16r-2$, for net sum $0$.
+The quadruples fill $[0,4h-1]$, the $\alpha_r$ fill $[4h,5h-1]$, and the $\beta_r$ lie in $[5h,12h-7]$ with gaps of $6$ consecutive unused indices between $\beta_r$ and $\beta_{r+1}$, yielding $3(h-1)$ consecutive dominoes in $[5h,12h-7]$.
+The remaining interval $[12h-6,\,2h^2-1]$ is completely unused and has even length $2(h^2-6h+3)=2hD+2(h+3)$, yielding $hD$ consecutive dominoes starting at $\iota_0=12h-6$ plus $h+3$ leftover dominoes.
+
+For $0\le r<h$ and $0\le q<D$, put $p=r\bmod2$, $\theta=qh+r$, $\epsilon_q=(-1)^q$, and $\iota=\iota_0+2\theta$, and place the domino $\{\iota,\iota+1\}$ with signs $(\epsilon_q,-\epsilon_q)$ in columns $(2q+p)\bmod(2D)$ and $(2q+p+1)\bmod(2D)$ of row $r$.
+Because $D$ is even, these $D$ dominoes contribute $\sum_{q<D}(-2\epsilon_q)=0$.
+The remaining $3(h-1)+(h+3)=4h$ unused dominoes are split $4$ per row with alternating signs $(+,-),(-,+),(+,-),(-,+)$ (contributing $0$) and placed, together with the $6$ special entries, in the last $14$ columns $\{2D,\dots,n-1\}$.
+Thus every row $r$ has signed weight sum $0$, proving (i).
+
+For (ii), take $j=2q+p\in\{0,\dots,2D-2\}$ ($p=j\bmod2$) and $r=p+2u\in R_j$ ($0\le u<m$; for $p=0$, $|R_j|=m+1$ and we use the first $m$ rows).
+Because $j+1\le2D-1$, no wrap-around occurs, so $\iota=12h-6+2(qh+r)$ and
+\[
+s_{r,j+1}-s_{r,j}=-\tfrac12\epsilon_q(w_\iota+w_{\iota+1})=-\epsilon_q(2\iota+2)=-\epsilon_q\bigl((24h-10+4qh+4p)+8u\bigr),
+\]
+which has constant sign $-\epsilon_q$ and absolute value $a_j+8u$ with $a_j=24h-10+4qh+4p>4qh>8qm$ (since $2m=h-1<h$ and $h\ge9$).
 \end{proof}
 
-\begin{proof}[Proof of \Cref{lem:twin_squares}(2)]
-Start with a $7\times7$ magic square and border it successively to the orders $9,11,\dots,n$ by the following step, which turns a semi-magic square $T$ of order $n-2$ into one of order $n=2h+1$ ($h\ge4$) whose top and bottom rows are complementary on the inner columns.
+\begin{proof}[Proof of \Cref{prop:chain} for odd $n\ge35$]
+Write $n=2b+1$ ($b\ge17$), $N=n^2$, and $c=(N+1)/2$, so that centred entries $x=s-c$ run over $\{-\frac{N-1}2,\dots,\frac{N-1}2\}$ and row/column sums equal $M(n)$ iff centred row/column sums vanish.
+Let $K\in\{7,5,3,9\}$ according as $n\equiv1,3,5,7\pmod8$, and set $H=(n-K)/2$, $m=(H-1)/2$, $w_0=(Kn+1)/2$, $D=H-3$, and $\delta=(b-1)\bmod2\in\{0,1\}$.
+Writing $n=8t+r$ ($r\in\{1,3,5,7\}$, $t\ge4$ since $n\ge35$), one checks directly in all four cases that $H\in\{4t-3,4t-1,4t+1,4t-1\}$ is odd ($H\ge13$, $m\ge6$), $D=H-3$ is even, $w_0\in\{28t+4,20t+8,12t+8,36t+32\}$ is even, and $\delta=1$ iff $H\equiv1\pmod4$ ($K\in\{3,7\}$).
+
+\emph{Step 1: Bottom $K\times n$ zero-sum rectangle on $\{-\frac{Kn-1}2,\dots,\frac{Kn-1}2\}$.}
+Partition this set into the middle block $\{-b,\dots,b\}$ and the signed strips $\pm\mathcal S_s$, where $\mathcal S_s=\{sn-b,\dots,sn+b\}$ ($1\le s\le(K-1)/2$), each of size $n$ and sum $sn^2$.
+
+We first build a $3\times n$ zero-sum rectangle on $\{-b,\dots,b\}\cup(\pm\mathcal S_s)$ for $s\in\{1,2\}$.
+Place $b-j$ in column $j$ of the middle row ($0\le j<n$), and let $S=sn-b$.
+Pair the positive and negative entries of $\mathcal S_s$ in columns $j$ as $(P_j,-Q_j)$ with $P_j-Q_j=j-b$: for $0\le t\le b$ set $(P_t,Q_t)=(S+2t,\,S+b+t)$, and for $0\le t<b$ set $(P_{b+1+t},Q_{b+1+t})=(S+1+2t,\,S+t)$.
+Both $\{P_j\}$ and $\{Q_j\}$ equal $\mathcal S_s$, and placing $(P_j,-Q_j)$ in rows $(0,2)$ makes every column sum $0$ and row $0$ sum to $\sum_jP_j=sn^2$.
+Swapping rows $0$ and $2$ in column $j$ preserves column sums and decreases row $0$'s sum by $P_j+Q_j$; thus it suffices to choose subsets $I_1\subseteq\{0,\dots,b\}$ and $I_2\subseteq\{0,\dots,b-1\}$ whose sums over the two step-$3$ arithmetic progressions $G_1=\{a_1+3t:0\le t\le b\}$ ($a_1=2S+b$) and $G_2=\{a_2+3t:0\le t<b\}$ ($a_2=2S+1$) add up to $sn^2$.
+
+Put $q_1=\lfloor(b+1)/2\rfloor$ and $q_2=\lfloor b/2\rfloor$.
+For $s=1$, $a_1=3b+2\equiv2\pmod3$ is invertible mod $3$, so we fix $k_2=q_2$ and pick $k_1\in\{q_1-1,q_1,q_1+1\}$ with $k_1a_1+k_2a_2\equiv sn^2\pmod3$; for $s=2$, $a_2=6b+5\equiv2\pmod3$, so we fix $k_1=q_1$ and pick $k_2\in\{q_2-1,q_2,q_2+1\}$ likewise.
+Write $k_1=\frac{b+1}2+\alpha$ and $k_2=\frac b2+\beta$; checking $b$ even and $b$ odd shows $|\alpha|+|\beta|\le3/2$ and $\alpha^2+\beta^2\le9/4$ in all cases.
+The $k_1$-subset sums of $G_1$ cover every integer $\equiv k_1a_1\pmod3$ in $[\mu_1-W_1,\mu_1+W_1]$, where $\mu_1=k_1(2sn+\frac b2)$ and $W_1=\frac32k_1(b+1-k_1)$, and those of $G_2$ cover every integer $\equiv k_2a_2\pmod3$ in $[\mu_2-W_2,\mu_2+W_2]$, where $\mu_2=k_2(2sn-\frac{b+1}2)$ and $W_2=\frac32k_2(b-k_2)$.
+The quadratic cross terms cancel identically:
+\[
+\mu_1+\mu_2=sn^2+2sn(\alpha+\beta)+\frac{\alpha b-\beta(b+1)}2,
+\]
+so for $s\le2$, $|\mu_1+\mu_2-sn^2|\le6(2b+1)+\frac34(b+1)=\frac{51}4b+\frac{27}4$, while
+\[
+W_1+W_2=\frac32\Bigl(\frac{(b+1)^2+b^2}4-\alpha^2-\beta^2\Bigr)\ge\frac34b^2+\frac34b-3.
+\]
+Hence $(W_1+W_2)-|\mu_1+\mu_2-sn^2|\ge2+\frac{3b^2-48b-47}4>2$ for $b\ge17$, and $2W_1,2W_2>200>2$.
+Therefore the interval $[\max(\mu_1-W_1,\,sn^2-\mu_2-W_2),\,\min(\mu_1+W_1,\,sn^2-\mu_2+W_2)]$ has length at least $2$ and contains an integer $t_1\equiv k_1a_1\pmod3$; then $t_1$ is a $k_1$-subset sum of $G_1$ and $sn^2-t_1\equiv k_2a_2\pmod3$ is a $k_2$-subset sum of $G_2$, giving the $3\times n$ zero-sum rectangle.
+
+For the remaining $(K-3)/2$ pairs of complementary zero-sum rows (a row of signed weights and its negation):
+if $K=3$, none are needed; if $K=5$, we add a signed row on $\mathcal S_2$; if $K=7$, we use the $3\times n$ rectangle with $s=2$ and form two signed rows from $\mathcal S_1$ and $\mathcal S_3$ after swapping the largest element $\frac{3n-1}2=3b+1$ of $\mathcal S_1$ with the second element $\frac{5n+3}2=5b+4$ of $\mathcal S_3$ (changing both sums by the odd difference $n+2$ so both become even); if $K=9$, we add a third signed row on $\mathcal S_4$.
+Each signed row exists by the interval property of $k$-subset sums:
+for pure $\mathcal S_s$ ($s\in\{2,4\}$, $a=sn-b$, half-sum $T=sn^2/2$), the $b$-subset sums cover $[ba+\binom b2,\,ba+\binom b2+b(b+1)]$, which contains $T$ since $T-\min=\frac{b^2}2+(s+\frac12)b+\frac s2>0$ and $\max-T=\frac{b^2}2-(s-\frac12)b-\frac s2\ge0$ for $b\ge8$;
+for swapped $\mathcal S_1$, giving $-(5b+4)$ a negative sign leaves the consecutive interval $\{b+1,\dots,3b\}$ whose $b$-subset sums cover $[\frac32b^2+\frac12b,\frac52b^2+\frac12b]$, containing $(n^2+n+2)/2=2b^2+3b+2$ for $b\ge6$;
+for swapped $\mathcal S_3$, taking $+(5b+3)$ and $-(3b+1)$ leaves $\{5b+5,\dots,7b+3\}$ whose $(b-1)$-subset sums cover $[\frac{11}2b^2-\frac32b-4,\frac{13}2b^2-\frac52b-4]$, containing $(3n^2-n-2)/2-(5b+3)=6b^2-3$ for $b\ge6$.
+This completes the bottom $K\times n$ zero-sum rectangle.
+
+\emph{Step 2: Top $2H$ complementary rows on weights $[w_0,w_{\mathrm{end}}]$, $w_{\mathrm{end}}=w_0+Hn-1=\frac{N-1}2$.}
+Since $H=2m+1$ is odd, define $H$ triples $(a_r,b_r,c_r)$ ($0\le r<H$) by $(u,m+u,m+2u)$ for $0\le u\le m$ and $(m+1+u,u,m+1+2u)$ for $0\le u<m$; then $\{a_r\}=\{b_r\}=\{0,\dots,H-1\}$, $\{c_r\}=\{m,\dots,3m\}$, and $a_r+b_r=c_r$.
+Set $A_r=w_0+a_r$, $B_r=w_0+H+b_r$, and $C_r=2w_0+H+\delta+c_r$, so $A_r+B_r-C_r=-\delta$.
+The union $\{A_r\}\cup\{B_r\}$ fills $[w_0,w_0+2H-1]$, while $\{C_r\}$ fills $[C_{\min},C_{\max}]=[2w_0+H+\delta+m,\,2w_0+H+\delta+3m]$.
+Using $n=8t+r$ ($t\ge4$), the gap between $B$ and $C$ has length $C_{\min}-(w_0+2H)=w_0+\delta-m-1\in\{26t+6,18t+8,10t+8,34t+32\}$, which is positive and even in all four cases; the tail $[C_{\max}+1,w_{\mathrm{end}}]$ has length $L_{\mathrm{tail}}=w_{\mathrm{end}}-C_{\max}=H(n-3)-\text{gap}$, which is even, and satisfies $L_{\mathrm{tail}}-2DH\in\{14t-36,14t-16,14t-2,14t-44\}\ge12$ for all $t\ge4$.
+
+Put $w_{\mathrm{base}}=C_{\max}+1$.
+For $0\le r<H$ and $0\le q<D$, set $p=r\bmod2$, $\theta=qH+r$, $\epsilon_q=(-1)^q$, and $w=w_{\mathrm{base}}+2\theta$, and place the centred entries $\epsilon_q w$ and $-\epsilon_q(w+1)$ in columns $(2q+p)\bmod(2D)$ and $(2q+p+1)\bmod(2D)$ of row $r$.
+Since $D=H-3$ is even, these $D$ dominoes contribute $\sum_{q<D}(-\epsilon_q)=0$ to row $r$.
+The remaining unused weights in $[w_0,w_{\mathrm{end}}]$ lie in the even-length gap $[w_0+2H,C_{\min}-1]$ and the even-length remainder $[w_{\mathrm{base}}+2DH,w_{\mathrm{end}}]$, partitioning into $H\cdot\sigma$ consecutive dominoes $\{a,a+1\}$ where $\sigma=(b-1)-D\in\{5,4,3,6\}$ satisfies $\sigma-\delta\in\{4,4,2,6\}$ (positive and even).
+Place $A_r,B_r,-C_r$ and $\sigma$ leftover dominoes in the last $n-2D=2\sigma+3$ columns of row $r$, orienting $\delta$ dominoes as $(-a,a+1)$ (contributing $+\delta$) and the remaining $\sigma-\delta$ alternatingly (contributing $0$).
+Then every row $r<H$ sums to $0$; setting row $H+r$ to the negative of row $r$, stacking the bottom $K\times n$ zero-sum rectangle in rows $2H,\dots,n-1$, and adding $c=(N+1)/2$ yields a semi-magic square of order $n$ satisfying (i).
+
+Finally, for $j=2q+p\in\{0,\dots,2D-2\}$ ($p=j\bmod2$) and $r=p+2u\in R_j$ ($0\le u<m$), no wrap-around occurs and
+\[
+s_{r,j+1}-s_{r,j}=-\epsilon_q(2w+1)=-\epsilon_q\bigl((2w_{\mathrm{base}}+4qH+4p+1)+8u\bigr),
+\]
+which has constant sign $-\epsilon_q$ and absolute value $a_j+8u$ with $a_j=2w_{\mathrm{base}}+4qH+4p+1>4qH>8qm$, proving (ii).
+\end{proof}
+
+\begin{lemma}[Small-order complementary-row squares]
+\label{lem:twin_squares}
+\leavevmode
+\begin{enumerate}
+\item If $n=2h$ with $h$ even, or with $h$ odd and $h\ge7$, there is a semi-magic square of order $n$ in which rows $r$ and $h+r$ are complementary on all columns, for $0\le r<h$.
+\item If $n\ge9$ is odd, there is a semi-magic square of order $n$ in which rows $\ell$ and $n-1-\ell$ are complementary on the columns $\ell+1,\dots,n-2-\ell$, for $0\le\ell\le(n-9)/2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of \Cref{lem:twin_squares}]
+(1) For $h$ even, give each row $h$ dominoes $\{2t,2t+1\}$ with alternating signs (as in \Cref{prop:chain}).
+For $h\ge7$ odd, the same quadruple $4r,\dots,4r+3$ and pair $(\alpha_r,\beta_r)$ from the $n\equiv2\pmod4$ proof above leave $3(h-1)+(h^2-6h+3)=h(h-3)$ consecutive dominoes (since $h^2-6h+3\ge0$ for $h\ge7$), and $h-3$ is even, so assigning $h-3$ dominoes per row with alternating signs gives signed weight sum $0$ in every row.
+
+(2) Start with a $7\times7$ magic square and border it successively to the orders $9,11,\dots,n$ by the following step, which turns a semi-magic square $T$ of order $n-2$ into one of order $n=2h+1$ ($h\ge4$) whose top and bottom rows are complementary on the inner columns.
 Let $N=n^2$, $c=(N+1)/2$, $A=4h$, $B=4h-2$.
 The inner block is $T+(2n-2)$, which uses the values $2n-1,\dots,N-2n+2$; each inner row and column then sums to $M(n-2)+(n-2)(2n-2)=(n-2)(N+1)/2$.
 The border uses the $4h=2n-2$ complementary pairs $\{p,N+1-p\}$, $1\le p\le4h$.
 Put $s_{00}=N+1-A$, $s_{n-1,n-1}=A$, $s_{0,n-1}=B$, $s_{n-1,0}=N+1-B$.
 Let $\mathcal P=[2h,4h]\setminus\{A,B\}$ and $\mathcal Q=[1,2h-1]$, both of size $2h-1$, so $\sum\mathcal P-\sum\mathcal Q=4h^2-4h+2$.
 Choose an $h$-subset $T_+$ of $[2h,4h-3]\subset\mathcal P$ and an $(h-1)$-subset $T_-$ of $\mathcal Q$ with $\sum T_+-\sum T_-=c-A+B=2h^2+2h-1$.
-This is possible: the subsets of a given size of an interval of integers have as sums all integers between the smallest and the largest such sum (raise one element by $1$ at a time), so $\sum T_+-\sum T_-$ takes every integer in $[h^2+h,\,3h^2-2h]$, which contains $2h^2+2h-1$ for $h\ge4$.
+This is possible: the subsets of a given size of an interval of integers have as sums all integers between the smallest and the largest such sum, so $\sum T_+-\sum T_-$ takes every integer in $[h^2+h,\,3h^2-2h]$, which contains $2h^2+2h-1$ for $h\ge4$.
 The inner top row consists of the values $N+1-p$ ($p\in T_+$) and $p$ ($p\in T_-$); the inner bottom row of their complements in the same columns; the inner left column of $N+1-p$ ($p\in\mathcal P\setminus T_+$) and $p$ ($p\in\mathcal Q\setminus T_-$); and the inner right column of their complements in the same rows.
 The top row sums to $(h+1)(N+1)-A+B-\sum T_++\sum T_-=(2h+1)c=M(n)$, and the left column to $(h+1)(N+1)-A-B-\sum(\mathcal P\setminus T_+)+\sum(\mathcal Q\setminus T_-)=M(n)$, because $\sum(\mathcal P\setminus T_+)-\sum(\mathcal Q\setminus T_-)=4h^2-4h+2-(2h^2+2h-1)=c-A-B$.
 The bottom row and right column then sum to $n(N+1)-M(n)=M(n)$, each inner row and column to $N+1+(n-2)(N+1)/2=M(n)$, and every value $1,\dots,N$ occurs once.

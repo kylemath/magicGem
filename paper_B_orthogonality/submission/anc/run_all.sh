@@ -14,8 +14,9 @@ python3 gaussian_estimate.py                         # Gaussian local-limit esti
 python3 search_reduced.py                            # reduced-scale local-search experiment (~30 s)
 python3 kstar_enum_independent.py --certificate > kstar_enum_independent.log   # second enumeration + certificate (~1 min)
 python3 kstar_check_certificates.py                  # check the certificate (<1 s)
-python3 kstar_subset_sums.py > kstar_subset_sums.log # Proposition 3.14 checks and the subset-sum lower bounds (~10 s)
-python3 kstar_beyond40.py > kstar_beyond40.log       # check the witnesses for 41 <= n <= 46 (Conjecture 3.15; <1 s)
+python3 kstar_subset_sums.py > kstar_subset_sums.log # supplementary non-overlapping dipole checks (~10 s)
+python3 kstar_chain.py > kstar_chain.log             # Proposition 3.15 (interleaved dipoles, all n): exact checks and lower bounds (~8 s)
+python3 kstar_beyond40.py > kstar_beyond40.log       # check the witnesses for 41 <= n <= 46 (Conjecture 3.16; <1 s)
 # Optional long runs (the archived outputs are provided):
 #   python3 kstar_verify.py 100 > kstar_verify.log   # permutation threshold: witnesses, lattice enumeration (a few hours)
 #   cc -O3 -o anneal2 anneal2.c -lm; python3 kstar_beyond40.py search 41 42 43 44 45 46   # witness search beyond n = 40 (up to about an hour per n)

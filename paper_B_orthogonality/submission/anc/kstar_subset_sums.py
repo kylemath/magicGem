@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Pigeonhole criterion (Proposition 3.13 of the paper) with all subset sums, for n = 2h, h even (Proposition 3.14).
+"""Precursor non-overlapping-dipole pigeonhole check for n = 2h, h even (supplementary; superseded by kstar_chain.py / Proposition 3.15).
 
-The square of Proposition 3.14(i): for 0 <= q, r < h, t = q*h + r, eps_q = (-1)^q,
+The non-overlapping-dipole square: for 0 <= q, r < h, t = q*h + r, eps_q = (-1)^q,
     s[r][2q] = (N+1 + eps_q (4t+1))/2,  s[r][2q+1] = (N+1 - eps_q (4t+3))/2,  s[h+r][j] = N+1 - s[r][j].
 Rows r and h+r are complementary on all columns; the swap difference in column pair q, row r, is
 d_{q,r} = -2 eps_q (2qh + 2r + 1), and F_q is the set of subset sums of {d_{q,r}}_r.
 
 python3 kstar_subset_sums.py        (about half a minute)
-  * checks Proposition 3.14(i) (the square is semi-magic, rows complementary) for every even h <= 100;
-  * checks the counting of Proposition 3.14(ii) for every even h <= 60 and 1 <= q < h: the sets E_k of k-subset
+  * checks the non-overlapping square is semi-magic with complementary rows for every even h <= 100;
+  * checks the subset-sum interval counting for every even h <= 60 and 1 <= q < h: the sets E_k of k-subset
     sums with k = ceil(h/4) + j*ceil(h/(4q)) <= 3h/4 are disjoint intervals of an arithmetic progression, their
     number is >= q(2h-3)/(5h), and |F_q| >= 3qh(2h-3)/80 >= qh^2/40 (h >= 4);
   * prints the largest K with prod_q |F_q| > prod_{s<=K-2} ((N-1) sum_q r_q C(q,s) + 1) (exact |F_q|), next to the
-    value from |F_q| >= ceil(r_q/2)+1 for the squares of Lemma 3.12 (lower_bound_34 in make_figures.py);
-  * for that bound, the smallest even and odd n at which (11) gives K >= 2 (14 and 21) and K at n = 999, 1000, 1001.
+    value from |F_q| >= ceil(r_q/2)+1 for the squares of Lemma B.1 (lower_bound_34 in make_figures.py);
+  * for that bound, the smallest even and odd n at which the non-overlapping bound gives K >= 2 (14 and 21) and K at n = 999, 1000, 1001.
 Writes kstar_subset_sums.json (n -> K) for 8 <= n <= 200, 4 | n."""
 import json, os, sys
 from math import comb, log, sqrt
@@ -70,7 +70,7 @@ def F_sizes(n):
 
 
 def lower_bound_subset(n):
-    """K given by Proposition 3.13 for the square of Proposition 3.14 (4 | n, n >= 8), exact |F_q|"""
+    """Precursor non-overlapping-dipole bound K (4 | n, n >= 8), exact |F_q|"""
     if n % 4 or n < 8:
         return None
     return criterion(n, F_sizes(n), [n // 2] * (n // 2))

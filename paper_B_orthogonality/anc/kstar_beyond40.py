@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test of Conjecture 3.15 (k*(n) = U(n)) beyond n = 40.
+"""Test of Conjecture 3.16 (k*(n) = U(n)) beyond n = 40.
 
   python3 kstar_beyond40.py              check the archived witnesses in kstar_beyond40.json and recount the feasible
                                          vectors in each ball (exact, a few seconds)
@@ -9,7 +9,7 @@ U(n) is the least k such that no nonzero vector of Lambda_{n,k} satisfies (10), 
 kstar_verify.py and kstar_upper_second/.  The search enumerates exactly the vectors of Lambda_{n,U(n)-1} in the ball
 ||gamma||^2 <= n^5(n^2-1)/12 that satisfy (10) (kstar_upper_second/lattice.py), sorts them by sup-norm and tries to
 realise them as column deviations with all row sums M(n): first realise.py (steepest descent over within-row swaps)
-and anneal2 from the square of Lemma 3.12, then, if that fails, a two-stage annealing (T0 = 300 for 3e9 steps,
+and anneal2 from the square of Lemma B.1, then, if that fails, a two-stage annealing (T0 = 300 for 3e9 steps,
 then restarts from the final state at T0 = 3).  A success is a witness for k*(n) >= U(n), hence k*(n) = U(n)
 provided the computed U(n) is correct.  Archived outcome: witnesses for 41 <= n <= 46 (n = 42 and n = 46 needed
 the two-stage annealing; the ball for n = 42 holds a single feasible vector up to sign)."""
