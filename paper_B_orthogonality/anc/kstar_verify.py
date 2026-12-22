@@ -4,8 +4,8 @@
   python3 kstar_verify.py [NMAX] [--resume LOG]   (default NMAX = 100; writes kstar_verify.json)
   --resume LOG reuses the upper bounds U(n) printed in a previous log of this script.
 
-1. Witnesses (lower bounds).  Every arrangement in kstar_witnesses.json (14 <= n <= 40) and in
-   data_witnesses_variances.json (5 <= n <= 13) is checked to be a permutation of 1..n^2 with all row sums
+1. Witnesses (lower bounds).  Every arrangement in kstar_witnesses.json (5 <= n <= 40) is checked to be a
+   permutation of 1..n^2 with all row sums
    M(n) and column deviations gamma != 0.  The order K of vanishing of P_gamma(t) = sum_j gamma_j t^j at t = 1 is
    computed from the binomial moments sum_j C(j,r) gamma_j; the arrangement satisfies the degree-(K-1)
    conditions and is not semi-magic, so k*(n) >= K.
@@ -171,9 +171,9 @@ def main():
     out = {}
     # 1. witnesses
     W = json.load(open(os.path.join(HERE, 'kstar_witnesses.json')))
-    O = json.load(open(os.path.join(HERE, 'data_witnesses_variances.json')))['witnesses_k_star_n_minus_1']['squares']
     lower = {}
-    for S in list(O.values()) + [w['square'] for w in W.values()]:
+    for w in W.values():
+        S = w['square']
         rho, g = deviations(S)
         assert not any(rho) and any(g)
         n = len(S); lower[n] = (vanishing_order(g), max(map(abs, g)))

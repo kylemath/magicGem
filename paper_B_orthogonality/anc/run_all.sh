@@ -6,7 +6,7 @@ python3 kstar_check_certificates.py                  # exact upper-bound certifi
 python3 kstar_chain.py > kstar_chain.log             # Proposition 3.10 (interleaved dipoles, all n): exact checks and lower bounds (~8 s)
 python3 kstar_beyond40.py > kstar_beyond40.log       # check archived witnesses for 41 <= n <= 46 (Conjecture 3.11; <1 s)
 python3 n3_lowmode_proof.py > n3_lowmode_proof.log   # Proposition 3.12 (n=3: M_1(3) = magic squares, against all 9! arrangements)
-python3 twin_squares.py                              # independent check of Lemma B.1 complementary-row squares
+python3 twin_squares.py                              # independent check of complementary-row seed squares
 python3 kstar_subset_sums.py > kstar_subset_sums.log # supplementary non-overlapping dipole precursor checks (~10 s)
 python3 kstar_enum_independent.py --certificate > kstar_enum_independent.log   # independent LLL + Fincke-Pohst certificate rebuild (~1 min)
 python3 make_figures.py                              # regenerates ../figures/fig_kstar.pdf

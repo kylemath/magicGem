@@ -1,8 +1,8 @@
 \section{Exact lattice certification and verification}
 \label{sec:appendix}
 
-All verification scripts, lattice enumerators, and figure generators were run on an Apple M4 Max under macOS with Python~3.9 (NumPy, SymPy, Matplotlib) and Apple clang (only the multi-hour two-stage simulated-annealing searches discovering the $41\le n\le46$ witnesses in \texttt{anc/kstar\_beyond40.json} were executed on a Linux workstation, and all archived witnesses verify in a few seconds on any standard Python environment).
-The scripts and data are in \texttt{anc/}, with a \texttt{README} listing the commands that reproduce every table, figure, and certificate.
+All verification scripts, lattice enumerators, and figure generators were run on an Apple M4 Max under macOS with Python~3.9 (NumPy, SymPy, Matplotlib) and Apple clang (only the multi-hour two-stage simulated-annealing searches discovering the $41\le n\le46$ witnesses in \path{kstar_beyond40.json} were executed on a Linux workstation, and all archived witnesses verify in under a second on any standard Python environment).
+Every script and dataset resides in \texttt{anc/}, with \path{README.md} and \path{run_all.sh} reproducing all certificates, verifications, and figures.
 
 \paragraph{Exact basis and Fincke--Pohst certification ($14\le n\le40$).}
 The standard set $B_{\mathrm{std}} = \{t^i(t-1)^{k+1}\}_{0 \le i < n-k-1}$ is a $\Z$-basis of $\Lambda_{n,k}$: because $(t-1)^{k+1}$ is monic in $\Z[t]$, polynomial division of any $P_\gamma(t) \in \Z[t]_{<n}$ divisible by $(t-1)^{k+1}$ in $\R[t]$ yields an integer quotient $Q(t) \in \Z[t]_{<n-k-1}$, and the $(n-k-1)\times n$ coefficient matrix of $B_{\mathrm{std}}$ is upper-triangular with diagonal entries $(-1)^{k+1} = \pm 1$.
@@ -15,21 +15,21 @@ With Gram--Schmidt orthogonal vectors $b_j = b_j^* + \sum_{i<j} \mu_{ji} b_i^*$,
 \|v\|_2^2 = \sum_{i=0}^{r-1} \Bigl(x_i + \sum_{j>i} \mu_{ji} x_j\Bigr)^2 \|b_i^*\|_2^2 \ge x_{i_{\max}}^2 \|b_{i_{\max}}^*\|_2^2 \ge \min_{0\le i < r} \|b_i^*\|_2^2 ,
 \]
 where $i_{\max} = \max\{i : x_i \ne 0\}$.
-When $\min_i \|b_i^*\|_2^2 > R^2$, the ball contains no nonzero lattice vector; otherwise, Fincke--Pohst recursively enumerates integers $x_i$ with $(x_i - c_i)^2 \|b_i^*\|_2^2 \le \mathrm{rem}_i$ around the rational centres $c_i = -\sum_{j>i} \mu_{ji} x_j$, using exact rational arithmetic with zero rounding error.
+When $\min_i \|b_i^*\|_2^2 > R^2$, the ball contains no nonzero lattice vector; otherwise, Fincke--Pohst recursively enumerates integers $x_i$ with $(x_i - c_i)^2 \|b_i^*\|_2^2 \le \mathrm{rem}_i$ around the rational centres $c_i = -\sum_{j>i} \mu_{ji} x_j$, operating purely in exact rational arithmetic with zero rounding error.
 
-The standalone standard-library script \texttt{anc/kstar\_check\_certificates.py} verifies both directions of \Cref{thm:perm_threshold}(c),(d) in under one second:
+The standalone standard-library script \path{kstar_check_certificates.py} verifies both directions of \Cref{thm:perm_threshold}(c),(d) in under one second:
 for the upper bounds ($14\le n\le40$), it asserts strict integer types and dimensions, checks that each basis $B$ lies in $\Lambda_{n,k^*(n)}$ and has exact rational Gram determinant $\prod_{i=0}^{r-1}\|b_i^*\|_2^2=\det(B_{\mathrm{std}}B_{\mathrm{std}}^{\mathsf T})$ (certifying index $[\Lambda_{n,k^*(n)}:\mathrm{span}_\Z(B)]=1$), recomputes the exact Fincke--Pohst ball enumeration (matching the listed vectors at $n\in\{20,22,24,26,34,36,38\}$ and confirming emptiness for the remaining $16$ orders), and checks each violated instance $(p,J)$ of \eqref{eq:col_feasible};
-for the lower bounds, it checks in exact integer arithmetic that every archived witness arrangement in \texttt{anc/data\_witnesses\_variances.json} ($5\le n\le13$) and \texttt{anc/kstar\_witnesses.json} ($14\le n\le40$) is a bijection onto $\{1,\dots,N\}$ with all row sums $M(n)$, $\gamma\ne0$, and vanishing binomial moments $\sum_j\binom jr\gamma_j=0$ for $0\le r\le k^*(n)-1$.
+for the lower bounds, it checks in exact integer arithmetic that every archived witness arrangement in \path{kstar_witnesses.json} ($5\le n\le40$) is a bijection onto $\{1,\dots,N\}$ with all row sums $M(n)$, $\gamma\ne0$, and vanishing binomial moments $\sum_j\binom jr\gamma_j=0$ for $0\le r\le k^*(n)-1$.
 
 \paragraph{Interleaved dipoles, witness search, and tests beyond $n=40$.}
-The witnesses were found with \path{realise.py} and \path{anneal2.c}, seeded from the complementary-row squares of \Cref{lem:twin_squares} (\path{constructions.py}, independently checked by \path{twin_squares.py}).
-The script \path{kstar_chain.py} builds the interleaved-dipole squares of \Cref{prop:chain} across all residue classes ($n\in\{8,12,16,18,20,22,24\}$, every $25\le n\le102$, and $n\in\{199,200,201,202,400\}$, extending the odd construction down to $25\le n\le33$ via $D=H-5$ for $25\le n\le31$ and $D=H-3$ for $n=33$), checks semi-magicness, complementary rows, constant-sign shifted arithmetic-progression swap differences, and every step of \Cref{lem:ap_sums} in exact arithmetic, and evaluates \eqref{eq:box2} in exact integer/rational arithmetic with both exact $|F_j|$ and $qm^2/96$ (including $j=2D-2$, where $q=D-1<2m$ also satisfies \Cref{lem:ap_sums}); \path{kstar_subset_sums.py} checks the non-overlapping precursor.
+The witnesses in \path{kstar_witnesses.json} and \path{kstar_beyond40.json} were found with \path{realise.py} and \path{anneal2.c}, seeded from complementary-row or Siamese semi-magic squares generated by \path{constructions.py} (independently checked by \path{twin_squares.py}).
+The script \path{kstar_chain.py} constructs the interleaved-dipole squares of \Cref{prop:chain} across all residue classes ($n\in\{8,12,16,18,20,22,24\}$, every $25\le n\le102$, and $n\in\{199,200,201,202,400\}$, extending the odd construction down to $25\le n\le33$ via $D=H-5$ for $25\le n\le31$ and $D=H-3$ for $n=33$), checks semi-magicness, complementary rows, constant-sign shifted arithmetic-progression swap differences, and every step of \Cref{lem:ap_sums} in exact arithmetic, and evaluates \eqref{eq:box2} in exact integer/rational arithmetic with both exact $|F_j|$ and $qm^2/96$ (including $j=2D-2$, where $q=D-1<2m$ also satisfies \Cref{lem:ap_sums}); \path{kstar_subset_sums.py} checks the non-overlapping precursor.
 Finally, \path{kstar_beyond40.py} (calling \path{kstar_upper_second/lattice.py}, which—like \path{kstar_verify.py}—uses \path{DomainMatrix.lll_transform()} and checks in exact integer arithmetic that $TB=B_{\mathrm{red}}$ with $\det(B_{\mathrm{red}}B_{\mathrm{red}}^{\mathsf T})=\det(BB^{\mathsf T})>0$ for all $14\le n\le100$) verifies the archived witnesses for $41\le n\le46$, and \path{n3_lowmode_proof.py} verifies each step of \Cref{prop:n3_lowmode} against all $9!$ arrangements of order $3$.
 
-\section{Interleaved-dipole and complementary-row squares}
+\section{Interleaved-dipole constructions for \texorpdfstring{$n\equiv2\pmod4$}{n = 2 (mod 4)} and odd \texorpdfstring{$n\ge35$}{n >= 35}}
 \label{sec:app_twin}
 
-We first complete the proof of \Cref{prop:chain} for $n\equiv2\pmod4$ ($n\ge18$) and for odd $n\ge35$, and then record the small-order complementary-row squares (\Cref{lem:twin_squares}) used to seed the witness search of \Cref{sec:kstar_exact}.
+We complete the proof of \Cref{prop:chain} in the remaining two residue regimes.
 
 \begin{proof}[Proof of \Cref{prop:chain} for $n\equiv2\pmod4$]
 Let $n=2h$ with $h\ge9$ odd, $N=n^2$, $H=h$, $m=(h-1)/2$, and $D=h-7\ge2$ (even).
@@ -44,9 +44,9 @@ The remaining interval $[12h-6,\,2h^2-1]$ is completely unused and has even leng
 For $0\le r<h$ and $0\le q<D$, put $p=r\bmod2$, $\theta=qh+r$, $\epsilon_q=(-1)^q$, and $\iota=\iota_0+2\theta$, and place the domino $\{\iota,\iota+1\}$ with signs $(\epsilon_q,-\epsilon_q)$ in columns $(2q+p)\bmod(2D)$ and $(2q+p+1)\bmod(2D)$ of row $r$.
 Because $D$ is even, these $D$ dominoes contribute $\sum_{q<D}(-2\epsilon_q)=0$.
 The remaining $3(h-1)+(h+3)=4h$ unused dominoes are split $4$ per row with alternating signs $(+,-),(-,+),(+,-),(-,+)$ (contributing $0$) and placed, together with the $6$ special entries, in the last $14$ columns $\{2D,\dots,n-1\}$.
-Thus every row $r$ has signed weight sum $0$, proving (i).
+Thus every row $r$ has signed weight sum $0$, proving~(i).
 
-For (ii), take $j=2q+p\in\{0,\dots,2D-2\}$ ($p=j\bmod2$) and $r=p+2u\in R_j$ ($0\le u<m$; for $p=0$, $|R_j|=m+1$ and we use the first $m$ rows).
+For~(ii), take $j=2q+p\in\{0,\dots,2D-2\}$ ($p=j\bmod2$) and $r=p+2u\in R_j$ ($0\le u<m$; for $p=0$, $|R_j|=m+1$ and we use the first $m$ rows).
 Because $j+1\le2D-1$, no wrap-around occurs, so $\iota=12h-6+2(qh+r)$ and
 \[
 s_{r,j+1}-s_{r,j}=-\tfrac12\epsilon_q(w_\iota+w_{\iota+1})=-\epsilon_q(2\iota+2)=-\epsilon_q\bigl((24h-10+4qh+4p)+8u\bigr),
@@ -105,39 +105,12 @@ For $0\le r<H$ and $0\le q<D$, set $p=r\bmod2$, $\theta=qH+r$, $\epsilon_q=(-1)^
 Since $D=H-3$ is even, these $D$ dominoes contribute $\sum_{q<D}(-\epsilon_q)=0$ to row $r$.
 The remaining unused weights in $[w_0,w_{\mathrm{end}}]$ lie in the even-length gap $[w_0+2H,C_{\min}-1]$ and the even-length remainder $[w_{\mathrm{base}}+2DH,w_{\mathrm{end}}]$, partitioning into $H\cdot d_{\mathrm{rem}}$ consecutive dominoes $\{a,a+1\}$ where $d_{\mathrm{rem}}=(b-1)-D\in\{5,4,3,6\}$ satisfies $d_{\mathrm{rem}}-\delta\in\{4,4,2,6\}$ (positive and even).
 Place $A_r,B_r,-C_r$ and $d_{\mathrm{rem}}$ leftover dominoes in the last $n-2D=2d_{\mathrm{rem}}+3$ columns of row $r$, orienting $\delta$ dominoes as $(-a,a+1)$ (contributing $+\delta$) and the remaining $d_{\mathrm{rem}}-\delta$ alternatingly (contributing $0$).
-Then every row $r<H$ sums to $0$; setting row $H+r$ to the negative of row $r$, stacking the bottom $K_0\times n$ zero-sum rectangle in rows $2H,\dots,n-1$, and adding $c=(N+1)/2$ yields a semi-magic square of order $n$ satisfying (i).
+Then every row $r<H$ sums to $0$; setting row $H+r$ to the negative of row $r$, stacking the bottom $K_0\times n$ zero-sum rectangle in rows $2H,\dots,n-1$, and adding $c=(N+1)/2$ yields a semi-magic square of order $n$ satisfying~(i).
 
 Finally, for $j=2q+p\in\{0,\dots,2D-2\}$ ($p=j\bmod2$) and $r=p+2u\in R_j$ ($0\le u<m$; for $p=0$, $|R_j|=m+1$ and we use the first $m$ rows, while the formula shows constant sign on all $m+1$ rows), no wrap-around occurs and
 \[
 s_{r,j+1}-s_{r,j}=-\epsilon_q(2w+1)=-\epsilon_q\bigl((2w_{\mathrm{base}}+4qH+4p+1)+8u\bigr),
 \]
-which has constant sign $-\epsilon_q$ and absolute value $a_j+8u$ with $a_j=2w_{\mathrm{base}}+4qH+4p+1>4qH>8qm$, proving (ii).
-(The uniform threshold $n\ge35$ arises solely from the worst-case triangle inequality in Step~1 and $14q_0-44\ge12$ in Step~2; \texttt{anc/kstar\_chain.py} verifies the same construction in exact arithmetic down to $n=25$ using $D=H-5$ for $n\in\{25,27,29,31\}$ and $D=H-3$ for $n=33$.)
-\end{proof}
-
-\begin{lemma}[Small-order complementary-row squares]
-\label{lem:twin_squares}
-\leavevmode
-\begin{enumerate}
-\item If $n=2h$ with $h$ even, or with $h$ odd and $h\ge7$, there is a semi-magic square of order $n$ in which rows $r$ and $h+r$ are complementary on all columns, for $0\le r<h$.
-\item If $n\ge9$ is odd, there is a semi-magic square of order $n$ in which rows $\ell$ and $n-1-\ell$ are complementary on the columns $\ell+1,\dots,n-2-\ell$, for $0\le\ell\le(n-9)/2$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}[Proof of \Cref{lem:twin_squares}]
-(1) For $h$ even, give each row $h$ dominoes $\{2t,2t+1\}$ with alternating signs (as in \Cref{prop:chain}).
-For $h\ge7$ odd, the same quadruple $4r,\dots,4r+3$ and pair $(\alpha_r,\beta_r)$ from the $n\equiv2\pmod4$ proof above leave $3(h-1)+(h^2-6h+3)=h(h-3)$ consecutive dominoes (since $h^2-6h+3\ge0$ for $h\ge7$), and $h-3$ is even, so assigning $h-3$ dominoes per row with alternating signs gives signed weight sum $0$ in every row.
-
-(2) Start with a $7\times7$ magic square and border it successively to the orders $9,11,\dots,n$ by the following step, which turns a semi-magic square $T$ of order $n-2$ into one of order $n=2h+1$ ($h\ge4$) whose top and bottom rows are complementary on the inner columns.
-Let $N=n^2$, $c=(N+1)/2$, $A=4h$, $B=4h-2$.
-The inner block is $T+(2n-2)$, which uses the values $2n-1,\dots,N-2n+2$; each inner row and column then sums to $M(n-2)+(n-2)(2n-2)=(n-2)(N+1)/2$.
-The border uses the $4h=2n-2$ complementary pairs $\{p,N+1-p\}$, $1\le p\le4h$.
-Put $s_{00}=N+1-A$, $s_{n-1,n-1}=A$, $s_{0,n-1}=B$, $s_{n-1,0}=N+1-B$.
-Let $\mathcal P=[2h,4h]\setminus\{A,B\}$ and $\mathcal Q=[1,2h-1]$, both of size $2h-1$, so $\sum\mathcal P-\sum\mathcal Q=4h^2-4h+2$.
-Choose an $h$-subset $T_+$ of $[2h,4h-3]\subset\mathcal P$ and an $(h-1)$-subset $T_-$ of $\mathcal Q$ with $\sum T_+-\sum T_-=c-A+B=2h^2+2h-1$.
-This is possible: the subsets of a given size of an interval of integers have as sums all integers between the smallest and the largest such sum, so $\sum T_+-\sum T_-$ takes every integer in $[h^2+h,\,3h^2-2h]$, which contains $2h^2+2h-1$ for $h\ge4$.
-The inner top row consists of the values $N+1-p$ ($p\in T_+$) and $p$ ($p\in T_-$); the inner bottom row of their complements in the same columns; the inner left column of $N+1-p$ ($p\in\mathcal P\setminus T_+$) and $p$ ($p\in\mathcal Q\setminus T_-$); and the inner right column of their complements in the same rows.
-The top row sums to $(h+1)(N+1)-A+B-\sum T_++\sum T_-=(2h+1)c=M(n)$, and the left column to $(h+1)(N+1)-A-B-\sum(\mathcal P\setminus T_+)+\sum(\mathcal Q\setminus T_-)=M(n)$, because $\sum(\mathcal P\setminus T_+)-\sum(\mathcal Q\setminus T_-)=4h^2-4h+2-(2h^2+2h-1)=c-A-B$.
-The bottom row and right column then sum to $n(N+1)-M(n)=M(n)$, each inner row and column to $N+1+(n-2)(N+1)/2=M(n)$, and every value $1,\dots,N$ occurs once.
-Bordering shifts the inner square by a constant $\omega$, and $(u+\omega)+(u'+\omega)=N+1$ whenever $u+u'$ equals the previous $N+1$, so earlier complementary relations persist; this gives the complementary rows $\ell,n-1-\ell$ on the columns $\ell+1,\dots,n-2-\ell$ for $0\le\ell\le(n-9)/2$.
+which has constant sign $-\epsilon_q$ and absolute value $a_j+8u$ with $a_j=2w_{\mathrm{base}}+4qH+4p+1>4qH>8qm$, proving~(ii).
+(The uniform threshold $n\ge35$ arises solely from the worst-case triangle inequality in Step~1 and $14q_0-44\ge12$ in Step~2; in \texttt{anc/}, \path{kstar_chain.py} verifies the same construction in exact arithmetic down to $n=25$ using $D=H-5$ for $n\in\{25,27,29,31\}$ and $D=H-3$ for $n=33$.)
 \end{proof}

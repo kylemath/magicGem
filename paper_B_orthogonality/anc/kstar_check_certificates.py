@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check kstar_certificates.json and archived lower-bound witnesses (exact arithmetic, standard library only):
+"""Check kstar_certificates.json and kstar_witnesses.json (exact arithmetic, standard library only):
     python3 kstar_check_certificates.py
 
 1. Upper-bound certificates (14 <= n <= 40, kstar_certificates.json):
@@ -7,13 +7,13 @@
    to lie in Lambda_{n,k}, and to preserve the exact rational Gram determinant of the standard basis
    {t^i (t-1)^{k+1}} (certifying index 1). The vector list of each n is checked to be complete: empty if
    min |b_i*|^2 > R^2, else equal to the exact rational Fincke--Pohst enumeration of all nonzero lattice
-   vectors (v and -v both listed) with |v|^2 <= R^2; and each listed vector violates eq. (4) on a valid
+   vectors (v and -v both listed) with |v|^2 <= R^2; and each listed vector violates eq. (3) on a valid
    subset J subset {0,...,n-1} of size p (1 <= p < n) with no duplicate or out-of-range indices.
 
-2. Lower-bound witnesses (5 <= n <= 13 in data_witnesses_variances.json; 14 <= n <= 40 in kstar_witnesses.json):
+2. Lower-bound witnesses (5 <= n <= 40 in kstar_witnesses.json):
    Every witness is checked in exact integer arithmetic to be a permutation of {1,...,n^2} with all row sums
    equal to M(n), nonzero column-deviation vector gamma, and exact binomial-moment vanishing (t-1)^{k*(n)} | P_gamma,
-   matching the certified upper bound k*(n) for every 14 <= n <= 40 (and n - 1 for 5 <= n <= 13)."""
+   matching the certified upper bound U(n) = k*(n) for every 14 <= n <= 40 (and n - 1 for 5 <= n <= 13)."""
 import json, os
 from fractions import Fraction as F
 from math import comb
@@ -79,7 +79,7 @@ def check_witness_square(S, n, k_req):
     return gam
 
 
-def verify_all(cert, wit_small, wit_14_40):
+def verify_all(cert, witnesses):
     assert set(cert.keys()) == {str(n) for n in range(14, 41)}, "certificate keys must be canonical '14'..'40'"
     certified_k = {}
     for key, c in sorted(cert.items(), key=lambda t: int(t[0])):
@@ -105,32 +105,28 @@ def verify_all(cert, wit_small, wit_14_40):
             assert type(p) is int and 1 <= p < n and sgn in ('+', '-')
             assert isinstance(J, list) and len(J) == p and len(set(J)) == p and all(type(j) is int and 0 <= j < n for j in J)
             s = sum(g[j] for j in J) * (1 if sgn == '+' else -1)
-            assert 2 * s > p * n * (N - p * n), 'listed vector satisfies (4)'
+            assert 2 * s > p * n * (N - p * n), 'listed vector satisfies (3)'
         certified_k[n] = k
-        tail = ', each violates (4)' if c['vectors'] else ''
+        tail = ', each violates (3)' if c['vectors'] else ''
         print('n=%d k=%d: basis of Lambda_{n,k} ok, min|b*|^2/R^2 = %.3f, %d vectors in the ball (%s)%s'
               % (n, k, float(min(nrm) / R2), len(c['vectors']),
                  'min |b*|^2 > R^2' if min(nrm) > R2 else 'complete by enumeration', tail))
 
-    small_sq = wit_small['witnesses_k_star_n_minus_1']['squares']
-    assert set(small_sq.keys()) == {str(n) for n in range(5, 14)}, "small witnesses must be canonical '5'..'13'"
-    for n in range(5, 14):
-        gam = check_witness_square(small_sq[str(n)], n, n - 1)
-        assert gam == [(-1) ** j * comb(n - 1, j) for j in range(n)]
-
-    assert set(wit_14_40.keys()) == {str(n) for n in range(14, 41)}, "14..40 witnesses must be canonical '14'..'40'"
-    for n in range(14, 41):
-        rec = wit_14_40[str(n)]
-        assert type(rec['n']) is int and rec['n'] == n and type(rec['kstar']) is int and rec['kstar'] == certified_k[n]
-        gam = check_witness_square(rec['square'], n, certified_k[n])
+    assert set(witnesses.keys()) == {str(n) for n in range(5, 41)}, "witnesses must be canonical '5'..'40'"
+    for n in range(5, 41):
+        rec = witnesses[str(n)]
+        k_req = n - 1 if n <= 13 else certified_k[n]
+        assert type(rec['n']) is int and rec['n'] == n and type(rec['kstar']) is int and rec['kstar'] == k_req
+        gam = check_witness_square(rec['square'], n, k_req)
         expected_g = rec['gamma'] if isinstance(rec['gamma'], list) else json.loads(rec['gamma'])
         assert is_int_vec(expected_g, n) and gam == expected_g
+        if n <= 13:
+            assert gam == [(-1) ** j * comb(n - 1, j) for j in range(n)]
 
     print('all upper-bound certificates (14 <= n <= 40) and lower-bound witnesses (5 <= n <= 40) verified')
 
 
 if __name__ == '__main__':
     cert = json.load(open(os.path.join(HERE, 'kstar_certificates.json')))
-    wit_small = json.load(open(os.path.join(HERE, 'data_witnesses_variances.json')))
-    wit_14_40 = json.load(open(os.path.join(HERE, 'kstar_witnesses.json')))
-    verify_all(cert, wit_small, wit_14_40)
+    witnesses = json.load(open(os.path.join(HERE, 'kstar_witnesses.json')))
+    verify_all(cert, witnesses)

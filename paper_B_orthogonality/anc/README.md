@@ -26,15 +26,14 @@ Run `bash run_all.sh` to execute the full fast verification suite (including reb
 ## File Manifest
 
 - **Certificates & witness archives:**
-  - `kstar_check_certificates.py` — Standalone standard-library checker verifying Theorem 3.3(c),(d) end-to-end in exact integer/rational arithmetic (`< 1 s`).
-  - `kstar_certificates.json` — Reduced bases of $\Lambda_{n,k^*(n)}$, exact squared Gram--Schmidt norms, and violated majorisation instances $(p,J)$ for $14 \le n \le 40$.
-  - `data_witnesses_variances.json` — Archived witness arrangements proving $k^*(n) = n-1$ for $5 \le n \le 13$.
-  - `kstar_witnesses.json` — Archived witness arrangements proving the lower bounds of Table 1 for $14 \le n \le 40$.
+  - `kstar_check_certificates.py` — Standalone standard-library checker verifying Theorem 3.4(c),(d) end-to-end in exact integer/rational arithmetic (`< 1 s`).
+  - `kstar_certificates.json` — Reduced bases of $\Lambda_{n,k^*(n)}$, exact squared Gram--Schmidt norms, and violated majorisation instances $(p,J)$ of eq. (3) for $14 \le n \le 40$.
+  - `kstar_witnesses.json` — Archived witness arrangements proving $k^*(n) = U(n)$ for all $5 \le n \le 40$.
   - `kstar_beyond40.json` — Archived witness arrangements proving $k^*(n) \ge U(n)$ for $41 \le n \le 46$.
 - **Interleaved-dipole & complementary-row constructions:**
   - `kstar_chain.py` / `kstar_chain.log` — Exact verification of Proposition 3.10 across all residue classes ($n \equiv 0, 2 \pmod 4$ and odd $n$), Lemma 3.9, and eq. (5).
   - `kstar_subset_sums.py` / `kstar_subset_sums.json` — Verification of the non-overlapping dipole precursor.
-  - `constructions.py`, `twin_squares.py` — Two independent implementations of Lemma B.1 complementary-row semi-magic squares.
+  - `constructions.py`, `twin_squares.py` — Two independent implementations of complementary-row seed squares for local search.
 - **Independent lattice enumerators & search tools:**
   - `kstar_verify.py` / `kstar_verify.json` / `kstar_verify.log` — Primary exact LLL (`DomainMatrix.lll_transform()`) + Fincke--Pohst lattice enumerator through $n = 100$.
   - `kstar_enum_independent.py` — Independent exact-arithmetic LLL + Fincke--Pohst enumerator and certificate writer ($14 \le n \le 40$).

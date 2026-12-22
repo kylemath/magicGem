@@ -132,9 +132,9 @@
 \maketitle
 
 \begin{abstract}
-Every semi-magic square of order $n$ automatically satisfies a hierarchy of axial polynomial moment identities equating its power-weighted row and column sums to those of a balanced grid ($\sum_{i,j}s_{ij}j^m=\sum_{i,j}s_{ij}i^m=M(n)\sum_j j^m$ for all $m\ge1$, where $M(n)=n(n^2+1)/2$). Imposing these identities through degree $k$ defines two parallel nested filtrations on the symmetric group $S_{n^2}$: the axial filtration $\mathcal{Z}_1(n)\supseteq\dots\supseteq\mathcal{Z}_{n-1}(n)$ collapsing to the semi-magic squares at the \emph{permutation threshold} $k^*(n)$, and its diagonal-balanced slice $\mathcal{M}_k(n)$ collapsing to the magic squares at the \emph{magic permutation threshold} $k_{\mathrm{mag}}^*(n)\le k^*(n)$. Whereas real arrays require all $n-1$ moments by Vandermonde invertibility, the bounded distinct-entry permutation constraint forces the axial filtration to collapse strictly earlier once $n\ge14$.
+Every semi-magic square of order $n$ automatically satisfies a hierarchy of axial polynomial moment identities equating its power-weighted row and column sums to those of a balanced grid ($\sum_{i,j}s_{ij}j^m=\sum_{i,j}s_{ij}i^m=M(n)\sum_j j^m$ for all $m\ge1$, where $M(n)=n(n^2+1)/2$). Imposing these identities through degree $k$ on permutations of $\{1,\dots,n^2\}$ defines an axial filtration $\mathcal{Z}_1(n)\supseteq\dots\supseteq\mathcal{Z}_{n-1}(n)$ collapsing to the semi-magic squares at the \emph{permutation threshold} $k^*(n)$, while intersecting with balanced main diagonals defines $\mathcal{M}_k(n)$ collapsing to the magic squares at $k_{\mathrm{mag}}^*(n)$. In terms of column-sum deviations $\gamma_j$, the degree-$k$ conditions place $\gamma$ in the vanishing lattice $\Lambda_{n,k}$ of integer polynomials $\sum_j\gamma_j t^j$ divisible by $(t-1)^{k+1}$ (a Prouhet--Tarry--Escott system) inside the column-feasibility permutohedron $\Pi(v)$, yielding a four-level relaxation chain $n-1 \ge U(n) \ge k^*(n) \ge k_{\mathrm{mag}}^*(n)$, where $n-1$ is the Vandermonde threshold on $\R^{n\times n}$ and $U(n)$ is the collapse degree of $\Lambda_{n,k}\cap\Pi(v)$.
 
-In terms of the column-sum deviations $\gamma_j$, the degree-$k$ conditions state that $\sum_j\gamma_jt^j$ is divisible by $(t-1)^{k+1}$, linking $k^*(n)$ to integer polynomials with a high-order zero at $1$ and the Prouhet--Tarry--Escott problem. While Schur's bound on real zeros yields $k^*(n)\le\lfloor\sqrt{2(n-1)\log(n^4/4)}\rfloor$, we prove a universal realisability lower bound $k^*(n)\ge(\sqrt{12}-o(1))\sqrt n$ for every order $n$ by constructing interleaved-dipole semi-magic squares with complementary row pairs across all residue classes and applying a pigeonhole argument to binomial moments, matching the unrestricted Dirichlet box-principle constant on the vanishing lattice. We also determine $k^*(n)$ by hand through $n=17$ ($n-1$ for $3\le n\le13$, $n-2$ for $14\le n\le17$, and $\le n-3$ for all $n\ge18$), certify exact values through $n=40$ via exact lattice enumeration in the column-feasibility permutohedron, and show that diagonal balance drops the threshold at order $3$ ($k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$) but not at order $4$ ($k_{\mathrm{mag}}^*(4)=3=k^*(4)$).
+While Schur's bound on real zeros gives $U(n)\le\lfloor\sqrt{2(n-1)\log(n^4/4)}\rfloor$, we prove a universal realisability lower bound $k^*(n)\ge(\sqrt{12}-o(1))\sqrt n$ for every order $n$ by constructing interleaved-dipole semi-magic squares with complementary row pairs across all residue classes and applying a pigeonhole collision to binomial moments, matching the unrestricted Dirichlet box-principle constant on $\Lambda_{n,k}\cap\Pi(v)$. We also prove by hand that $k^*(n)=U(n)=n-1$ for $3\le n\le13$, $k^*(n)=U(n)=n-2$ for $14\le n\le17$, and $U(n)\le n-3$ for all $n\ge18$, certify $k^*(n)=U(n)$ through $n=40$ via exact rational lattice enumeration (conjecturing equality for all $n$), and show that $k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$ whereas $k_{\mathrm{mag}}^*(4)=3=k^*(4)$.
 
 \medskip
 \noindent\textbf{Keywords:} magic squares; Prouhet--Tarry--Escott problem; integer polynomials; permutation threshold; permutohedron
@@ -147,49 +147,43 @@ In terms of the column-sum deviations $\gamma_j$, the degree-$k$ conditions stat
 \label{sec:introduction}
 
 Magic squares are among the oldest objects of recreational mathematics, with constructions for every order known since the seventeenth century \cite{andrews1960magic,pickover2002zen}.
-The modern literature approaches them through Ehrhart theory for non-negative integer matrices with prescribed line sums \cite{stanley1973magic,ehrhart1973magic,ahmed2003polyhedral}, inside-out polytopes enforcing pairwise distinct entries \cite{beck2006insideout,beck2010enumeration}, linear-algebraic and spectral invariants \cite{ward1980vector,loly2009spectra,nordgren2012properties}, and multipole or inertia moments \cite{loly2004invariance,rogers2004inertia,rogers2005multipole}.
+Modern work approaches them through Ehrhart theory for non-negative integer matrices with prescribed line sums \cite{stanley1973magic,ehrhart1973magic,ahmed2003polyhedral}, inside-out polytopes enforcing pairwise distinct entries \cite{beck2006insideout,beck2010enumeration}, linear-algebraic and spectral invariants \cite{ward1980vector,loly2009spectra,nordgren2012properties}, and multipole or inertia moments \cite{loly2004invariance,rogers2004inertia,rogers2005multipole}.
 
 \begin{definition}[Magic square]
 \label{def:magic_square}
 An \emph{arrangement} of order $n$ is a bijection $S=(s_{ij})$ from the cells of the $n\times n$ grid onto $\{1,\dots,n^2\}$.
-It is a \emph{magic square} if every row, every column and both main diagonals sum to the magic constant $M(n)=n(n^2+1)/2$, and \emph{semi-magic} if every row and every column do.
+It is a \emph{magic square} if every row, every column, and both main diagonals sum to the magic constant $M(n)=n(n^2+1)/2$, and \emph{semi-magic} if every row and every column do.
 \end{definition}
 
 Centring both the grid coordinates and the entries around zero (\Cref{def:coords}), $(x_j,y_i)=(j-\frac{n-1}2,\frac{n-1}2-i)$ and $z_{ij}=s_{ij}-\frac{n^2+1}2$, every semi-magic square automatically satisfies all axial polynomial moment identities $\sum_{i,j}z_{ij}x_j^m=\sum_{i,j}z_{ij}y_i^m=0$ for $m\ge1$.
 In the companion paper \cite{mathewson_gems}, the lifted points $(x_j,y_i,z_{ij})\in\R^3$ are studied geometrically through their convex hull (the \emph{Magic Gem} of $S$).
 Here we ask a complementary algebraic and combinatorial question: \emph{how many axial polynomial moments are needed to force exact row- and column-sum balance when the entries are constrained to be a permutation of $\{1,\dots,n^2\}$?}
 
-Imposing the vanishing of the first $k$ axial moments defines two parallel nested filtrations on the symmetric group $S_{n^2}$—an axial filtration $\mathcal{Z}_k(n)$ collapsing to the semi-magic squares, and its diagonal-balanced slice $\mathcal{M}_k(n)=\mathcal{Z}_k(n)\cap\{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}$ collapsing to the magic squares:
-\begin{align*}
-S_{n^2}\ &\supseteq\ \mathcal{Z}_1(n)\ \supseteq\ \mathcal{Z}_2(n)\ \supseteq\ \cdots\ \supseteq\ \mathcal{Z}_{k^*(n)}(n)\ =\ \{\text{semi-magic squares of order }n\},\\
-\{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}\ &\supseteq\ \mathcal{M}_1(n)\ \supseteq\ \mathcal{M}_2(n)\ \supseteq\ \cdots\ \supseteq\ \mathcal{M}_{k_{\mathrm{mag}}^*(n)}(n)\ =\ \{\text{magic squares of order }n\}.
-\end{align*}
-For real-valued arrays—or unbounded non-negative integer magic cones—Vandermonde invertibility forces the axial filtration to require all $n-1$ moments (\Cref{prop:hierarchy}).
-For permutation arrangements, by contrast, the bounded distinct-entry constraint causes $\mathcal{Z}_k(n)$ to collapse strictly before $n-1$ once $n\ge14$.
-We call the collapse degree $k^*(n)$ the \emph{permutation threshold}, and $k_{\mathrm{mag}}^*(n)\le k^*(n)$ the \emph{magic permutation threshold} (\Cref{def:kstar}).
-
-In terms of the column-sum deviation vector $\gamma=(\gamma_0,\dots,\gamma_{n-1})$, the degree-$k$ conditions state that the generating polynomial $P_\gamma(t)=\sum_j\gamma_jt^j$ is divisible by $(t-1)^{k+1}$, and similarly for the rows (\Cref{lem:poly_form}).
-Equivalently, $\gamma$ lies in the vanishing lattice $\Lambda_{n,k}=\{\gamma\in\Z^n:(t-1)^{k+1}\mid P_\gamma(t)\}$, so its positive and negative parts form a Prouhet--Tarry--Escott system \cite{wright1959prouhet,borwein2002computational}.
-Our main theorem (\Cref{thm:perm_threshold}) brackets $k^*(n)$ across all orders and determines it exactly through order $40$:
+To study this question systematically, we track how the moment collapse degree changes across four progressively tighter domains.
+On arbitrary zero-sum real arrays, Vandermonde invertibility forces all $n-1$ moments to be independent (\Cref{prop:hierarchy}).
+For an arrangement in $S_{n^2}$, however, the column-sum deviation vector $\gamma=(\gamma_0,\dots,\gamma_{n-1})$ is an integer vector whose generating polynomial $P_\gamma(t)=\sum_j\gamma_j t^j$ vanishes at $t=1$ to order $k+1$—placing $\gamma$ in the Prouhet--Tarry--Escott vanishing lattice $\Lambda_{n,k}$ \cite{wright1959prouhet,borwein2002computational}—and whose partial sums are majorised by the extremal column sums of $\{1,\dots,n^2\}$, confining $\gamma$ to a permutohedron $\Pi(v)\subset\R^n$ (\Cref{lem:col_feasible}).
+Writing $U(n)$ for the least degree $k$ at which $\Lambda_{n,k}\cap\Pi(v)=\{0\}$, $k^*(n)$ for the \emph{permutation threshold} at which the axial moment class $\mathcal{Z}_k(n)\subseteq S_{n^2}$ collapses to the semi-magic squares, and $k_{\mathrm{mag}}^*(n)$ for the collapse degree of the diagonal-balanced slice $\mathcal{M}_k(n)\subseteq\mathcal{Z}_k(n)$, we obtain a four-level relaxation chain (\Cref{def:kstar}):
 \[
-(\sqrt{12}-o(1))\sqrt n\ \le\ k^*(n)\ \le\ \Bigl\lfloor\sqrt{2(n-1)\log(n^4/4)}\Bigr\rfloor\ \le\ 2\sqrt2\,\sqrt{n\log n},
+n - 1 \ \ge\ U(n) \ \ge\ k^*(n) \ \ge\ k_{\mathrm{mag}}^*(n).
 \]
-with $k^*(n)=n-1$ for $3\le n\le13$, $k^*(n)=n-2$ for $14\le n\le17$, $k^*(n)\le n-3$ for all $n\ge18$ (all proved by hand), and certified exact values for $18\le n\le40$ (\Cref{tab:kstar}).
 
-The upper bound is Schur's bound on real zeros \cite{schur1933,erdosturan1950} applied to the symmetrised polynomial $Q(t^2)$, using only the $\ell^1$ bound $\|\gamma\|_1\le n^4/4$ (\Cref{lem:col_feasible}); the same asymptotic order $\sqrt{n\log n}$ also follows from Mignotte's height bound \cite{mignotte1982,amoroso1995} and Coppersmith--Rivlin-type inequalities \cite{BEK1999,erdelyi2016}.
-In the opposite direction, Dirichlet's box principle (or Siegel's lemma \cite{bombieri1987low}) unconditionally produces nonzero integer vectors in $\Lambda_{n,k}$ of permutation scale vanishing at $1$ to order $(\sqrt{12}-o(1))\sqrt n$, leaving the classical $\sqrt{\log n}$ gap between constructions and upper bounds for integer polynomials with a high-order zero at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995,BEK1999}.
-The essential new ingredient of our lower bound is \emph{permutation realisability}: the deviation vector $\gamma$ must arise from an actual bijection onto $\{1,\dots,n^2\}$ whose row sums all equal $M(n)$.
-We achieve this for every order $n$—matching the unrestricted lattice constant $\sqrt{12}$ with no loss—by constructing semi-magic squares with $n/2-O(1)$ pairs of complementary rows whose adjacent-column swap differences form shifted arithmetic progressions of step $8$, and applying a pigeonhole collision on binomial moments to interleaved horizontal swaps (\Cref{sec:kstar_lower}, Appendix~\ref{sec:app_twin}).
+Our main theorem (\Cref{thm:perm_threshold}) analyses the first two gaps in this chain across all orders and determines $k^*(n)$ and $U(n)$ exactly through order $40$:
+\[
+(\sqrt{12}-o(1))\sqrt n\ \le\ k^*(n)\ \le\ U(n)\ \le\ \Bigl\lfloor\sqrt{2(n-1)\log(n^4/4)}\Bigr\rfloor\ \le\ 2\sqrt2\,\sqrt{n\log n},
+\]
+with $k^*(n)=U(n)=n-1$ for $3\le n\le13$, $k^*(n)=U(n)=n-2$ for $14\le n\le17$, $U(n)\le n-3$ for all $n\ge18$ (all proved by hand), and certified exact equality $k^*(n)=U(n)$ for $18\le n\le40$ (\Cref{tab:kstar}).
 
-Geometrically, the majorisation inequalities satisfied by column deviations define a permutohedron $\Pi(v)\subset\R^n$ (\Cref{lem:col_feasible}).
-Writing $U(n)$ for the least degree at which $(\Lambda_{n,k}\cap\Pi(v))\setminus\{0\}=\emptyset$, we have $k^*(n)\le U(n)$ for every $n$; exact lattice enumeration backed by sub-second arithmetic certificates verifies $k^*(n)=U(n)$ for all $3\le n\le40$, explicit witnesses verify $k^*(n)\ge U(n)$ unconditionally through $n=46$ (against uncertified $U(n)$), and we conjecture that $k^*(n)=U(n)$ for every order (\Cref{conj:lattice}).
-Finally, comparing the two filtrations at small orders shows that adjoining the two main diagonals drops the threshold at $n=3$ ($k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$) by an elementary parity-and-squares argument, whereas an explicit diagonal-balanced witness restores equality already at $n=4$ ($k_{\mathrm{mag}}^*(4)=3=k^*(4)$; \Cref{sec:magic_slice}).
+The upper bound $U(n)\le\lfloor\sqrt{2(n-1)\log(n^4/4)}\rfloor$ comes from Schur's bound on real zeros \cite{schur1933,erdosturan1950} applied to a symmetrised divisor of $P_\gamma(t)$, whereas Dirichlet's box principle unconditionally produces nonzero lattice vectors in $\Lambda_{n,k}\cap\Pi(v)$ up to $k=(\sqrt{12}-o(1))\sqrt n$, situating $U(n)$ inside the classical $\sqrt{\log n}$ gap for integer polynomials with a high-order zero at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995,BEK1999} (\Cref{sec:kstar_upper}).
+The essential combinatorial step is bridging the second inequality $U(n)\ge k^*(n)$—\emph{permutation realisability}—where $\gamma$ cannot be chosen freely in $\Lambda_{n,k}\cap\Pi(v)$ but must arise from a bijection onto $\{1,\dots,n^2\}$ with balanced rows.
+We prove that realisability incurs zero asymptotic loss at the $\sqrt n$ scale by constructing semi-magic squares across all residue classes with $n/2-O(1)$ pairs of complementary rows whose adjacent-column swap differences contain shifted arithmetic progressions of step $8$, and applying a pigeonhole collision on binomial moments to interleaved horizontal swaps (\Cref{sec:kstar_lower}, Appendix~\ref{sec:app_twin}).
+Moreover, exact rational Fincke--Pohst certificates through $n=40$ and witness searches through $n=46$ reveal no finite-$n$ gap between $k^*(n)$ and $U(n)$, motivating our conjecture that $k^*(n)=U(n)$ for every order (\Cref{conj:lattice}).
+Finally, for the third inequality $k^*(n)\ge k_{\mathrm{mag}}^*(n)$, an elementary parity-and-squares argument proves strict drop at order $3$ ($k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$), whereas an explicit diagonal-balanced witness restores equality already at order $4$ ($k_{\mathrm{mag}}^*(4)=3=k^*(4)$; \Cref{sec:magic_slice}).
 
 \paragraph{Organisation.}
-\Cref{sec:background} introduces centred coordinates, line deviations, and the polynomial form of the axial moment hierarchy (including Loly's moment-of-inertia invariant).
-\Cref{sec:theory} defines the filtrations $\mathcal{Z}_k(n)$ and $\mathcal{M}_k(n)$ and proves \Cref{thm:perm_threshold} (upper bound in \Cref{sec:kstar_upper}, interleaved-dipole lower bound in \Cref{sec:kstar_lower}, exact values and the permutohedron conjecture in \Cref{sec:kstar_exact}, and the small-order diagonal slice in \Cref{sec:magic_slice}).
-\Cref{sec:discussion} collects open questions.
-Appendix~\ref{sec:appendix} documents the exact rational lattice certification and verification scripts in \texttt{anc/}, and Appendix~\ref{sec:app_twin} gives the explicit interleaved-dipole constructions for $n\equiv2\pmod4$ and odd $n\ge35$.
+\Cref{sec:background} sets up centred coordinates, line deviations, and the polynomial form of the axial moment hierarchy.
+\Cref{sec:theory} establishes the relaxation chain and proves \Cref{thm:perm_threshold}: upper bounds on $U(n)$ in \Cref{sec:kstar_upper}, the universal interleaved-dipole lower bound on $k^*(n)$ in \Cref{sec:kstar_lower}, exact thresholds and \Cref{conj:lattice} in \Cref{sec:kstar_exact}, and the small-order diagonal slice in \Cref{sec:magic_slice}.
+\Cref{sec:discussion} outlines open problems along the relaxation chain.
+Appendix~\ref{sec:appendix} documents the exact rational lattice certificates and verification scripts, and Appendix~\ref{sec:app_twin} completes the interleaved-dipole constructions for $n\equiv2\pmod4$ and odd $n\ge35$.
 
 
 \section{Centred coordinates and axial polynomial moments}
@@ -199,217 +193,211 @@ Appendix~\ref{sec:appendix} documents the exact rational lattice certification a
 \label{sec:bg_coords}
 
 Throughout, $n\ge3$ and $N=n^2$.
-Cells of the $n\times n$ grid are pairs $c=(i,j)$ with $0\le i,j\le n-1$ ($i$ the row from the top, $j$ the column from the left); ordering the grid row-major identifies the set of all arrangements of order $n$ with the symmetric group $S_{n^2}$.
+Cells of the $n\times n$ grid are indexed by pairs $c=(i,j)$ with $0\le i,j\le n-1$ ($i$ the row from the top, $j$ the column from the left); ordering the grid row-major identifies the set of all arrangements of order $n$ with the symmetric group $S_{n^2}$.
 
 \begin{definition}[Centred coordinates]
 \label{def:coords}
-To the cell $(i,j)$ of an arrangement $S$ assign
+To each cell $(i,j)$ of an arrangement $S=(s_{ij})$ assign
 \begin{equation}
-x_{ij}=x_j=j-\frac{n-1}{2},\qquad y_{ij}=y_i=\frac{n-1}{2}-i,\qquad z_{ij}=s_{ij}-\frac{N+1}{2}.
+x_j=j-\frac{n-1}{2},\qquad y_i=\frac{n-1}{2}-i,\qquad z_{ij}=s_{ij}-\frac{N+1}{2}.
 \label{eq:coords}
 \end{equation}
-We call $z=z(S)$ the \emph{centred entries} of $S$, and regard $x$, $y$ and $z$ as functions on the cells.
+We call $z=(z_{ij})$ the \emph{centred entries} of $S$; an arbitrary real matrix $z\in\R^{n\times n}$ is \emph{centred} if $\sum_{i,j}z_{ij}=0$.
 \end{definition}
 
-A \emph{line} is one of the $n$ rows $R_i$, the $n$ columns $C_j$, the main diagonal $D_{\mathrm m}=\{i=j\}$, or the anti-diagonal $D_{\mathrm a}=\{i+j=n-1\}$, and $\mathbf 1_L$ denotes the indicator of a line $L$.
-Because each line has $n$ cells and $M(n)=n\cdot\frac{N+1}2$, the \emph{deviation} of a line is
+A \emph{line} $L$ of the grid is one of the $n$ rows $R_i$, the $n$ columns $C_j$, the main diagonal $D_{\mathrm m}=\{i=j\}$, or the anti-diagonal $D_{\mathrm a}=\{i+j=n-1\}$.
+Because each line contains $n$ cells and $M(n)=n(N+1)/2$, the \emph{deviation} of a line is simply the sum of the centred entries along it:
 \begin{equation}
 \delta_L(S)=\sum_{c\in L}s_c-M(n)=\sum_{c\in L}z_c.
 \label{eq:line_dev}
 \end{equation}
-We write $\rho_i$, $\gamma_j$, $\delta_{\mathrm m}$, $\delta_{\mathrm a}$ for the deviations of row $i$, column $j$, and the two main diagonals; since $\sum_c z_c=0$, we always have $\sum_i\rho_i=\sum_j\gamma_j=0$.
-On the space $\mathcal F=\R^{\text{cells}}$ of real functions on the grid, we equip $\mathcal F$ with the normalised inner product $\langle f,g\rangle=\frac1N\sum_cf_cg_c$ and call $f\in\mathcal F$ \emph{centred} if $\langle f,\mathbf 1\rangle=0$.
-For vectors in $\R^n$, such as $\rho$ and $\gamma$, $\|\cdot\|_1$ and $\|\cdot\|_2$ denote the usual $\ell^1$ and Euclidean norms.
-For every arrangement, $x$, $y$, and $z$ are centred, with $\langle x,x\rangle=\langle y,y\rangle=(n^2-1)/12$, $\langle z,z\rangle=(N^2-1)/12$, $\langle x,y\rangle=0$, and $\langle\mathbf 1_L,z\rangle=\delta_L/N$ for every line $L$.
+We write $\rho_i=\sum_j z_{ij}$ and $\gamma_j=\sum_i z_{ij}$ for the row and column deviations ($\rho,\gamma\in\R^n$), and $\delta_{\mathrm m},\delta_{\mathrm a}$ for the two main-diagonal deviations.
+Since every arrangement satisfies $\sum_{i,j}z_{ij}=0$, we always have $\sum_i\rho_i=\sum_j\gamma_j=0$, while $\sum_j x_j=\sum_i y_i=0$ and $\sum_j x_j^2=\sum_i y_i^2=n(n^2-1)/12$.
+For vectors in $\R^n$, $\|\cdot\|_1$ and $\|\cdot\|_2$ denote the standard $\ell^1$ and Euclidean norms.
 
 \subsection{The axial moment hierarchy}
 \label{sec:theory_hierarchy}
 
-For any centred $f\in\mathcal F$, let $\gamma_j(f)=\sum_if_{ij}$ and $\rho_i(f)=\sum_jf_{ij}$ be its column and row sums; for $f=z(S)$ these are the deviations $\gamma,\rho$ of $S$.
-For $\gamma\in\R^n$, put $P_\gamma(t)=\sum_{j=0}^{n-1}\gamma_jt^j$.
+For any centred real array $z\in\R^{n\times n}$, let $\gamma_j(z)=\sum_i z_{ij}$ and $\rho_i(z)=\sum_j z_{ij}$ denote its column and row sums, and associate to any vector $\gamma\in\R^n$ the generating polynomial $P_\gamma(t)=\sum_{j=0}^{n-1}\gamma_j t^j$.
 
 \begin{definition}[Degree-$k$ conditions]
 \label{def:degree_k}
-A centred $f\in\mathcal F$ satisfies the \emph{degree-$k$ conditions} ($k\ge1$) if $\langle x^{m},f\rangle=\langle y^{m},f\rangle=0$ for $1\le m\le k$.
-For $f=z(S)$ these read $\sum_{i,j}z_{ij}x_j^m=\sum_{i,j}z_{ij}y_i^m=0$.
+A centred array $z\in\R^{n\times n}$ satisfies the \emph{degree-$k$ conditions} ($k\ge1$) if
+\[
+\sum_{i,j}z_{ij}x_j^m=\sum_{i,j}z_{ij}y_i^m=0\qquad\text{for all }1\le m\le k.
+\]
 \end{definition}
 
 \begin{lemma}[Polynomial form]
 \label{lem:poly_form}
-If $\varphi$ depends only on the column index, $\langle\varphi,f\rangle=\frac1N\sum_j\varphi(j)\gamma_j(f)$; similarly for rows.
-For $\gamma\in\R^{n}$ and $k\ge0$ the following are equivalent:
-(i)~$\sum_jx_j^{m}\gamma_j=0$ for $0\le m\le k$;
+For any $z\in\R^{n\times n}$ and any function $\varphi$ of one coordinate, $\sum_{i,j}z_{ij}\varphi(j)=\sum_j\gamma_j(z)\varphi(j)$ and $\sum_{i,j}z_{ij}\varphi(i)=\sum_i\rho_i(z)\varphi(i)$.
+Moreover, for $\gamma\in\R^{n}$ and $k\ge0$ the following are equivalent:
+(i)~$\sum_j x_j^{m}\gamma_j=0$ for $0\le m\le k$;
 (ii)~$\sum_j\binom{j}{r}\gamma_j=0$ for $0\le r\le k$;
 (iii)~$(t-1)^{k+1}$ divides $P_\gamma(t)$.
-Hence a centred $f$ satisfies the degree-$k$ conditions if and only if $(t-1)^{k+1}$ divides both $P_{\gamma(f)}$ and $P_{\rho(f)}$.
+Consequently, a centred array $z$ satisfies the degree-$k$ conditions if and only if $(t-1)^{k+1}$ divides both $P_{\gamma(z)}(t)$ and $P_{\rho(z)}(t)$.
 \end{lemma}
 
 \begin{proof}
-The first statement is $\sum_{i,j}\varphi(j)f_{ij}=\sum_j\varphi(j)\gamma_j(f)$.
-The families $(x_j^{m})_{m\le k}$ and $(\binom{j}{r})_{r\le k}$ both span the restrictions to $\{0,\dots,n-1\}$ of the polynomials of degree at most $k$ in $j$, so (i)$\Leftrightarrow$(ii); and $P_\gamma(t)=\sum_{r}\bigl(\sum_j\binom jr\gamma_j\bigr)(t-1)^{r}$ is the Taylor expansion at $t=1$, so (ii)$\Leftrightarrow$(iii).
-The case $m=0$ of (i) holds for every centred $f$.
+Summing first over $i$ (or $j$) gives the reduction to $\gamma(z)$ and $\rho(z)$.
+The families $(x_j^{m})_{0\le m\le k}$ and $(\binom{j}{r})_{0\le r\le k}$ both span the space of polynomials of degree at most $k$ on $\{0,\dots,n-1\}$, giving (i)$\Leftrightarrow$(ii), while the Taylor expansion $P_\gamma(t)=\sum_{r\ge0}\bigl(\sum_j\binom jr\gamma_j\bigr)(t-1)^{r}$ at $t=1$ gives (ii)$\Leftrightarrow$(iii).
+For centred $z$, the $m=0$ conditions $\sum_j\gamma_j(z)=\sum_i\rho_i(z)=0$ hold automatically.
 \end{proof}
 
 \begin{proposition}[Real-array moment threshold]
 \label{prop:hierarchy}
-Let $n\ge3$ and let $f\in\mathcal F$ be centred.
+Let $n\ge3$ and let $z\in\R^{n\times n}$ be centred.
 \begin{enumerate}
-\item[(a)] If $\gamma(f)=\rho(f)=0$, then $\langle a(x)+b(y),f\rangle=0$ for all functions $a,b$ on $\{x_0,\dots,x_{n-1}\}$; in particular $f$ satisfies the degree-$k$ conditions for every $k$.
-For $f=z(S)$ with $S$ magic, also $\langle a(x)+b(y)+c_1\mathbf 1_{D_{\mathrm m}}+c_2\mathbf 1_{D_{\mathrm a}},z\rangle=0$.
-\item[(b)] If $k\ge n-1$, the degree-$k$ conditions imply $\gamma(f)=\rho(f)=0$.
-\item[(c)] If $1\le k\le n-2$, the function $f_{ij}=\frac1n(-1)^{j}\binom{k+1}{j}$ ($0\le j\le k+1$), $f_{ij}=0$ ($j>k+1$), satisfies the degree-$k$ conditions but not the degree-$(k+1)$ conditions, and $\gamma(f)\ne0$.
+\item[(a)] If $\gamma(z)=\rho(z)=0$, then $\sum_{i,j}z_{ij}\bigl(a(x_j)+b(y_i)\bigr)=0$ for all functions $a,b$; in particular $z$ satisfies the degree-$k$ conditions for every $k\ge1$.
+\item[(b)] If $k\ge n-1$, the degree-$k$ conditions imply $\gamma(z)=\rho(z)=0$.
+\item[(c)] For every $1\le k\le n-2$, the centred array $z_{ij}=\frac1n(-1)^{j}\binom{k+1}{j}$ ($0\le j\le k+1$), $z_{ij}=0$ ($j>k+1$), satisfies the degree-$k$ conditions with $\gamma(z)\ne0$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(a) is the first statement of \Cref{lem:poly_form}.  (b) A nonzero polynomial of degree at most $n-1$ is not divisible by $(t-1)^{n}$.  (c) Here $\rho(f)=0$ and $P_{\gamma(f)}(t)=(1-t)^{k+1}$.
+Part~(a) follows immediately from \Cref{lem:poly_form}; (b)~holds because no nonzero polynomial of degree at most $n-1$ is divisible by $(t-1)^{n}$; and in~(c), $\rho(z)=0$ while $P_{\gamma(z)}(t)=(1-t)^{k+1}$.
 \end{proof}
 
-Part (a) contains the vanishing of the centre of mass $\sum_cz_c(x_c,y_c)$ and of all axial moments $\sum_cz_cx_c^m$, $\sum_cz_cy_c^m$ of a semi-magic square, in the spirit of the multipole analysis of a magic cube by Rogers and Loly \cite{rogers2005multipole}.
-Parts (b) and (c) express Vandermonde invertibility on $\{0,\dots,n-1\}$: without the permutation constraint, all $n-1$ moments are needed to force semi-magicness.
-In contrast, mixed moments such as $\sum_cz_cx_cy_c$ are not determined by the line sums (for instance, among the $880$ Fr\'enicle $D_4$-orbits of $4\times4$ magic squares \cite{frenicle1693,beck2010enumeration}, $\sum_cz_cx_cy_c$ vanishes on only $56$ and reaches $60$ on square $\#45$ of \cite{mathewson_gems}).
-For completeness, we note how Loly's well-known moment-of-inertia invariant sits inside the degree-$2$ level of this hierarchy.
-
-\begin{corollary}[Loly's invariant {\cite{loly2004invariance}}]
-\label{cor:loly}
-Let $I(S)=\sum_{i,j}s_{ij}(x_{j}^{2}+y_{i}^{2})$ be the moment of inertia about the centre of the masses $s_{ij}$ placed at $(x_j,y_i)$.  For every arrangement,
-\begin{equation}
-I(S)=N\,\langle x^{2}+y^{2},z\rangle+\frac{n^{2}(n^{4}-1)}{12}
-=\sum_j x_j^{2}\gamma_j+\sum_i y_i^{2}\rho_i+\frac{n^{2}(n^{4}-1)}{12}.
-\label{eq:loly_identity}
-\end{equation}
-Hence $I(S)=n^{2}(n^{4}-1)/12$ if and only if the single condition $\langle x^2+y^2,z\rangle=0$ holds; it is implied by the degree-$2$ conditions, hence by the semi-magic property.
-\end{corollary}
-
-\begin{proof}
-Substitute $s_{ij}=z_{ij}+\frac{N+1}2$ and apply \Cref{lem:poly_form}, using $\sum_{i,j}(x_j^{2}+y_i^{2})=n^2(n^2-1)/6$.
-\end{proof}
+\begin{remark}[Physical invariants and mixed moments]
+\label{rem:loly_mixed}
+Part~(a) recovers the vanishing of the centre of mass $\sum_{i,j}z_{ij}(x_j,y_i)$ and all axial multipole moments of a semi-magic square \cite{rogers2005multipole}.
+At degree $m=2$, substituting $s_{ij}=z_{ij}+\frac{N+1}2$ into the planar moment of inertia $I(S)=\sum_{i,j}s_{ij}(x_j^2+y_i^2)$ yields $I(S)=\sum_j x_j^2\gamma_j+\sum_i y_i^2\rho_i+n^2(n^4-1)/12$, recovering Loly's theorem \cite{loly2004invariance} that every semi-magic square of order $n$ has $I(S)=n^2(n^4-1)/12$ (a single scalar trace that is far weaker than the full degree-$2$ conditions).
+By contrast, mixed bivariate moments are unconstrained by row, column, and main-diagonal sums: among the $880$ Fr\'enicle $D_4$-orbits of $4\times4$ magic squares \cite{frenicle1693,beck2010enumeration}, the product of inertia $\sum_{i,j}z_{ij}x_j y_i$ vanishes on only $56$ orbits and reaches $60$ on square $\#45$ of \cite{mathewson_gems} (whereas at $n=3$ central symmetry $s_c+s_{-c}=10$ forces $\sum_{i,j}z_{ij}x_j y_i=0$ on all eight magic squares).
+\end{remark}
 
 
 \section{The permutation threshold}
 \label{sec:theory}
 
-\subsection{The filtrations and main theorem}
+\subsection{The relaxation hierarchy and main theorem}
 \label{sec:kstar}
 
-By \Cref{prop:hierarchy}, for real-valued $f$ the degree-$k$ conditions force equal row and column sums exactly when $k\ge n-1$.
-For arrangements of order $n$, let $\mathcal{Z}_k(n)$ denote the set of arrangements satisfying the degree-$k$ conditions, and let $\mathcal{M}_k(n)=\mathcal{Z}_k(n)\cap\{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}$ denote its diagonal-balanced slice. This gives two parallel nested filtrations:
+By \Cref{prop:hierarchy}, arbitrary centred real arrays require all $n-1$ axial moments to force vanishing row and column sums.
+When $S\in S_{n^2}$ is a permutation arrangement of $\{1,\dots,N\}$, let $\mathcal{Z}_k(n)$ denote the set of arrangements of order $n$ satisfying the degree-$k$ conditions, and let $\mathcal{M}_k(n)=\mathcal{Z}_k(n)\cap\{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}$ denote its diagonal-balanced slice.
+These form two parallel nested filtrations:
 \begin{align*}
 S_{n^2}\ &\supseteq\ \mathcal{Z}_1(n)\ \supseteq\ \mathcal{Z}_2(n)\ \supseteq\ \cdots\ \supseteq\ \mathcal{Z}_{n-1}(n)\ =\ \{\text{semi-magic squares of order }n\},\\
 \{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}\ &\supseteq\ \mathcal{M}_1(n)\ \supseteq\ \mathcal{M}_2(n)\ \supseteq\ \cdots\ \supseteq\ \mathcal{M}_{n-1}(n)\ =\ \{\text{magic squares of order }n\}.
 \end{align*}
-Because the deviations of an arrangement are integers of bounded size, both filtrations collapse strictly before $n-1$ once $n$ is large enough (since $k_{\mathrm{mag}}^*(n)\le k^*(n)$).
 
-\begin{definition}
-\label{def:kstar}
-For $n\ge3$, the \emph{permutation threshold} $k^*(n)$ is the least $k\ge1$ such that $\mathcal{Z}_k(n)=\mathcal{Z}_{n-1}(n)$ (every arrangement of order $n$ satisfying the degree-$k$ conditions is semi-magic), and the \emph{magic permutation threshold} $k_{\mathrm{mag}}^*(n)\le k^*(n)$ is the least $k\ge1$ such that $\mathcal{M}_k(n)=\mathcal{M}_{n-1}(n)$.
-A \emph{witness} for $k^*(n)\ge K$ is an arrangement in $\mathcal{Z}_{K-1}(n)$ that is not semi-magic (and analogously in $\mathcal{M}_{K-1}(n)\setminus\mathcal{M}_{n-1}(n)$ for $k_{\mathrm{mag}}^*(n)\ge K$).
-\end{definition}
-
-By \Cref{prop:hierarchy}(b), $k^*(n)\le n-1$.
-By \Cref{lem:poly_form}, an arrangement satisfies the degree-$k$ conditions if and only if $\gamma$ and $\rho$ lie in
+By \Cref{lem:poly_form}, an arrangement belongs to $\mathcal{Z}_k(n)$ if and only if both $\gamma$ and $\rho$ lie in the vanishing lattice
 \[
 \Lambda_{n,k}=\{\gamma\in\Z^{n}:(t-1)^{k+1}\mid P_\gamma(t)\}=(t-1)^{k+1}\,\Z[t]_{<n-k-1}
 \]
-(identifying $\gamma$ with $P_\gamma$; the quotient of an integer polynomial by the monic polynomial $(t-1)^{k+1}$ has integer coefficients), a lattice of rank $n-k-1$.
-Writing $\gamma=\gamma^+-\gamma^-$ with $\gamma^\pm\ge0$, the condition $\gamma\in\Lambda_{n,k}$ says that the multisets in which $j$ occurs $\gamma^+_j$, resp.\ $\gamma^-_j$, times have equal power sums of degrees $0,\dots,k$: a Prouhet--Tarry--Escott system \cite{wright1959prouhet,borwein2002computational}.
-Small vectors in $\Lambda_{n,k}$ are classical: the Prouhet--Thue--Morse vector $\bigl((-1)^{s_2(j)}\bigr)_{0\le j<2^{k+1}}$ ($s_2$ the binary digit sum) has entries $\pm1$ and lies in $\Lambda_{2^{k+1},k}$ \cite{wright1959prouhet,allouche1999ubiquitous}, and Borwein, Erd\'elyi and K\'os construct polynomials of degree $n$ with coefficients in $\{-1,0,1\}$ vanishing to order $\ge c\sqrt{n/\log n}$ at $1$ \cite[Thm.~2.7]{BEK1999}; Borwein and Mossinghoff determine the least degree of such a polynomial with a zero of order $m$ at $1$ for $m\le10$ \cite{borwein2000height}.
+(identifying $\gamma$ with $P_\gamma$; because $(t-1)^{k+1}$ is monic, polynomial division in $\R[t]$ preserves integer coefficients), a lattice of rank $n-k-1$.
+Writing $\gamma=\gamma^+-\gamma^-$ with $\gamma^\pm\ge0$, membership $\gamma\in\Lambda_{n,k}$ states that the multisets in which $j$ occurs $\gamma^+_j$ and $\gamma^-_j$ times share equal power sums of degrees $0,\dots,k$: a Prouhet--Tarry--Escott system \cite{wright1959prouhet,borwein2002computational}.
+Short vectors in $\Lambda_{n,k}$ are classical: the Prouhet--Thue--Morse vector $\bigl((-1)^{s_2(j)}\bigr)_{0\le j<2^{k+1}}$ ($s_2$ the binary digit sum) has entries $\pm1$ and lies in $\Lambda_{2^{k+1},k}$ \cite{wright1959prouhet,allouche1999ubiquitous}; Borwein, Erd\'elyi, and K\'os construct polynomials of degree $n$ with coefficients in $\{-1,0,1\}$ vanishing at $1$ to order $\ge c\sqrt{n/\log n}$ \cite[Thm.~2.7]{BEK1999}; and Borwein and Mossinghoff determine the minimal degree of height-$1$ polynomials vanishing at $1$ to order $m\le10$ \cite{borwein2000height}.
 
 \begin{remark}[Prouhet--Thue--Morse sign patterns versus polynomial collisions]
 \label{rem:ptm_scale}
-The explicit Prouhet--Thue--Morse vector provides an exact $\pm 1$ solution to the Prouhet--Tarry--Escott system, but its recursive block-doubling structure imposes an exponential length requirement: achieving degree $k$ demands $2^{k+1}$ coordinates. Confined to $n$ columns, this algebraic rigidity restricts the vanishing degree to $2^{k+1}\le n$, yielding only $k=\Theta(\log n)$. In sharp contrast, non-constructive pigeonhole collisions in the polynomial ring $\Z[t]$ modulo $(t-1)^{k+1}$ (as employed in the proof of \Cref{thm:perm_threshold}(b) below via Siegel-type box principles) exploit the combinatorial volume of the polynomial ring, unlocking non-trivial collisions at the vastly larger $\sqrt n$ scale.
+Although the explicit Prouhet--Thue--Morse vector solves the Prouhet--Tarry--Escott system with $\pm 1$ entries, its recursive block-doubling requires $2^{k+1}\le n$ coordinates, limiting its vanishing degree on $n$ columns to $k=\Theta(\log n)$.
+By contrast, non-constructive pigeonhole collisions in $\Z[t]$ modulo $(t-1)^{k+1}$ exploit the full integer coefficient range of column deviations, unlocking vanishing degrees at the much larger $\sqrt n$ scale (\Cref{sec:kstar_lower}).
 \end{remark}
 
-The question is therefore how large $k$ can be for vectors that are column-deviation vectors of arrangements.
+In addition to integrality, the distinct-entry permutation constraint confines $\gamma$ and $\rho$ to a bounded polytope.
 
-\begin{theorem}[The permutation threshold]
-\label{thm:perm_threshold}
-\leavevmode
-\begin{enumerate}
-\item[(a)] For all $n\ge3$, $\displaystyle k^{*}(n)\le\Bigl\lfloor\sqrt{2(n-1)\log(n^{4}/4)}\Bigr\rfloor\le 2\sqrt2\,\sqrt{n\log n}$.
-\item[(b)] $\displaystyle\liminf_{n\to\infty}\frac{k^{*}(n)}{\sqrt n}\ge\sqrt{12}$.
-\item[(c)] $k^{*}(n)=n-1$ for $3\le n\le13$, $k^{*}(n)=n-2$ for $14\le n\le17$, and $k^{*}(n)\le n-3$ for every $n\ge18$.
-\item[(d)] \textup{(Computer-assisted.)} For $18\le n\le40$, $k^*(n)$ is the value given in \Cref{tab:kstar}.
-\end{enumerate}
-\end{theorem}
-
-Part (a) is Schur's bound on real zeros applied to $P_\gamma$ (\Cref{lem:schur}) and does not use that $\gamma$ comes from an arrangement beyond the bound $\|\gamma\|_1\le n^4/4$ of \Cref{lem:col_feasible}; the constant $2\sqrt2$ is about $2.83$.
-It is below $n-1$ from $n=24$ on, gives $k^*(n)\le n-3$ from $n=27$ on and improves on (c) from $n=30$ on; at $n=40$ and $n=100$ it gives $32$ and $58$, against the exact value $26$ and the uncertified computed upper bound $U(100)=45$ (\Cref{fig:kstar}).
-In part (c) the lower bounds rest on witness arrangements checked in exact arithmetic (displayed inline for $n=3,4$ and archived in \texttt{anc/} for $5\le n\le17$; Appendix~\ref{sec:appendix}), while the upper bounds are proved by hand.
-Part (d) is computer-assisted: its upper bounds come from an exact lattice enumeration backed by an arithmetic certificate, and its lower bounds from witness arrangements found by computer search and checked in exact arithmetic (\Cref{sec:kstar_exact}).
-
-\subsection{Proof of the upper bound}
-\label{sec:kstar_upper}
-
-\begin{lemma}[Majorisation bound for column deviations]
+\begin{lemma}[Majorisation and the column-feasibility permutohedron]
 \label{lem:col_feasible}
-Let $\gamma$ be the column-deviation vector of an arrangement.  For every set $J$ of $p$ columns,
+Let $\gamma$ be the column-deviation vector of an arrangement of order $n$.  For every subset $J\subseteq\{0,\dots,n-1\}$ of $p$ columns,
 \begin{equation}
 \Bigl|\sum_{j\in J}\gamma_j\Bigr|\le \frac{pn(N-pn)}{2}.
 \label{eq:col_feasible}
 \end{equation}
-In particular $|\gamma_j|\le n^{2}(n-1)/2$, $\|\gamma\|_1\le N^{2}/4$ and $\|\gamma\|_2^2\le n^5(n^2-1)/12$.  The same holds for $\rho$.
+Equivalently, $\gamma$ belongs to the \emph{permutohedron} $\Pi(v)=\operatorname{conv}\{\pi(v):\pi\in S_n\}\subset\R^n$ generated by $v_p=n(N-(2p-1)n)/2$ ($1\le p\le n$).
+In particular, every $\gamma\in\Pi(v)$ satisfies $|\gamma_j|\le n^{2}(n-1)/2$, $\|\gamma\|_1\le N^{2}/4$, and $\|\gamma\|_2^2\le\|v\|_2^2=n^5(n^2-1)/12$.  The same bounds hold for $\rho$.
 \end{lemma}
 
 \begin{proof}
-The $pn$ cells of $J$ carry distinct values, whose sum is at most that of the $pn$ largest values, $pn(2N-pn+1)/2$; subtracting $pM(n)=pn(N+1)/2$ gives the upper bound, and the lower bound is symmetric.
-With $p$ the number of positive $\gamma_j$, $\|\gamma\|_1=2\sum_{\gamma_j>0}\gamma_j\le pn(N-pn)\le N^2/4$.
-Finally, $\gamma$ is majorised by the vector $v$ with $v_p=n(N-(2p-1)n)/2$, $1\le p\le n$ (equal totals, $\sum_pv_p=0=\sum_j\gamma_j$, and \eqref{eq:col_feasible} bounds the partial sums of $\gamma$ sorted in decreasing order by $\sum_{p\le P}v_p=Pn(N-Pn)/2$). By Rado's theorem, the set of real zero-sum vectors satisfying \eqref{eq:col_feasible} is precisely the \emph{permutohedron} $\Pi(v)=\operatorname{conv}\{\pi(v):\pi\in S_n\}$; since $\|\cdot\|_2^2$ is Schur-convex, $\|\gamma\|_2^2\le\|v\|_2^2=n^5(n^2-1)/12$ for every $\gamma\in\Pi(v)$.
+The $pn$ cells in columns $J$ carry distinct integers from $\{1,\dots,N\}$, so their sum is at most the sum of the $pn$ largest entries, $pn(2N-pn+1)/2$; subtracting $pM(n)=pn(N+1)/2$ yields the upper bound in \eqref{eq:col_feasible}, and the lower bound is symmetric.
+Because $\sum_j\gamma_j=0=\sum_p v_p$ and $\sum_{p\le P}v_p=Pn(N-Pn)/2$, the inequalities \eqref{eq:col_feasible} state precisely that $\gamma$ is majorised by $v$, which by Rado's theorem characterizes $\Pi(v)$.
+Taking $p$ to be the number of positive entries of $\gamma$ gives $\|\gamma\|_1=2\sum_{\gamma_j>0}\gamma_j\le pn(N-pn)\le N^2/4$, and Schur-convexity of $\|\cdot\|_2^2$ on $\Pi(v)$ gives $\|\gamma\|_2^2\le\|v\|_2^2=n^5(n^2-1)/12$.
 \end{proof}
+
+Combining the lattice condition $\gamma\in\Lambda_{n,k}$ with the permutohedron $\Pi(v)$ and the combinatorial filtrations $\mathcal{Z}_k(n)$ and $\mathcal{M}_k(n)$ defines three natural integer thresholds below the real-array threshold $n-1$.
+
+\begin{definition}[Collapse thresholds]
+\label{def:kstar}
+For $n\ge3$, define:
+(i)~the \emph{permutohedral lattice threshold} $U(n)$ as the least $k\ge1$ such that $(\Lambda_{n,k}\cap\Pi(v))\setminus\{0\}=\emptyset$;
+(ii)~the \emph{permutation threshold} $k^*(n)$ as the least $k\ge1$ such that $\mathcal{Z}_k(n)=\mathcal{Z}_{n-1}(n)$ (every arrangement in $\mathcal{Z}_k(n)$ is semi-magic); and
+(iii)~the \emph{magic permutation threshold} $k_{\mathrm{mag}}^*(n)$ as the least $k\ge1$ such that $\mathcal{M}_k(n)=\mathcal{M}_{n-1}(n)$.
+These thresholds satisfy the four-level relaxation chain
+\begin{equation}
+n - 1 \ \ge\ U(n) \ \ge\ k^*(n) \ \ge\ k_{\mathrm{mag}}^*(n).
+\label{eq:hierarchy_chain}
+\end{equation}
+A \emph{witness} for $k^*(n)\ge K$ (resp.\ $k_{\mathrm{mag}}^*(n)\ge K$) is an arrangement in $\mathcal{Z}_{K-1}(n)\setminus\mathcal{Z}_{n-1}(n)$ (resp.\ $\mathcal{M}_{K-1}(n)\setminus\mathcal{M}_{n-1}(n)$).
+\end{definition}
+
+Indeed, \Cref{prop:hierarchy}(b) gives $U(n)\le n-1$; \Cref{lem:poly_form} and \Cref{lem:col_feasible} ensure that any witness in $\mathcal{Z}_k(n)\setminus\mathcal{Z}_{n-1}(n)$ has a nonzero deviation vector $\gamma$ or $\rho$ in $\Lambda_{n,k}\cap\Pi(v)$, giving $k^*(n)\le U(n)$; and $\mathcal{M}_k(n)\subseteq\mathcal{Z}_k(n)$ gives $k_{\mathrm{mag}}^*(n)\le k^*(n)$.
+
+\begin{theorem}[Bounds and exact values for $k^*(n)$ and $U(n)$]
+\label{thm:perm_threshold}
+\leavevmode
+\begin{enumerate}
+\item[(a)] For all $n\ge3$, $\displaystyle k^{*}(n)\le U(n)\le\Bigl\lfloor\sqrt{2(n-1)\log(n^{4}/4)}\Bigr\rfloor\le 2\sqrt2\,\sqrt{n\log n}$.
+\item[(b)] $\displaystyle\liminf_{n\to\infty}\frac{k^{*}(n)}{\sqrt n}\ge\sqrt{12}$.
+\item[(c)] $k^{*}(n)=U(n)=n-1$ for $3\le n\le13$, $k^{*}(n)=U(n)=n-2$ for $14\le n\le17$, and $k^{*}(n)\le U(n)\le n-3$ for every $n\ge18$.
+\item[(d)] \textup{(Computer-assisted.)} For $18\le n\le40$, $k^*(n)=U(n)$ equals the value given in \Cref{tab:kstar}.
+\end{enumerate}
+\end{theorem}
+
+Part~(a) applies Schur's bound on real zeros to $P_\gamma$ (\Cref{lem:schur}) using only $\|\gamma\|_1\le n^4/4$ from \Cref{lem:col_feasible}; the constant $2\sqrt2\approx2.83$ drops below $n-1$ at $n=24$, gives $U(n)\le n-3$ from $n=27$, and improves on~(c) from $n=30$ onward (giving $32$ and $58$ at $n=40$ and $n=100$, versus $k^*(40)=26$ and the uncertified lattice value $U(100)=45$; \Cref{fig:kstar}).
+Part~(b) constructs interleaved-dipole witnesses across all residue classes (\Cref{sec:kstar_lower}).
+In parts~(c) and~(d), the upper bounds bound $U(n)$—by hand for $n\le17$ and $U(n)\le n-3$, and by exact rational lattice certification for $18\le n\le40$—while the matching lower bounds construct explicit witnesses in $\mathcal{Z}_{U(n)-1}(n)\setminus\mathcal{Z}_{n-1}(n)$ (\Cref{sec:kstar_exact}, Appendix~\ref{sec:appendix}).
+
+\subsection{Upper bounds and the permutohedral lattice benchmark}
+\label{sec:kstar_upper}
 
 \begin{lemma}[Schur's bound at $t=1$]
 \label{lem:schur}
-Let $\gamma\in\Z^{n}\setminus\{0\}$ with $(t-1)^{K}\mid P_\gamma$ for some $K\ge1$.  Then $K^{2}\le 2(n-1)\log\|\gamma\|_1$.
+Let $\gamma\in\Z^{n}\setminus\{0\}$ with $(t-1)^{K}\mid P_\gamma(t)$ for some $K\ge1$.  Then $K^{2}\le 2(n-1)\log\|\gamma\|_1$.
 \end{lemma}
 
 \begin{proof}
-By a theorem of Schur \cite{schur1933} (see \cite[(1.4)]{erdosturan1950}), a real or complex polynomial $f=\sum_{j=0}^ma_jt^j$ with $a_0a_m\ne0$ has at most $\bigl(4m\log\bigl(\sum_j|a_j|/\sqrt{|a_0a_m|}\bigr)\bigr)^{1/2}$ real zeros, counted with multiplicity.
-Write $P_\gamma=t^{\nu}Q$ with $Q(0)\ne0$, and let $d=\deg Q\le n-1$.
-The nonzero coefficients of $Q$ are the nonzero entries of $\gamma$, so the product of its constant and leading coefficients is a nonzero integer, the sum of their absolute values is $\|\gamma\|_1$, and $(t-1)^K\mid Q$.
-The polynomial $Q(t^2)$ has degree $2d$, the same nonzero coefficients (hence the same constant and leading coefficients as $Q$), and is divisible by $(t^2-1)^K$, so it has the real zeros $\pm1$, each of multiplicity at least $K$.
-Hence $(2K)^2\le8d\log\|\gamma\|_1$.
+By a theorem of Schur \cite{schur1933} (see \cite[(1.4)]{erdosturan1950}), a real or complex polynomial $f=\sum_{j=0}^m a_j t^j$ with $a_0 a_m\ne0$ has at most $\bigl(4m\log\bigl(\sum_j|a_j|/\sqrt{|a_0a_m|}\bigr)\bigr)^{1/2}$ real zeros, counted with multiplicity.
+Write $P_\gamma(t)=t^{\nu}Q(t)$ with $Q(0)\ne0$, and let $d=\deg Q\le n-1$.
+The nonzero coefficients of $Q$ are the nonzero entries of $\gamma$, so the product of its constant and leading coefficients is a nonzero integer, the sum of their absolute values is $\|\gamma\|_1$, and $(t-1)^K\mid Q(t)$.
+The symmetrised polynomial $Q(t^2)$ has degree $2d$, the same nonzero coefficients as $Q$, and is divisible by $(t^2-1)^K$, giving real zeros at $\pm1$ each of multiplicity at least $K$; hence $(2K)^2\le8d\log\|\gamma\|_1$.
 \end{proof}
-
-The same argument gives the form of Schur's theorem for positive zeros in \cite[Thm.~A]{BEK1999}.
-Mignotte's lower bound $h\ge K^2/(4D)-\log D$ for the logarithmic height $h$ of a nonzero integer polynomial of degree less than $D$ with a zero of order $K$ at $1$ \cite{mignotte1982}, quoted in \cite[Sect.~1]{amoroso1995}, applies Schur's bound directly to $Q(t)$ rather than to the symmetrised polynomial $Q(t^2)$ (losing a factor of $2$ in $K^2$); with $h\le\log\max_j|\gamma_j|$ and \Cref{lem:col_feasible} it gives $K\le(4+o(1))\sqrt{n\log n}$.
-Feeding the sharper $\ell^\infty$ or $\ell^2$ bounds of \Cref{lem:col_feasible} ($\log\|\gamma\|_\infty\sim 3\log n$ and $\log\|\gamma\|_2\sim\frac72\log n$, versus $\log\|\gamma\|_1\sim 4\log n$) into Coppersmith--Rivlin-type upper bounds—\cite[Thms.~2.1 and 2.8]{BEK1999} in $\ell^\infty$ and \cite[Thms.~2.1 and 2.2]{erdelyi2016} in $\ell^p$—leaves the asymptotic order $\sqrt{n\log n}$ unchanged (and their published explicit constants exceed the $2\sqrt2\approx2.83$ already achieved by the elementary symmetrisation in \Cref{lem:schur}).
 
 \begin{proof}[Proof of \Cref{thm:perm_threshold}(a)]
-Let $S$ satisfy the degree-$k$ conditions with $(k+1)^2>2(n-1)\log(n^4/4)$.
-If $\gamma\ne0$, then $(t-1)^{k+1}\mid P_\gamma$ (\Cref{lem:poly_form}) and $\|\gamma\|_1\le n^4/4$ (\Cref{lem:col_feasible}), contradicting \Cref{lem:schur}.
-So $\gamma=0$, and likewise $\rho=0$.
-The second inequality follows from $(n-1)\log(n^4/4)<4n\log n$.
+If $(k+1)^2>2(n-1)\log(n^4/4)$, any nonzero $\gamma\in\Lambda_{n,k}\cap\Pi(v)$ satisfies $(t-1)^{k+1}\mid P_\gamma$ and $\|\gamma\|_1\le n^4/4$ (\Cref{lem:col_feasible}), contradicting \Cref{lem:schur}.
+Hence $(\Lambda_{n,k}\cap\Pi(v))\setminus\{0\}=\emptyset$, so $k^*(n)\le U(n)\le k$, and $(n-1)\log(n^4/4)<4n\log n$ gives the outer bound.
 \end{proof}
 
-\Cref{lem:schur} uses only that $\gamma$ is a nonzero integer vector with $\|\gamma\|_1\le n^4/4$, and restricting $\gamma$ to the permutohedron $\Pi(v)$ does not lower the order of vanishing below $\sqrt n$.
-Unconditionally, Dirichlet's box principle gives the constant $\sqrt{12}$: for every $\varepsilon>0$ and $k=\lfloor\alpha\sqrt n\rfloor$ with $\alpha^2/4<3-\varepsilon$, the box $\{|\gamma_j|\le n^{3-\varepsilon}\}$ contains $n^{(3-\varepsilon+o(1))n}$ integer vectors, while the $k+1$ moments $\sum_j\gamma_j\binom js$ ($0\le s\le k$) take at most $n^{(1/4+o(1))k^2}=n^{(\alpha^2/4+o(1))n}$ joint values (since $\binom ns\le n^s/s!\approx n^{s/2}$ for $s\asymp\sqrt n$), so two vectors with equal moments differ by a nonzero vector of $\Lambda_{n,k}$ in $\{|\gamma_j|\le 2n^{3-\varepsilon}\}\subset\Pi(v)$ for large $n$.
-(Applying the Bombieri--Vaaler form of Siegel's lemma \cite{bombieri1987low} directly to the $(k+1)\times n$ binomial-moment matrix yields the same exponent $(\frac12+o(1))\frac{k^2}n\log\frac nk$ and hence the same constant $\sqrt{12}$. Amoroso \cite[Thm.~2]{amoroso1995} improves this exponent from $\frac12$ to $\frac14$—which for $D=n$ and coefficient bound $n^3/4$ would yield vectors in $\Lambda_{n,k}\cap\Pi(v)$ up to $k=(\sqrt{24}-o(1))\sqrt n$—by forcing auxiliary vanishing at small cyclotomic points; however, although his Theorem~2 is stated under $K\sqrt{\log D/D}\to\infty$, the auxiliary construction in its proof operates in the regime $\sqrt{D\log D}/K\to0$, strictly above the critical scaling $K\asymp\sqrt D$. We therefore treat $\sqrt{12}$ as the unconditional lattice benchmark at scale $\sqrt n$ and $\sqrt{24}$ only as a heuristic cyclotomic target.)
-Thus any upper bound for $k^*(n)$ below $(\sqrt{12}-o(1))\sqrt n$ must use more than $\gamma\in\Lambda_{n,k}\cap\Pi(v)$, and this unconditional $\sqrt{12}$ constant is attained for every $n$ by the realisable vectors of \Cref{sec:kstar_lower}.
-Between the order $\sqrt n$ and \Cref{lem:schur} lies the classical gap, by a factor of order $\log(D/K)$ in the logarithmic height, between the known lower and upper bounds for the least height of an integer polynomial of degree less than $D$ with a zero of order $K$ at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995}; for coefficients in $\{-1,0,1\}$ the analogous gap lies between $\sqrt{n/\log n}$ and $\sqrt n$, and closing it ``looks quite difficult'' \cite[Sect.~2]{BEK1999}.
-Arguments that use integrality only through the size of a single extremal coefficient cannot close this gap: as shown by the sharp $\ell^\infty$ and $\ell^p$ Coppersmith--Rivlin upper bounds and matching real-polynomial constructions of Borwein, Erd\'elyi, and K\'os \cite[Thms.~2.1 and 2.3]{BEK1999} and Erd\'elyi \cite[Thms.~2.1 and 2.2]{erdelyi2016}, real polynomials of degree $n$ with constant term $1$ and coefficients bounded by $H\ge1$ can vanish at $1$ to order $\Theta(\sqrt{n(1+\log H)})$.
+The symmetrisation in \Cref{lem:schur} recovers the form of Schur's bound for positive zeros in \cite[Thm.~A]{BEK1999}.
+Applying Schur's theorem directly to $Q(t)$ without symmetrising (as in Mignotte's height bound $h\ge K^2/(4D)-\log D$ \cite{mignotte1982,amoroso1995}) loses a factor of $2$ in $K^2$, giving $(4+o(1))\sqrt{n\log n}$.
+Likewise, feeding the sharper $\ell^\infty$ and $\ell^2$ bounds of \Cref{lem:col_feasible} ($\log\|\gamma\|_\infty\sim 3\log n$ and $\log\|\gamma\|_2\sim\frac72\log n$, versus $\log\|\gamma\|_1\sim 4\log n$) into Coppersmith--Rivlin-type inequalities—\cite[Thms.~2.1 and 2.8]{BEK1999} in $\ell^\infty$ and \cite[Thms.~2.1 and 2.2]{erdelyi2016} in $\ell^p$—preserves the order $\sqrt{n\log n}$ with larger explicit constants than $2\sqrt2$.
+In fact, no argument that uses integrality solely through the size of an extremal coefficient can beat $\sqrt{n\log n}$: matching real-polynomial constructions \cite[Thm.~2.3]{BEK1999}, \cite[Thm.~2.2]{erdelyi2016} show that real polynomials of degree $n$ with constant term $1$ and coefficients bounded by $H\ge1$ can vanish at $1$ to order $\Theta(\sqrt{n(1+\log H)})$.
 
-\subsection{Proof of the lower bound: interleaved dipoles and a pigeonhole collision}
+At the opposite end of the classical height gap \cite{mignotte1982,bombieri1987low,amoroso1995}, restricting $\gamma$ to the permutohedron $\Pi(v)$ still unconditionally admits nonzero lattice vectors up to $(\sqrt{12}-o(1))\sqrt n$.
+By Dirichlet's box principle, for any $\varepsilon>0$ and $k=\lfloor\alpha\sqrt n\rfloor$ with $\alpha^2/4<3-\varepsilon$, the integer box $\{|\gamma_j|\le n^{3-\varepsilon}\}$ contains $n^{(3-\varepsilon+o(1))n}$ vectors while the $k+1$ binomial moments $\sum_j\gamma_j\binom js$ ($0\le s\le k$) take at most $n^{(1/4+o(1))k^2}=n^{(\alpha^2/4+o(1))n}$ joint values (since $\binom ns\le n^s/s!\approx n^{s/2}$ for $s\asymp\sqrt n$); two colliding vectors differ by a nonzero vector in $\Lambda_{n,k}\cap\{|\gamma_j|\le 2n^{3-\varepsilon}\}\subset\Pi(v)$ for large $n$, giving $\liminf_{n\to\infty}U(n)/\sqrt n\ge\sqrt{12}$.
+The Bombieri--Vaaler form of Siegel's lemma \cite{bombieri1987low} yields the same exponent $(\frac12+o(1))\frac{k^2}n\log\frac nk$ and constant $\sqrt{12}$.
+Amoroso \cite[Thm.~2]{amoroso1995} halves this exponent to $\frac14$ by enforcing auxiliary vanishing at small cyclotomic points—which for $D=n$ and height $n^3/4$ suggests vectors in $\Lambda_{n,k}\cap\Pi(v)$ up to $(\sqrt{24}-o(1))\sqrt n$—though the auxiliary construction in his proof operates under $\sqrt{D\log D}/K\to0$, strictly above the critical scaling $K\asymp\sqrt D$.
+We therefore take $\sqrt{12}$ as the unconditional lattice benchmark on $U(n)$ at scale $\sqrt n$, and show next that $k^*(n)$ attains this same constant for every $n$.
+
+\subsection{Universal realisability lower bound: interleaved dipoles}
 \label{sec:kstar_lower}
 
-To prove a lower bound $k^*(n)\ge K$, we must construct a witness arrangement whose row sums all equal $M(n)$ (so $\rho=0$), whose column-deviation vector $\gamma$ is nonzero, and whose polynomial $P_\gamma(t)=\sum_j\gamma_jt^j$ is divisible by $(t-1)^K$. The difficulty is that $\gamma$ cannot be chosen freely in the lattice $\Lambda_{n,K-1}$: it must arise from an actual permutation of $\{1,\dots,n^2\}$ with balanced rows.
-
-Our strategy is to start from a semi-magic square $S$ containing $H\approx n/2$ pairs of \emph{complementary rows} (summing to $N+1$ in every column) and perturb it by horizontal transpositions between adjacent columns $(j,j+1)$, $j\in J\subseteq\{0,\dots,n-2\}$, which automatically preserve every row sum. A horizontal swap between columns $j$ and $j+1$ changes the column-deviation vector by a multiple of the dipole $e_j-e_{j+1}$, so net amplitudes $\zeta_j$ across $j\in J$ produce
+To prove $k^*(n)\ge K$, we must construct a witness arrangement with balanced rows ($\rho=0$) whose column-deviation vector $\gamma\ne0$ satisfies $(t-1)^K\mid P_\gamma(t)$.
+Starting from a semi-magic square $S$ containing $H\approx n/2$ pairs of \emph{complementary rows} (summing to $N+1$ in every column), horizontal transpositions between adjacent columns $(j,j+1)$ ($j\in J\subseteq\{0,\dots,n-2\}$) preserve every row sum while shifting $\gamma$ along the dipoles $e_j-e_{j+1}$:
 \[
 \gamma=\sum_{j\in J}\zeta_j(e_j-e_{j+1}),\qquad P_\gamma(t)=(1-t)\sum_{j\in J}\zeta_j t^j.
 \]
-Adjacent column pairs $\{j,j+1\}$ and $\{j+1,j+2\}$ share column $j+1$, so to perform swaps simultaneously across all $j\in J$ on pairwise disjoint cells we interleave the rows by parity: even $j$ draws on even-indexed complementary row pairs and odd $j$ on odd-indexed pairs. If the net amplitudes $\zeta_j$ have vanishing binomial moments $B_s(\zeta)=\sum_{j\in J}\zeta_j\binom js=0$ for $0\le s\le K-2$, then $(t-1)^{K-1}\mid\sum_{j\in J}\zeta_j t^j$ and hence $(t-1)^K\mid P_\gamma(t)$.
-
-To obtain a nonzero $\zeta$ with $K-1$ vanishing moments, we apply the pigeonhole principle to the product $\prod_{j\in J}F_j$, where $F_j$ is the set of subset sums of the swap differences $d_{j,i}=s_{i,j+1}-s_{i,j}$ over the first rows $i$ assigned to dipole $j$. Two distinct $g\ne g'$ sharing all moments $B_s$ ($s\le K-2$) yield $\zeta=g-g'\ne0$; implementing $+d_{j,i}$ in the first row for $i\in I_j\setminus I'_j$ and $-d_{j,i}$ in the complementary second row for $i\in I'_j\setminus I_j$ uses pairwise disjoint cells. Because we design $S$ so that the swap differences in dipole $j$ form a shifted arithmetic progression of step $8$, each $|F_j|$ grows like $\Theta(jn^2)$ rather than $\Theta(n)$, giving $\log\prod_{j\in J}|F_j|=3n\log n-O(n)$ across all $|J|=n-O(1)$ dipoles and matching the unrestricted Dirichlet box-principle constant $\sqrt{12}$ for every $n$.
+Because adjacent dipoles $\{j,j+1\}$ and $\{j+1,j+2\}$ share column $j+1$, we interleave the rows by parity—assigning even-indexed complementary row pairs to even $j$ and odd-indexed pairs to odd $j$—so all swaps act on pairwise disjoint cells.
+Applying the pigeonhole principle to the product $\prod_{j\in J}F_j$ of subset-sum sets $F_j$ of the swap differences $d_{j,i}=s_{i,j+1}-s_{i,j}$ produces two distinct selections $g\ne g'$ with equal binomial moments $B_s(\zeta)=\sum_{j\in J}\zeta_j\binom js=0$ for $0\le s\le K-2$ ($\zeta=g-g'$), realised on disjoint cells by applying $+d_{j,i}$ in the first row of pairs in $I_j\setminus I'_j$ and $-d_{j,i}$ in the complementary second row of pairs in $I'_j\setminus I_j$.
+Designing $S$ so that the swap differences in dipole $j$ form a shifted arithmetic progression of step $8$ makes $|F_j|=\Theta(jn^2)$ rather than $\Theta(n)$, yielding $\log\prod_{j\in J}|F_j|=3n\log n-O(n)$ across $|J|=n-O(1)$ dipoles and matching the unrestricted lattice constant $\sqrt{12}$.
 
 \begin{definition}
-Rows $i\ne i'$ of an arrangement are \emph{complementary on} a set $J$ of columns if $s_{ij}+s_{i'j}=N+1$ for all $j\in J$.
+Rows $i\ne i'$ of an arrangement are \emph{complementary on} a column set $J$ if $s_{ij}+s_{i'j}=N+1$ for all $j\in J$.
 \end{definition}
 
 \begin{lemma}[Swaps in complementary rows]
 \label{lem:twin}
-Let $S$ be semi-magic, let rows $i,i'$ be complementary on $J$, let $j,j'\in J$ and $d=s_{ij'}-s_{ij}$.
-Exchanging the entries of row $i$ in columns $j,j'$ changes the column deviations by $d(e_j-e_{j'})$, exchanging those of row $i'$ changes them by $-d(e_j-e_{j'})$, and neither changes a row sum.
-Exchanges involving pairwise disjoint sets of cells can be combined, and their effects add.
+Let $S$ be semi-magic, let rows $i,i'$ be complementary on $J$, and let $j,j'\in J$ with $d=s_{ij'}-s_{ij}$.
+Exchanging the entries of row $i$ in columns $j,j'$ shifts $\gamma$ by $d(e_j-e_{j'})$, exchanging those of row $i'$ shifts $\gamma$ by $-d(e_j-e_{j'})$, and neither changes any row sum.
+Exchanges on pairwise disjoint cell sets commute, and their column shifts add.
 \end{lemma}
 
 \begin{proof}
@@ -419,25 +407,21 @@ $s_{i'j}-s_{i'j'}=(N+1-s_{ij})-(N+1-s_{ij'})=d$.
 \begin{lemma}[Box principle for overlapping dipoles]
 \label{lem:box2}
 Let $S$ be a semi-magic square of order $n$ and $J\subseteq\{0,\dots,n-2\}$.
-For each $j\in J$ let $r_j\ge1$ pairs of rows be complementary on the columns $j,j+1$, with all rows occurring in the pairs of $j$ and $j'$ distinct whenever $|j-j'|=1$ (and within one $j$), and let $F_j$ be the set of subset sums of the differences $d_{j,t}=s_{i,j+1}-s_{i,j}$ over the first rows $i$ of these pairs.
+For each $j\in J$ let $r_j\ge1$ pairs of rows be complementary on columns $j,j+1$, with all rows appearing in the pairs of $j$ and $j'$ distinct whenever $|j-j'|=1$ (and within each $j$), and let $F_j$ be the set of subset sums of the differences $d_{j,t}=s_{i,j+1}-s_{i,j}$ over the first rows $i$ of these pairs.
 If $K\ge2$ and
 \begin{equation}
 \prod_{j\in J}|F_j|\ >\ \prod_{s=0}^{K-2}\Bigl((N-1)\sum_{j\in J}r_j\binom js+1\Bigr),
 \label{eq:box2}
 \end{equation}
-then there is an arrangement with all row sums $M(n)$ and $\gamma\ne0$ that satisfies the degree-$(K-1)$ conditions; hence $k^*(n)\ge K$.
+then there exists a witness arrangement with $\rho=0$, $\gamma\ne0$, and $(t-1)^K\mid P_\gamma(t)$; hence $k^*(n)\ge K$.
 \end{lemma}
 
 \begin{proof}
 The elements of $F_j$ lie in an interval of length $\sum_{t=1}^{r_j}|d_{j,t}|\le r_j(N-1)$.
-For $g\in\prod_{j\in J}F_j$ the binomial moments $B_s(g)=\sum_{j\in J}g_j\binom js$, $0\le s\le K-2$, are integers in intervals of lengths at most $(N-1)\sum_{j\in J}r_j\binom js$, so by \eqref{eq:box2} there exist $g\ne g'$ with $B_s(g)=B_s(g')$ for all $s\le K-2$.
-Write $g_j=\sum_{t\in I_j}d_{j,t}$ and $g'_j=\sum_{t\in I'_j}d_{j,t}$ with $I_j,I'_j\subseteq\{1,\dots,r_j\}$.
-For every $j\in J$, perform the exchange of \Cref{lem:twin} in columns $j,j+1$ in the first row of each pair in $I_j\setminus I'_j$ and in the second row of each pair in $I'_j\setminus I_j$.
-Because $I_j\setminus I'_j$ and $I'_j\setminus I_j$ are disjoint and the $2r_j$ rows within dipole $j$ are distinct, no cell is used twice within one dipole; across distinct dipoles $j\ne j'$, cells lie in disjoint columns when $|j-j'|\ge2$ and in disjoint rows when $|j-j'|=1$.
-Thus all exchanges involve pairwise disjoint cells.
-The resulting arrangement retains all row sums $M(n)$ and has column deviations $\gamma=\sum_{j\in J}\zeta_j(e_j-e_{j+1})$ with $\zeta=g-g'\ne0$, so $P_\gamma(t)=(1-t)\sum_{j\in J}\zeta_jt^j$.
-Since $J\subseteq\{0,\dots,n-2\}$ and $\zeta\ne0$, the polynomial $\sum_{j\in J}\zeta_jt^j$ is nonzero, hence $\gamma\ne0$; and since $\sum_{j\in J}\zeta_j\binom js=0$ for $0\le s\le K-2$, \Cref{lem:poly_form} gives $(t-1)^{K-1}\mid\sum_{j\in J}\zeta_jt^j$, hence $(t-1)^K\mid P_\gamma$.
-With $\rho=0$, the arrangement satisfies the degree-$(K-1)$ conditions.
+For $g\in\prod_{j\in J}F_j$, each binomial moment $B_s(g)=\sum_{j\in J}g_j\binom js$ ($0\le s\le K-2$) is an integer in an interval of length at most $(N-1)\sum_{j\in J}r_j\binom js$, so \eqref{eq:box2} yields $g\ne g'$ with $B_s(g)=B_s(g')$ for all $s\le K-2$.
+Writing $g_j=\sum_{t\in I_j}d_{j,t}$ and $g'_j=\sum_{t\in I'_j}d_{j,t}$, perform the swap of \Cref{lem:twin} in columns $j,j+1$ on the first row of each pair in $I_j\setminus I'_j$ and on the second row of each pair in $I'_j\setminus I_j$.
+Disjointness of $I_j\setminus I'_j$ and $I'_j\setminus I_j$ within each dipole, disjoint columns for $|j-j'|\ge2$, and disjoint row pairs for $|j-j'|=1$ ensure that all swaps act on pairwise disjoint cells.
+The perturbed arrangement has $\rho=0$ and $\gamma=\sum_{j\in J}\zeta_j(e_j-e_{j+1})$ with $\zeta=g-g'\ne0$, so $P_\gamma(t)=(1-t)\sum_{j\in J}\zeta_j t^j\ne0$ (since $J\subseteq\{0,\dots,n-2\}$) and $(t-1)^{K-1}\mid\sum_{j\in J}\zeta_j t^j$ by \Cref{lem:poly_form}, giving $(t-1)^K\mid P_\gamma(t)$.
 \end{proof}
 
 \begin{lemma}[Subset sums of a shifted arithmetic progression]
@@ -447,20 +431,18 @@ Then the set $F$ of subset sums of $A$ satisfies $|F|>qm^2/96$.
 \end{lemma}
 
 \begin{proof}
-For $0\le\kappa\le m$, the sums of the $\kappa$-element subsets of $\{0,\dots,m-1\}$ are every integer in $[\binom\kappa2,\binom\kappa2+\kappa(m-\kappa)]$ (pass from $\{0,\dots,\kappa-1\}$ to $\{m-\kappa,\dots,m-1\}$ by raising one element by $1$ at a time).
-Hence the $\kappa$-element subset sums of $A$ form a set $E_\kappa$ of $\kappa(m-\kappa)+1$ integers inside $\bigl[\kappa a+d\binom\kappa2,\ \kappa a+d\binom\kappa2+d\kappa(m-\kappa)\bigr]$.
-Put $\lambda=\lceil m/(4q)\rceil$.
-If $\kappa'\ge\kappa+\lambda$, then
+For $0\le\kappa\le m$, the $\kappa$-element subset sums of $\{0,\dots,m-1\}$ fill every integer in $[\binom\kappa2,\binom\kappa2+\kappa(m-\kappa)]$, so the $\kappa$-element subset sums of $A$ form a set $E_\kappa$ of $\kappa(m-\kappa)+1$ integers inside $\bigl[\kappa a+d\binom\kappa2,\ \kappa a+d\binom\kappa2+d\kappa(m-\kappa)\bigr]$.
+Set $\lambda=\lceil m/(4q)\rceil$.
+For $\kappa'\ge\kappa+\lambda$, we have $\lambda a>\frac{m}{4q}\cdot qmd=\frac{dm^2}{4}\ge d\kappa(m-\kappa)$, whence
 \[
-\min E_{\kappa'}\ge\kappa a+d\binom\kappa2+\lambda a>\kappa a+d\binom\kappa2+\frac{dm^2}{4}\ge\max E_\kappa,
+\min E_{\kappa'}\ge\kappa a+d\binom\kappa2+\lambda a>\kappa a+d\binom\kappa2+\frac{dm^2}{4}\ge\max E_\kappa.
 \]
-since $\lambda a>\frac{m}{4q}\cdot qmd=\frac{dm^2}{4}\ge d\kappa(m-\kappa)$.
-Because $m\ge2$, we have $\lceil m/4\rceil\le(m+3)/4\le3m/4$, so the sets $E_\kappa$ with $\kappa=\lceil m/4\rceil+i\lambda\le3m/4$ ($i\ge0$) are pairwise disjoint, each has more than $\kappa(m-\kappa)\ge3m^2/16$ elements, and their number is
+Since $m\ge2$, $\lceil m/4\rceil\le(m+3)/4\le3m/4$, so the slices $E_\kappa$ at $\kappa=\lceil m/4\rceil+i\lambda\le3m/4$ ($i\ge0$) are pairwise disjoint, each of size greater than $\kappa(m-\kappa)\ge3m^2/16$, and their count is
 \[
 \Bigl\lfloor\frac{3m/4-\lceil m/4\rceil}{\lambda}\Bigr\rfloor+1>\frac{2m-3}{4\lambda}>\frac{q(2m-3)}{9m},
 \]
-using $\lambda<\frac{m}{4q}+1<\frac{m}{4q}+\frac{2m}{q}=\frac{9m}{4q}$ for $q<2m$.
-Therefore $|F|>\frac{3m^2}{16}\cdot\frac{q(2m-3)}{9m}=\frac{qm(2m-3)}{48}\ge\frac{qm^2}{96}$ for $m\ge2$.
+using $\lambda<\frac{m}{4q}+1<\frac{9m}{4q}$ for $q<2m$.
+Multiplying gives $|F|>\frac{3m^2}{16}\cdot\frac{q(2m-3)}{9m}=\frac{qm(2m-3)}{48}\ge\frac{qm^2}{96}$.
 \end{proof}
 
 \begin{proposition}[Interleaved-dipole semi-magic squares]
@@ -489,86 +471,66 @@ s_{r,2q+p}=\tfrac12\bigl(N+1+\epsilon_q(4\theta+1)\bigr),\qquad
 s_{r,2q+p+1}=\tfrac12\bigl(N+1-\epsilon_q(4\theta+3)\bigr),
 \]
 with column indices read modulo $n$, and $s_{h+r,j}=N+1-s_{r,j}$.
-As $\theta$ runs over $0,\dots,h^2-1$, the numbers $4\theta+1$ and $4\theta+3$ run over the odd integers $1,\dots,N-1$, so all entries $1,\dots,N$ occur once.
-In row $r$, the column pairs $(2q+p,2q+p+1)\pmod n$ ($0\le q<h$) partition $\{0,\dots,n-1\}$ and pair $q$ sums to $N+1-\epsilon_q$, so row $r$ sums to $h(N+1)-\sum_{q<h}\epsilon_q=h(N+1)=M(n)$ because $h$ is even; row $h+r$ sums to $n(N+1)-M(n)=M(n)$, and every column sums to $\sum_{r<h}(s_{r,j}+s_{h+r,j})=h(N+1)=M(n)$.
-This proves (i).
-
-For (ii), let $j=2q+p\in\{0,\dots,n-2\}$ ($p=j\bmod2$) and $r\in R_j$; since $j+1\le n-1<n$, no wrap-around occurs and $r=p+2u$ ($0\le u<m$).
-Then
+As $\theta$ runs over $0,\dots,h^2-1$, the odd integers $4\theta+1$ and $4\theta+3$ exhaust $1,\dots,N-1$, so every value in $\{1,\dots,N\}$ occurs once.
+In row $r$, the column pairs $(2q+p,2q+p+1)\pmod n$ ($0\le q<h$) partition $\{0,\dots,n-1\}$ and pair $q$ sums to $N+1-\epsilon_q$, so row $r$ sums to $h(N+1)-\sum_{q<h}\epsilon_q=M(n)$ since $h$ is even; row $h+r$ and every column likewise sum to $M(n)$, proving~(i).
+For~(ii), when $j=2q+p\le n-2$ ($p=j\bmod2$) and $r=p+2u\in R_j$ ($0\le u<m$), no wrap-around occurs and
 \[
 s_{r,j+1}-s_{r,j}=-2\epsilon_q(2\theta+1)=-\epsilon_q\bigl((4qh+4p+2)+8u\bigr),
 \]
 which has constant sign $-\epsilon_q$ and absolute value $a_j+8u$ with $a_j=4qh+4p+2>4qh=8qm$.
-The explicit constructions for $n\equiv2\pmod4$ ($n\ge18$) and odd $n\ge35$ are given in Appendix~\ref{sec:app_twin}.
+The constructions for $n\equiv2\pmod4$ ($n\ge18$) and odd $n\ge35$ are given in Appendix~\ref{sec:app_twin}.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:perm_threshold}(b)]
 Fix $\alpha\in(0,\sqrt{12})$, let $n\ge\max(35,\lceil\alpha^{-2}\rceil)$, and set $k=\lfloor\alpha\sqrt n\rfloor\ge1$ and $K=k+1\ge2$.
-Take the square $S$ and parameters $(H,D)$ of \Cref{prop:chain}, with $J=\{0,\dots,2D-2\}$ and $m=\lfloor H/2\rfloor\ge2$.
-For each $j\in J$, associate the $r_j=|R_j|$ complementary row pairs $\{(r,H+r):r\in R_j\}$.
-Whenever $j,j'\in J$ satisfy $|j-j'|=1$, the sets $R_j,R_{j'}\subset\{0,\dots,H-1\}$ have opposite parity and are disjoint, so all rows occurring in the pairs of $j$ and $j'$ (both $r$ and $H+r$) are distinct, verifying the hypothesis of \Cref{lem:box2}.
+Take the square $S$ and parameters $(H,D)$ of \Cref{prop:chain}, with $J=\{0,\dots,2D-2\}$ and $m=\lfloor H/2\rfloor\ge2$, associating to each $j\in J$ the $r_j=|R_j|$ complementary pairs $\{(r,H+r):r\in R_j\}$.
+Adjacent indices $j,j'$ have disjoint parity sets $R_j,R_{j'}\subset\{0,\dots,H-1\}$, satisfying \Cref{lem:box2}.
 
-\emph{Left side of \eqref{eq:box2}.}
-In all three cases of \Cref{prop:chain}, $D-1<2m$ (for $4\mid n$, $D=2m$; for $n\equiv2\pmod4$, $D=h-7=2m-6$; for odd $n$, $D=H-3=2m-2$), and both $D=\frac n2-O(1)$ and $m=\frac n4-O(1)$.
-Every $q\in\{1,\dots,D-2\}$ occurs for two values of $j\in J$ ($j=2q,2q+1$), and \Cref{prop:chain}(ii) together with \Cref{lem:ap_sums} (scaling a set by $-1$ preserves its subset-sum count, and adding elements cannot decrease it) gives $|F_j|>qm^2/96$; for $j\in\{0,1,2D-2\}$ we simply use $|F_j|\ge1$ from the empty subset sum (even though $j=2D-2$ also satisfies \Cref{lem:ap_sums}, as retained in \texttt{anc/kstar\_chain.py}).
-Hence
+In all three residue cases, $D-1<2m$, $D=\frac n2-O(1)$, and $m=\frac n4-O(1)$.
+Each $q\in\{1,\dots,D-2\}$ arises twice ($j=2q,2q+1$), where \Cref{prop:chain}(ii) and \Cref{lem:ap_sums} give $|F_j|>qm^2/96$ (using $|F_j|\ge1$ for $j\in\{0,1,2D-2\}$), so
 \[
 \log\prod_{j\in J}|F_j|\ \ge\ 2\sum_{q=1}^{D-2}\log\frac{qm^2}{96}
 =2\log\bigl((D-2)!\bigr)+4(D-2)\log m-O(n)=3n\log n-O(n).
 \]
-
-\emph{Right side of \eqref{eq:box2}.}
-Since $J\subseteq\{0,\dots,n-2\}$, $r_j\le H\le n$, and $N=n^2$, we have $\sum_{j\in J}r_j\binom js\le n\sum_{j=0}^{n-2}\binom js=n\binom{n-1}{s+1}\le n\binom n{s+1}$, so each factor on the right of \eqref{eq:box2} is at most $n^4\binom n{s+1}\le n^4\,n^{s+1}/(s+1)!$.
-Because $x\log x$ increases on $[1,\infty)$ and $\int_0^1 x\log x\,dx=-\frac14<0$, we have $\sum_{t=1}^{k}t\log t\ge\int_1^kx\log x\,dx>\int_0^kx\log x\,dx=\frac{k^2}2\log k-\frac{k^2}4$; combined with $\log t!\ge t\log t-t$, this gives $\sum_{t=1}^{k}\log t!\ge\frac{k^2}2\log k-\frac34k^2-\frac k2$, and therefore
+On the right of \eqref{eq:box2}, $r_j\le H\le n$ gives $\sum_{j\in J}r_j\binom js\le n\sum_{j=0}^{n-2}\binom js=n\binom{n-1}{s+1}\le n\binom n{s+1}$, bounding each factor by $n^4\binom n{s+1}\le n^4\,n^{s+1}/(s+1)!$.
+Since $x\log x$ increases on $[1,\infty)$ and $\int_0^1 x\log x\,dx=-\frac14<0$, we have $\sum_{t=1}^{k}t\log t>\int_0^kx\log x\,dx=\frac{k^2}2\log k-\frac{k^2}4$; together with $\log t!\ge t\log t-t$, this gives $\sum_{t=1}^{k}\log t!\ge\frac{k^2}2\log k-\frac34k^2-\frac k2$, whence
 \[
-\log(\text{right side})\ \le\ 4k\log n+\sum_{t=1}^{k}\bigl(t\log n-\log t!\bigr)\ \le\ \frac{k^2}2\log\frac nk+O(k^2+k\log n)=\frac{\alpha^2}4\,n\log n+O(n),
+\log(\text{right side})\ \le\ 4k\log n+\sum_{t=1}^{k}\bigl(t\log n-\log t!\bigr)\ \le\ \frac{k^2}2\log\frac nk+O(k^2+k\log n)=\frac{\alpha^2}4\,n\log n+O(n).
 \]
-using $\log(n/k)=\frac12\log n+O(1)$.
-Since $\alpha^2/4<3$, \eqref{eq:box2} holds for all sufficiently large $n$, and \Cref{lem:box2} gives $k^*(n)\ge k+1=\lfloor\alpha\sqrt n\rfloor+1$.
+Because $\alpha^2/4<3$, \eqref{eq:box2} holds for all sufficiently large $n$, giving $k^*(n)\ge\lfloor\alpha\sqrt n\rfloor+1$.
 \end{proof}
 
-\Cref{thm:perm_threshold}(b) is the best that this scheme can give: column deviations satisfy $|\gamma_j|\le n^3/2$, so at most $n^{(3+o(1))n}$ vectors are available, and the pigeonhole principle on the $k$ moment conditions needs $3>\alpha^2/4$, i.e.\ $\alpha^2<12$.
-Thus, for every $n$ regardless of parity, the realisable vectors constructed here vanish at $1$ to as high an order as those that the box principle produces in $\Lambda_{n,k}$ without any realisability requirement.
-(By comparison, non-overlapping dipoles spaced by $2$ yield only $\sqrt{2n}$ with generic subset-sum bounds and $\sqrt{6n}$ for $4\mid n$ with shifted arithmetic progressions; interleaving adjacent dipoles doubles the count to $\sqrt{12n}$ across all residue classes.)
-In the numerical range the convergence is slow: with the exact $|F_j|$, \eqref{eq:box2} gives $k^*(n)\ge6,10,7,8$ at $n=39,40,41,42$, $k^*(n)\ge18,19,19,18$ at $n=99,100,101,102$, $k^*(n)\ge30,31,30,30$ at $n=199,200,201,202$, and $k^*(400)\ge48$, against $\sqrt{12n}=21.9,34.6,49.0,69.3$ at $n=40,100,200,400$ and the exact value $k^*(40)=26$ (\Cref{fig:kstar}; \texttt{anc/kstar\_chain.py}, where the odd construction is also verified for $25\le n\le31$ with $D=H-5$ and $n=33$ with $D=H-3$).
-For small orders not covered by \Cref{prop:chain}, simpler complementary-row squares (\Cref{lem:twin_squares} in Appendix~\ref{sec:app_twin}, which also seed the witness search of \Cref{sec:kstar_exact}) already give $k^*(n)\ge2$ from $n=14$ (even) and $n=21$ (odd).
+\Cref{thm:perm_threshold}(b) exhausts the pigeonhole capacity of column deviations: since $|\gamma_j|\le n^3/2$, at most $n^{(3+o(1))n}$ vectors exist, requiring $\alpha^2/4<3$ ($\alpha<\sqrt{12}$).
+(Non-overlapping dipoles spaced by $2$ yield only $\sqrt{2n}$ with generic subset-sum bounds and $\sqrt{6n}$ with shifted arithmetic progressions; parity interleaving doubles the active dipole density to reach $\sqrt{12n}$ across all residue classes.)
+At finite orders, the $-O(n)$ term makes convergence gradual: evaluating \eqref{eq:box2} with exact subset-sum counts $|F_j|$ yields $k^*(n)\ge 6,10,7,8$ at $n=39,\dots,42$, $k^*(n)\ge 18,19,19,18$ at $n=99,\dots,102$, $k^*(n)\ge 30,31,30,30$ at $n=199,\dots,202$, and $k^*(400)\ge 48$, compared against $\sqrt{12n}\approx 21.9,34.6,49.0,69.3$ and the exact value $k^*(40)=26$ (\Cref{fig:kstar}; Appendix~\ref{sec:appendix}).
 
-\subsection{Exact values}
+\subsection{Exact thresholds and the permutohedral lattice conjecture}
 \label{sec:kstar_exact}
 
 \begin{proof}[Proof of \Cref{thm:perm_threshold}(c)]
-\emph{$3\le n\le13$.}  Here $k^*(n)\le n-1$, and the lower bound needs a witness for $k^*(n)\ge n-1$, i.e.\ an arrangement satisfying the degree-$(n-2)$ conditions that is not semi-magic.  For $n=3$ and $n=4$,
+\emph{Orders $3\le n\le13$.}  Since $U(n)\le n-1$, it suffices to exhibit witnesses in $\mathcal{Z}_{n-2}(n)\setminus\mathcal{Z}_{n-1}(n)$.  For $n=3$ and $n=4$,
 \[
 \begin{pmatrix}1&3&9\\8&6&5\\7&4&2\end{pmatrix}\ \ \gamma=(1,-2,1),\ \rho=(-2,4,-2);\qquad
-\begin{pmatrix}12&3&9&10\\14&2&5&13\\1&11&16&6\\8&15&7&4\end{pmatrix}\ \ \gamma=(1,-3,3,-1),\ \rho=0.
+\begin{pmatrix}12&3&9&10\\14&2&5&13\\1&11&16&6\\8&15&7&4\end{pmatrix}\ \ \gamma=(1,-3,3,-1),\ \rho=0,
 \]
-In both cases $P_\gamma=(1-t)^{n-1}$ and $P_\rho\in\{0,-2(1-t)^2\}$, so the degree-$(n-2)$ conditions hold; moreover, the $4\times4$ witness also has both main diagonals summing to $M(4)=34$ ($\delta_{\mathrm m}=\delta_{\mathrm a}=0$), so it lies in $\mathcal{M}_2(4)\setminus\mathcal{M}_3(4)$ and proves $k_{\mathrm{mag}}^*(4)=3=k^*(4)$ alongside $k^*(3)=2$.
-For $5\le n\le13$ we found witness arrangements with $\rho=0$ and $\gamma_j=(-1)^j\binom{n-1}j$, i.e.\ $P_\gamma=(1-t)^{n-1}$, archived in \texttt{anc/data\_witnesses\_variances.json} and verified in exact integer arithmetic by \texttt{anc/kstar\_check\_certificates.py} (Appendix~\ref{sec:appendix}).
+satisfy $P_\gamma(t)=(1-t)^{n-1}$ and $P_\rho(t)\in\{0,-2(1-t)^2\}$, proving $k^*(3)=U(3)=2$ and $k^*(4)=U(4)=3$.
+For each $5\le n\le13$, explicit archived witnesses with $\rho=0$ and $\gamma_j=(-1)^j\binom{n-1}j$ ($P_\gamma(t)=(1-t)^{n-1}$) are verified in exact integer arithmetic (Appendix~\ref{sec:appendix}), proving $k^*(n)=U(n)=n-1$.
 
-\emph{The lattices $\Lambda_{n,n-2}$ and $\Lambda_{n,n-3}$.}  $\Lambda_{n,n-2}$ has rank $1$ and is spanned by $v=\bigl((-1)^j\binom{n-1}j\bigr)_j$.  If $\gamma=av\ne0$ with $a\in\Z$, then $\max_j|\gamma_j|\ge\binom{n-1}{\lfloor(n-1)/2\rfloor}$, which exceeds $n^2(n-1)/2$ for $n\ge14$, contradicting \Cref{lem:col_feasible}.
-(At $n=14$, $\binom{13}6=1716>1274$; passing from $n$ to $n+1$ multiplies the left side by $2$ for even $n$ and by $2n/(n+1)\ge15/8$ for odd $n\ge15$, and the right side by $(n+1)^2/(n(n-1))$, which decreases in $n$ and equals $225/182<15/8$ at $n=14$.)
-So $k^*(n)\le n-2$ for $n\ge14$; at $n=13$ the bound fails ($\binom{12}6=924<1014$), and the witness has central entry $924$.
+\emph{Upper bounds on $U(n)$ via $\Lambda_{n,n-2}$ and $\Lambda_{n,n-3}$.}  The rank-$1$ lattice $\Lambda_{n,n-2}$ is spanned by $w=\bigl((-1)^j\binom{n-1}j\bigr)_j$.  Any nonzero $\gamma=aw\in\Lambda_{n,n-2}$ satisfies $\max_j|\gamma_j|\ge\binom{n-1}{\lfloor(n-1)/2\rfloor}$, which exceeds the $p=1$ bound $n^2(n-1)/2$ of \Cref{lem:col_feasible} at $n=14$ ($1716>1274$) and for all $n\ge14$ by induction (the binomial side grows by $2$ for even $n$ and $2n/(n+1)\ge15/8$ for odd $n\ge15$, exceeding $(n+1)^2/(n(n-1))\le 225/182$).
+Hence $U(n)\le n-2$ for all $n\ge14$ (whereas at $n=13$, $\binom{12}6=924\le1014$ is realised).
 
-$\Lambda_{n,n-3}$ has rank $2$: $P_\gamma=(t-1)^{n-2}(a+bt)$ with $a,b\in\Z$.
-At $t=-1$, $2^{n-2}|a-b|=|P_\gamma(-1)|\le\|\gamma\|_1\le N^2/4=n^4/4$ by \Cref{lem:col_feasible}; since $n^4<2^n$ for $n\ge17$, $a=b$ and $P_\gamma=a(t-1)^{n-2}(t+1)$.
-By Parseval (equivalently, Vandermonde's identity on the coefficients of $(t-1)^{n-2}(t+1)$), $\|\gamma\|_2^2=a^2\sum_j\bigl(\binom{n-2}j-\binom{n-2}{j-1}\bigr)^2=2a^2\binom{2n-4}{n-2}/(n-1)$ (twice a Catalan number).
-At $n=18$ this factor is $70{,}715{,}340>50{,}860{,}872=18^5(18^2-1)/12$.
-From $n$ to $n+1$ the left side grows by the factor $2(2n-3)/n\ge11/3$ and the right side by $(n+1)^4(n+2)/(n^4(n-1))<3/2$.
-So for $n\ge18$ the bound $\|\gamma\|_2^2\le n^5(n^2-1)/12$ of \Cref{lem:col_feasible} forces $a=0$, and $k^*(n)\le n-3$.
-(At $n=17$, $a=b=1$ gives $\max_j|\gamma_j|=\binom{15}6-\binom{15}5=2002\le2312$, realised by the witness in \Cref{tab:kstar}, so the Parseval threshold activates sharply at $n=18$; at the next step $\Lambda_{n,n-4}$ has rank $3$, with $P_\gamma=(t-1)^{n-3}(a+bt+ct^2)$, where eliminating $a,b,c$ requires more than $t=-1$ and Parseval's identity, so from $n=18$ onward we turn to exact lattice enumeration.)
+Next, $\Lambda_{n,n-3}$ has rank $2$, consisting of $P_\gamma(t)=(t-1)^{n-2}(a+bt)$ with $a,b\in\Z$.
+Evaluating at $t=-1$ gives $2^{n-2}|a-b|=|P_\gamma(-1)|\le\|\gamma\|_1\le n^4/4$ (\Cref{lem:col_feasible}); since $n^4<2^n$ for all $n\ge17$, any $\gamma\in\Lambda_{n,n-3}\cap\Pi(v)$ has $a=b$, so $P_\gamma(t)=a(t-1)^{n-2}(t+1)$.
+By Vandermonde's identity (or Parseval's theorem on the unit circle), $\|\gamma\|_2^2=a^2\sum_j\bigl(\binom{n-2}j-\binom{n-2}{j-1}\bigr)^2=2a^2\binom{2n-4}{n-2}/(n-1)$ (twice a Catalan number).
+At $n=18$ this equals $70{,}715{,}340\,a^2$, exceeding $\|v\|_2^2=18^5(18^2-1)/12=50{,}860{,}872$, and the Catalan factor grows by $2(2n-3)/n\ge11/3$ versus $(n+1)^4(n+2)/(n^4(n-1))<3/2$ for $\|v\|_2^2$.
+Thus $a=0$ and $U(n)\le n-3$ for all $n\ge18$ (sharply: at $n=17$, $a=b=1$ has $\max_j|\gamma_j|=\binom{15}6-\binom{15}5=2002\le2312$, realised in \Cref{tab:kstar}).
 
-\emph{Lower bounds for $14\le n\le17$.}  For each of these $n$ we found an arrangement with all row sums $M(n)$ whose column deviations satisfy $(t-1)^{n-2}\mid P_\gamma$ and $\gamma\ne0$ (verified in exact integer arithmetic, Appendix~\ref{sec:appendix}; $\max_j|\gamma_j|$ is listed in \Cref{tab:kstar}).
+\emph{Lower bounds for $14\le n\le17$.}  Archived witnesses with $\rho=0$, $\gamma\ne0$, and $(t-1)^{n-2}\mid P_\gamma(t)$ establish $k^*(n)\ge n-2$, hence $k^*(n)=U(n)=n-2$ (\Cref{tab:kstar}, Appendix~\ref{sec:appendix}).
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:perm_threshold}(d)]
-\emph{Upper bounds.}  If $(\Lambda_{n,k}\cap\Pi(v))\setminus\{0\}=\emptyset$, i.e.\ no nonzero vector of $\Lambda_{n,k}$ satisfies \eqref{eq:col_feasible} for every $p$, then $k^*(n)\le k$.
-By \Cref{lem:col_feasible}, every $\gamma\in\Pi(v)$ satisfies $\|\gamma\|_2^2\le\|v\|_2^2=n^5(n^2-1)/12=:R^2$, so only lattice vectors within this Euclidean ball of radius $R$ need be examined; we enumerated them exactly with two independent implementations (Appendix~\ref{sec:appendix}).
-At $k=k^*(n)$ the ball contains no nonzero vector for $16$ of the $23$ values of $n$, since the Gram--Schmidt norms of the reduced basis already exceed the radius.
-For $n=20,22,24,26,34,36,38$ it contains $2,2,6,6,6,2,2$ vectors.
-Each violates \eqref{eq:col_feasible}, in every case but one already with $p=1$; the exception is $n=26$, where two of the six vectors need $p=2$.
-The ancillary certificate (Appendix~\ref{sec:appendix}) lists the reduced bases and, for each vector, a violated instance $(p,J)$.
-
-\emph{Lower bounds.}  For each $18\le n\le40$ we found a witness for $k^*(n)\ge K$, with $K$ the value of \Cref{tab:kstar}: an arrangement with all row sums $M(n)$ whose column deviations satisfy $(t-1)^{K}\mid P_\gamma$ and $\gamma\ne0$; both the upper-bound certificates and the archived lower-bound witnesses are verified end-to-end in exact arithmetic by \texttt{anc/kstar\_check\_certificates.py}.
+For each $18\le n\le40$ and $k$ listed in \Cref{tab:kstar}, exact rational Fincke--Pohst enumeration of $\Lambda_{n,k}$ inside the ball $\|\gamma\|_2^2\le\|v\|_2^2=n^5(n^2-1)/12$ certifies $(\Lambda_{n,k}\cap\Pi(v))\setminus\{0\}=\emptyset$ ($U(n)\le k$): for $16$ of the $23$ orders the ball contains no nonzero lattice vector at all (every Gram--Schmidt norm squared exceeds $\|v\|_2^2$), while for $n\in\{20,22,24,26,34,36,38\}$ the $2,2,6,6,6,2,2$ nonzero vectors inside the ball each violate \eqref{eq:col_feasible} (at $p=1$ in every case except two vectors at $n=26$ requiring $p=2$).
+Conversely, for each $18\le n\le40$, an explicit archived witness with $\rho=0$, $\gamma\ne0$, and $(t-1)^k\mid P_\gamma(t)$ proves $k^*(n)\ge k$, establishing $k^*(n)=U(n)=k$ (Appendix~\ref{sec:appendix}).
 \end{proof}
 
 \begin{table}[htbp]
@@ -576,102 +538,84 @@ The ancillary certificate (Appendix~\ref{sec:appendix}) lists the reduced bases 
 \setlength{\tabcolsep}{2.9pt}
 \begin{tabular}{r|rrrrrrrrrrrrrr}
 $n$ & 14&15&16&17&18&19&20&21&22&23&24&25&26&27\\ \hline
-$k^{*}(n)$ & 12&13&14&15&15&16&16&17&17&18&18&19&19&20\\
+$k^{*}(n)=U(n)$ & 12&13&14&15&15&16&16&17&17&18&18&19&19&20\\
 $\max_j|\gamma_j|$ & 297&572&1001&2002&1430&2860&1794&3094&2210&3638&2380&4522&2736&4541\\
 $n^2(n-1)/2$ & 1274&1575&1920&2312&2754&3249&3800&4410&5082&5819&6624&7500&8450&9477\\[5pt]
 $n$ & 28&29&30&31&32&33&34&35&36&37&38&39&40&\\ \hline
-$k^{*}(n)$ & 21&21&22&22&23&23&23&24&24&25&25&26&26&\\
+$k^{*}(n)=U(n)$ & 21&21&22&22&23&23&23&24&24&25&25&26&26&\\
 $\max_j|\gamma_j|$ & 8892&6405&11737&9330&14881&11799&9177&18147&14766&24150&16515&26520&22233&\\
 $n^2(n-1)/2$ & 10584&11774&13050&14415&15872&17424&19074&20825&22680&24642&26714&28899&31200&
 \end{tabular}
-\caption{Exact values of the permutation threshold for $14\le n\le40$ (\Cref{thm:perm_threshold}(c),(d)), the largest column deviation $\max_j|\gamma_j|$ of the witness arrangement, and the bound $n^2(n-1)/2$ of \Cref{lem:col_feasible}. The upper bounds for $18\le n\le40$ were computed by two independent exact lattice enumerations and, for $n\le33$, also by integer programming (Appendix~\ref{sec:appendix}).}
+\caption{Exact certified values of $k^*(n)=U(n)$ for $14\le n\le40$ (\Cref{thm:perm_threshold}(c),(d)), together with $\max_j|\gamma_j|$ of the archived witness arrangement and the $p=1$ permutohedral bound $n^2(n-1)/2$ of \Cref{lem:col_feasible} (Appendix~\ref{sec:appendix}).}
 \label{tab:kstar}
 \end{table}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{fig_kstar.pdf}
-\caption{The permutation threshold. (a) Exact values of $k^*(n)$ for $3\le n\le40$ (dots), computer-assisted upper bounds $U(n)$ for $41\le n\le100$ (two implementations agree, not certified; open circles), the linear-algebra threshold $n-1$, the upper bound of \Cref{thm:perm_threshold}(a), the lower bounds given by \eqref{eq:box2} for the interleaved-dipole squares of \Cref{prop:chain} across all residue classes with exact $|F_j|$ (crosses; shown for $n\in\{8,12,16,18,20,22,24\}$ and every $n\ge25$, using the computationally verified odd extension $D=H-5$ for $25\le n\le31$ and $D=H-3$ for $n=33$) and with the analytical bound $|F_j|>qm^2/96$ of \Cref{lem:ap_sums} (open squares, where they give $K\ge2$), and $\sqrt{12n}$, the asymptotic order of \Cref{thm:perm_threshold}(b). (b) The same exact values and upper bounds divided by $\sqrt n$ and by $\sqrt{n\log n}$.}
+\caption{The permutation threshold. (a)~Exact certified values $k^*(n)=U(n)$ for $3\le n\le40$ (filled dots), uncertified lattice thresholds $U(n)$ for $41\le n\le100$ (two independent enumerators agree; open circles), the real-array Vandermonde bound $n-1$, Schur's upper bound (\Cref{thm:perm_threshold}(a)), the interleaved-dipole lower bounds from \eqref{eq:box2} for the squares of \Cref{prop:chain} with exact $|F_j|$ (crosses; shown for $n\in\{8,12,16,18,20,22,24\}$ and all $n\ge25$) and with the analytical bound $|F_j|>qm^2/96$ of \Cref{lem:ap_sums} (open squares, where $K\ge2$), and the asymptotic curve $\sqrt{12n}$ (\Cref{thm:perm_threshold}(b)). (b)~The same values scaled by $\sqrt n$ and by $\sqrt{n\log n}$.}
 \label{fig:kstar}
 \end{figure}
 
-\paragraph{The witnesses.}
-The target vectors $\gamma$ were chosen among the shortest vectors of $\Lambda_{n,k^*(n)-1}$ satisfying \eqref{eq:col_feasible}, as produced by the enumeration.
-Starting from a semi-magic square of \Cref{lem:twin_squares} (or a Siamese (de la Loub\`ere) magic square \cite{andrews1960magic}), a steepest-descent search over exchanges within a row, which fix the row sums, minimised $\sum_j(\text{column sum}_j-M(n)-\gamma_j)^2$, with random exchanges to leave local minima; for the hardest cases a simulated annealing over arbitrary exchanges, with energy the squared distance of both row and column sums to their targets, was used.
-Some witnesses come close to the bound of \Cref{lem:col_feasible}: $\max_j|\gamma_j|=924$ against $1014$ at $n=13$, and $24150$ against $24642$ at $n=37$.
-For each $14\le n\le40$ the witness search succeeded at the last $k$ at which $\Lambda_{n,k}$ still contains a nonzero vector satisfying \eqref{eq:col_feasible}.
-Let $U(n)$ be the least $k$ such that $(\Lambda_{n,k}\cap\Pi(v))\setminus\{0\}=\emptyset$ (no nonzero vector of $\Lambda_{n,k}$ satisfies \eqref{eq:col_feasible} for every $J$); by \Cref{lem:col_feasible}, $k^*(n)\le U(n)$, and the proofs of (c) and (d) show $k^*(n)=U(n)$ for $3\le n\le40$.
+Every witness for $5\le n\le40$ was obtained by selecting a short target vector $\gamma\in(\Lambda_{n,U(n)-1}\cap\Pi(v))\setminus\{0\}$ and applying row-preserving steepest descent or two-stage simulated annealing from a complementary-row or Siamese seed square (Appendix~\ref{sec:appendix}), in several cases approaching the boundary of $\Pi(v)$ closely ($\max_j|\gamma_j|=924$ vs.\ $1014$ at $n=13$, and $24{,}150$ vs.\ $24{,}642$ at $n=37$).
+Because realisability succeeds at the top surviving degree $U(n)-1$ for every tested order, we conjecture that the second inequality in \eqref{eq:hierarchy_chain} is always an equality.
 
-\begin{conjecture}
+\begin{conjecture}[Permutohedral lattice threshold conjecture]
 \label{conj:lattice}
 $k^*(n)=U(n)$ for every $n\ge3$.
 \end{conjecture}
 
-We tested \Cref{conj:lattice} for $41\le n\le46$, where both enumeration scripts give $U(n)=26,27,27,27,28,28$ (not certified).
-For each of these $n$ the same search, run on the vectors of $(\Lambda_{n,U(n)-1}\cap\Pi(v))\setminus\{0\}$ in the ball $\|\gamma\|_2^2\le n^5(n^2-1)/12$, found a witness (verified in exact arithmetic; Appendix~\ref{sec:appendix}).
-So $k^*(n)\ge U(n)$, i.e.\ $k^*(n)\ge26,27,27,27,28,28$, holds unconditionally for $41\le n\le46$; only the upper bounds $k^*(n)\le U(n)$ are uncertified, and the conjecture holds for these $n$ if they are exact.
-The hardest case was $n=42$, where $(\Lambda_{42,26}\cap\Pi(v))\setminus\{0\}$ contains a single vector up to sign, with slack only $7$ in \eqref{eq:col_feasible} at $p=3$; it and one of the $50$ vectors for $n=46$ were realised only by a longer two-stage annealing.
-This near-extremal example illustrates why \Cref{conj:lattice} is delicate: membership in $\Pi(v)$ is necessary for column deviations alone without imposing $\rho=0$, so if $(\Lambda_{n,U(n)-1}\cap\Pi(v))\setminus\{0\}$ ever consists of a single vector with tiny majorisation slack, the cells of those $p$ columns are nearly forced to carry the $pn$ largest entries of $\{1,\dots,n^2\}$, potentially obstructing simultaneous row balance $\rho=0$ (though \Cref{def:kstar} also permits nonzero $\rho\in\Lambda_{n,U(n)-1}\cap\Pi(v)$, as used at $n=3$, and \Cref{conj:lattice} requires only that \emph{at least one} vector in $(\Lambda_{n,U(n)-1}\cap\Pi(v))\setminus\{0\}$ be realisable).
-Beyond $n=40$ the computed values of $U(n)$ remain uncertified upper-bound candidates (two enumeration pipelines—both verified for exact LLL unimodularity across $14\le n\le100$—agree for every $n\le100$, labeled ``not certified'' in \Cref{fig:kstar} because the Fincke--Pohst tree visits millions of nodes, precluding a compact exported certificate; for instance $U(50)=30$, $U(80)=39$, and $U(100)=45$).
-In \Cref{fig:kstar}(b), $k^*(n)/\sqrt n$ (and $U(n)/\sqrt n$ beyond $n=40$) grows from $3.2$ at $n=14$ to $4.5$ at $n=100$, while the same values divided by $\sqrt{n\log n}$ stay between $2.06$ and $2.18$ for $20\le n\le100$.
-These data do not discriminate between the orders $\sqrt n$ and $\sqrt{n\log n}$: by \Cref{sec:kstar_upper}, the unconditional pigeonhole bound already gives $U(n)\ge(\sqrt{12}-o(1))\sqrt n\approx3.46\sqrt n$ (with cyclotomic constructions suggesting constants up to $\sqrt{24}\approx4.90$), so a steady rise of $U(n)/\sqrt n$ across $n\le100$ is expected even if $U(n)$ is of order $\sqrt n$.
+Extending the test to $41\le n\le46$, where two independent exact-LLL enumeration pipelines give uncertified values $U(n)=26,27,27,27,28,28$, we found and verified explicit witnesses establishing $k^*(n)\ge 26,27,27,27,28,28$ unconditionally (so \Cref{conj:lattice} holds through $n=46$ if these values of $U(n)$ are exact).
+The most delicate order is $n=42$: $(\Lambda_{42,26}\cap\Pi(v))\setminus\{0\}$ contains only a single vector up to sign, with majorisation slack just $7$ in \eqref{eq:col_feasible} at $p=3$.
+Because membership in $\Pi(v)$ constrains only column sums without enforcing $\rho=0$, a near-tight $p$-column sum forces those $pn$ cells to carry nearly the $pn$ largest entries of $\{1,\dots,N\}$, illustrating the combinatorial tension behind \Cref{conj:lattice} (even though \Cref{def:kstar} also permits nonzero $\rho\in\Lambda_{n,U(n)-1}\cap\Pi(v)$, as at $n=3$, and requires only one realisable vector in $\Lambda_{n,U(n)-1}\cap\Pi(v)$).
+Further uncertified computations through $n=100$ give $U(50)=30$, $U(80)=39$, and $U(100)=45$; in \Cref{fig:kstar}(b), $U(n)/\sqrt n$ rises from $3.2$ at $n=14$ to $4.5$ at $n=100$ while $U(n)/\sqrt{n\log n}$ remains between $2.06$ and $2.18$ across $20\le n\le100$, a range consistent with either $\Theta(\sqrt n)$ (given the $\sqrt{12}\approx3.46$ benchmark and $\sqrt{24}\approx4.90$ cyclotomic heuristic) or $\Theta(\sqrt{n\log n})$.
 
 \subsection{The diagonal-balanced slice at small orders}
 \label{sec:magic_slice}
 
-Because $\mathcal{M}_k(n)=\mathcal{Z}_k(n)\cap\{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}$, we always have $k_{\mathrm{mag}}^*(n)\le k^*(n)$.
-At order $3$, adjoining the two main diagonals strictly lowers the collapse threshold below $k^*(3)=2$.
+Turning finally to the rightmost inequality $k^*(n)\ge k_{\mathrm{mag}}^*(n)$ in \eqref{eq:hierarchy_chain}, adjoining the two main diagonals strictly lowers the threshold at order $3$, but equality already returns at order $4$.
 
-\begin{proposition}
+\begin{proposition}[Magic thresholds at $n=3$ and $n=4$]
 \label{prop:n3_lowmode}
-For $n=3$, every arrangement in $\mathcal{M}_1(3)$ is magic; hence $k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$.
+We have $k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$, whereas $k_{\mathrm{mag}}^*(4)=3=k^*(4)$.
 \end{proposition}
 
 \begin{proof}
-Write the centred entries $z_c=s_c-5\in\{-4,\dots,4\}$ as $\left(\begin{smallmatrix}a&b&c\\d&e&f\\g&h&i\end{smallmatrix}\right)$, so that $\sum_cz_c=0$, $\sum_cz_c^2=60$, and every line sum of $z$ is the deviation of that line.
-The degree-$1$ conditions with $\sum_j\gamma_j=\sum_i\rho_i=0$ give $\gamma=(\xi,-2\xi,\xi)$ and $\rho=(\eta,-2\eta,\eta)$, and the diagonal conditions give $a+e+i=c+e+g=0$.
-The middle row, the middle column and the two diagonals cover every cell once and the centre three more times, so $3e=-2(\xi+\eta)$; as $e$ is an integer, $\xi+\eta=3\kappa$ and $e=-2\kappa$ with $\kappa\in\Z$.
-Put $a'=a-\kappa$, $c'=c-\kappa$, $\xi'=\xi-\kappa$, $\eta'=\eta-\kappa$, so that $\xi'+\eta'=\kappa$.
-The diagonals give $i=\kappa-a'$, $g=\kappa-c'$; the first and last rows (sum $\eta$) and columns (sum $\xi$) then give
+For $n=3$, let $S\in\mathcal{M}_1(3)$ and write its centred entries $z_c=s_c-5\in\{-4,\dots,4\}$ as $\left(\begin{smallmatrix}a&b&c\\d&e&f\\g&h&i\end{smallmatrix}\right)$, so $\sum_c z_c=0$ and $\sum_c z_c^2=60$.
+The degree-$1$ conditions with $\sum_j\gamma_j=\sum_i\rho_i=0$ force $\gamma=(\xi,-2\xi,\xi)$ and $\rho=(\eta,-2\eta,\eta)$, while $\delta_{\mathrm m}=\delta_{\mathrm a}=0$ gives $a+e+i=c+e+g=0$.
+Summing the middle row, middle column, and both diagonals covers every cell once and the centre three extra times, giving $3e=-2(\xi+\eta)$, so $\xi+\eta=3\kappa$ and $e=-2\kappa$ for some $\kappa\in\Z$.
+Setting $a'=a-\kappa$, $c'=c-\kappa$, $\xi'=\xi-\kappa$, and $\eta'=\eta-\kappa$ ($\xi'+\eta'=\kappa$) determines the remaining entries from the row, column, and diagonal sums:
 \[
 z=\begin{pmatrix}\kappa+a'&-\xi'-a'-c'&\kappa+c'\\-\eta'-a'+c'&-2\kappa&-\eta'+a'-c'\\\kappa-c'&-\xi'+a'+c'&\kappa-a'\end{pmatrix},
-\qquad
-\sum_cz_c^2=2\bigl(4\kappa^2+3(a'^2+c'^2)+\xi'^2+\eta'^2\bigr),
+\quad
+\sum_cz_c^2=2\bigl(4\kappa^2+3(a'^2+c'^2)+\xi'^2+\eta'^2\bigr)=60.
 \]
-so $4\kappa^2+3(a'^2+c'^2)+\xi'^2+\eta'^2=30$.
-Because the four corners of $z$ equal $\kappa\pm a'$ and $\kappa\pm c'$, pairwise distinctness of the nine arrangement entries forces $a',c'\in\Z\setminus\{0\}$ with $|a'|\ne|c'|$, whence $a'^2+c'^2\ge 1^2+2^2=5$.
-Therefore $4\kappa^2+\xi'^2+\eta'^2$ is a multiple of $3$ and at most $15$, and $a'^2+c'^2=10-(4\kappa^2+\xi'^2+\eta'^2)/3$.
-So $|\kappa|\le1$.
-If $|\kappa|=1$, then $\xi'+\eta'=\pm1$ makes $\xi'^2+\eta'^2$ odd, so $4\kappa^2+\xi'^2+\eta'^2\in\{9,15\}$ (as it is at least $5$) and $\xi'^2+\eta'^2\in\{5,11\}$; $11$ is not a sum of two squares, and $\xi'^2+\eta'^2=5$ gives $a'^2+c'^2=7$, which is not either.
-So $\kappa=0$, $\eta'=-\xi'$, and $2\xi'^2\le15$ divisible by $3$ forces $\xi'=0$.
-Hence $\xi=\eta=0$: all rows, columns and diagonals have deviation $0$, and $S$ is magic.
-\end{proof}
+Distinctness of the four corners $\kappa\pm a'$ and $\kappa\pm c'$ forces $a',c'\in\Z\setminus\{0\}$ with $|a'|\ne|c'|$, so $a'^2+c'^2\ge 1^2+2^2=5$, whence $4\kappa^2+\xi'^2+\eta'^2\le15$ is divisible by $3$ and $|\kappa|\le1$.
+If $|\kappa|=1$, then $\xi'+\eta'=\pm1$ makes $\xi'^2+\eta'^2$ odd, forcing $4\kappa^2+\xi'^2+\eta'^2\in\{9,15\}$ and $\xi'^2+\eta'^2\in\{5,11\}$; neither $11$ nor the resulting $a'^2+c'^2=7$ (when $\xi'^2+\eta'^2=5$) is a sum of two squares.
+Thus $\kappa=0$, $\eta'=-\xi'$, and $2\xi'^2\le15$ divisible by $3$ forces $\xi'=0$, giving $\xi=\eta=0$ ($S$ is magic) and $k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$.
 
-At order $4$, however, this drop disappears: the explicit $4\times4$ witness displayed in \Cref{sec:kstar_exact} has $\rho=0$, $\gamma=(1,-3,3,-1)$, and both main diagonals summing to $M(4)=34$, so it lies in $\mathcal{M}_2(4)\setminus\mathcal{M}_3(4)$ and establishes $k_{\mathrm{mag}}^*(4)=3=k^*(4)$.
+For $n=4$, the $4\times4$ witness displayed in the proof of \Cref{thm:perm_threshold}(c) has $\rho=0$, $\gamma=(1,-3,3,-1)$, and both main diagonals summing to $12+2+16+4=10+5+11+8=34=M(4)$, placing it in $\mathcal{M}_2(4)\setminus\mathcal{M}_3(4)$ and proving $3\le k_{\mathrm{mag}}^*(4)\le k^*(4)=3$.
+\end{proof}
 
 
 \section{Open questions}
 \label{sec:discussion}
 
-Our main theorem brackets the permutation threshold between $(\sqrt{12}-o(1))\sqrt n$ and $2\sqrt2\,\sqrt{n\log n}$ for every order $n$, determines $k^*(n)$ by hand through $n=17$ and via exact arithmetic certificates through $n=40$, and separates the axial and diagonal-balanced filtrations at $n=3$ while restoring equality at $n=4$. Three open questions stand out for future work.
+Viewing axial moment balance through the four-level relaxation chain $n-1 \ge U(n) \ge k^*(n) \ge k_{\mathrm{mag}}^*(n)$ of \eqref{eq:hierarchy_chain} isolates three open problems, one for each nontrivial stage of the hierarchy.
 
-\paragraph{The asymptotic order of the permutation threshold.}
-Whether $k^*(n)$ grows like $\sqrt n$ or like $\sqrt{n\log n}$ remains open, and the question splits into two distinct parts.
-On the lattice side, our upper bound uses only that the column deviations form a nonzero integer vector of bounded $\ell^1$ norm ($\|\gamma\|_1\le n^4/4$).
-Within the column-feasibility permutohedron $\Pi(v)$, Dirichlet's box principle unconditionally guarantees vectors in $\Lambda_{n,k}\cap\Pi(v)$ vanishing at $1$ to order $(\sqrt{12}-o(1))\sqrt n$ (with cyclotomic constructions suggesting constants up to $\sqrt{24}$ when extrapolated below Amoroso's auxiliary proof regime; \Cref{sec:kstar_upper}), whereas deciding whether vectors vanish to higher order up to $\sqrt{n\log n}$ is the classical logarithmic gap for the least height of an integer polynomial with a high-order zero at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995,BEK1999}.
-On the combinatorial side, the question specific to arrangements is realisability: which vectors in $\Lambda_{n,k}\cap\Pi(v)$ actually occur as column-deviation vectors.
-Our interleaved-dipole constructions realise vectors vanishing to order $(\sqrt{12}-o(1))\sqrt n$ for every $n$, matching the unrestricted pigeonhole limit, and \Cref{conj:lattice} asserts that realisability imposes no further restriction at the threshold ($k^*(n)=U(n)$), reducing the asymptotic order entirely to the permutohedral lattice problem.
+\paragraph{1. Asymptotic growth of $U(n)$ and $k^*(n)$.}
+Does $U(n)$ (and hence $k^*(n)$) grow like $\Theta(\sqrt n)$ or like $\Theta(\sqrt{n\log n})$?
+Improving the lower bound beyond $(\sqrt{12}-o(1))\sqrt n$ inside $\Lambda_{n,k}\cap\Pi(v)$ requires beating simple pigeonhole collisions on binomial moments—for instance, by adapting cyclotomic-vanishing techniques \cite{amoroso1995} down to the critical scaling $k\asymp\sqrt n$ while preserving permutohedral majorisation—whereas lowering Schur's $2\sqrt2\,\sqrt{n\log n}$ upper bound requires exploiting the joint arithmetic structure of $\Lambda_{n,k}\cap\Pi(v)$ rather than a single norm bound on $\gamma$ (\Cref{sec:kstar_upper}).
 
-\paragraph{The permutohedral lattice threshold conjecture.}
-A direct next step is to prove that $k^*(n)=U(n)$ for every $n\ge3$, or else to find a near-extremal order where tight majorisation slack separates the two ($k^*(n)<U(n)$; \Cref{conj:lattice}).
-Equality holds unconditionally through order $40$, and explicit witness arrangements confirm the lower bound $k^*(n)\ge U(n)$ through order $46$ (yielding equality if the uncertified values of $U(n)$ are exact).
-At $n=42$, $(\Lambda_{42,26}\cap\Pi(v))\setminus\{0\}$ already shrinks to a single vector up to sign with slack only $7$ at $p=3$, suggesting that any counterexample to \Cref{conj:lattice} would occur at a similarly tight majorisation bottleneck.
+\paragraph{2. Exactness of the permutohedral relaxation ($k^*(n)=U(n)$).}
+Proving \Cref{conj:lattice} requires showing that whenever $\Lambda_{n,k}\cap\Pi(v)$ contains a nonzero integer vector, at least one pair $(\rho,\gamma)\in(\Lambda_{n,k}\cap\Pi(v))^2\setminus\{(0,0)\}$ is jointly realisable as the row- and column-deviation vectors of a bijection onto $\{1,\dots,n^2\}$.
+Conversely, any counterexample $k^*(n)<U(n)$ would have to occur at a bottleneck order like $n=42$, where $(\Lambda_{n,U(n)-1}\cap\Pi(v))\setminus\{0\}$ shrinks to a single vector up to sign with tiny majorisation slack (\Cref{sec:kstar_exact}).
 
-\paragraph{The magic permutation threshold $k_{\mathrm{mag}}^*(n)$ and constrained square families.}
-Although adjoining the two main diagonals lowers the threshold at order $3$ ($k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$), equality already returns at order $4$ ($k_{\mathrm{mag}}^*(4)=3=k^*(4)$; \Cref{sec:magic_slice}).
-Does $k_{\mathrm{mag}}^*(n)=k^*(n)$ hold for every $n\ge4$, or can diagonal balance lower the threshold at larger orders?
-Upgrading the base square of \Cref{prop:chain} to a complementary-row magic square and adjoining the two diagonal shifts $(\Delta_{\mathrm m},\Delta_{\mathrm a})$ to the collision of \Cref{lem:box2}—at an $O(\log n)$ volume cost—offers a natural route toward transferring the $(\sqrt{12}-o(1))\sqrt n$ lower bound to $k_{\mathrm{mag}}^*(n)$.
-More broadly, imposing pandiagonal or Franklin broken-diagonal constraints \cite{loly2007franklin} defines analogous filtrations on $S_{n^2}$ whose collapse thresholds remain to be determined.
+\paragraph{3. Diagonal and broken-diagonal slices ($k_{\mathrm{mag}}^*(n)$ vs.\ $k^*(n)$).}
+Although diagonal balance drops the threshold at order $3$ ($k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$), equality already returns at order $4$ ($k_{\mathrm{mag}}^*(4)=3=k^*(4)$; \Cref{prop:n3_lowmode}).
+Does $k_{\mathrm{mag}}^*(n)=k^*(n)$ hold for every $n\ge4$, and does $k_{\mathrm{mag}}^*(n)$ share the asymptotic lower bound $(\sqrt{12}-o(1))\sqrt n$?
+Upgrading the base square of \Cref{prop:chain} to a complementary-row magic square and adjoining the two diagonal shifts $(\Delta_{\mathrm m},\Delta_{\mathrm a})$ as two extra integer coordinates in the pigeonhole collision of \Cref{lem:box2}—which adds only $O(\log n)$ to $\log(\text{right side})$—offers a direct route to transferring the $\sqrt{12n}$ lower bound to $k_{\mathrm{mag}}^*(n)$.
+More generally, intersecting $\mathcal{Z}_k(n)$ with pandiagonal or Franklin broken-diagonal constraints \cite{loly2007franklin} defines analogous moment filtrations on $S_{n^2}$ whose collapse thresholds remain unexplored.
 
 
 \paragraph{Funding.} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
@@ -691,8 +635,8 @@ During the preparation of this manuscript the author used Anthropic's Claude and
 \section{Exact lattice certification and verification}
 \label{sec:appendix}
 
-All verification scripts, lattice enumerators, and figure generators were run on an Apple M4 Max under macOS with Python~3.9 (NumPy, SymPy, Matplotlib) and Apple clang (only the multi-hour two-stage simulated-annealing searches discovering the $41\le n\le46$ witnesses in \texttt{anc/kstar\_beyond40.json} were executed on a Linux workstation, and all archived witnesses verify in a few seconds on any standard Python environment).
-The scripts and data are in \texttt{anc/}, with a \texttt{README} listing the commands that reproduce every table, figure, and certificate.
+All verification scripts, lattice enumerators, and figure generators were run on an Apple M4 Max under macOS with Python~3.9 (NumPy, SymPy, Matplotlib) and Apple clang (only the multi-hour two-stage simulated-annealing searches discovering the $41\le n\le46$ witnesses in \path{kstar_beyond40.json} were executed on a Linux workstation, and all archived witnesses verify in under a second on any standard Python environment).
+Every script and dataset resides in \texttt{anc/}, with \path{README.md} and \path{run_all.sh} reproducing all certificates, verifications, and figures.
 
 \paragraph{Exact basis and Fincke--Pohst certification ($14\le n\le40$).}
 The standard set $B_{\mathrm{std}} = \{t^i(t-1)^{k+1}\}_{0 \le i < n-k-1}$ is a $\Z$-basis of $\Lambda_{n,k}$: because $(t-1)^{k+1}$ is monic in $\Z[t]$, polynomial division of any $P_\gamma(t) \in \Z[t]_{<n}$ divisible by $(t-1)^{k+1}$ in $\R[t]$ yields an integer quotient $Q(t) \in \Z[t]_{<n-k-1}$, and the $(n-k-1)\times n$ coefficient matrix of $B_{\mathrm{std}}$ is upper-triangular with diagonal entries $(-1)^{k+1} = \pm 1$.
@@ -705,21 +649,21 @@ With Gram--Schmidt orthogonal vectors $b_j = b_j^* + \sum_{i<j} \mu_{ji} b_i^*$,
 \|v\|_2^2 = \sum_{i=0}^{r-1} \Bigl(x_i + \sum_{j>i} \mu_{ji} x_j\Bigr)^2 \|b_i^*\|_2^2 \ge x_{i_{\max}}^2 \|b_{i_{\max}}^*\|_2^2 \ge \min_{0\le i < r} \|b_i^*\|_2^2 ,
 \]
 where $i_{\max} = \max\{i : x_i \ne 0\}$.
-When $\min_i \|b_i^*\|_2^2 > R^2$, the ball contains no nonzero lattice vector; otherwise, Fincke--Pohst recursively enumerates integers $x_i$ with $(x_i - c_i)^2 \|b_i^*\|_2^2 \le \mathrm{rem}_i$ around the rational centres $c_i = -\sum_{j>i} \mu_{ji} x_j$, using exact rational arithmetic with zero rounding error.
+When $\min_i \|b_i^*\|_2^2 > R^2$, the ball contains no nonzero lattice vector; otherwise, Fincke--Pohst recursively enumerates integers $x_i$ with $(x_i - c_i)^2 \|b_i^*\|_2^2 \le \mathrm{rem}_i$ around the rational centres $c_i = -\sum_{j>i} \mu_{ji} x_j$, operating purely in exact rational arithmetic with zero rounding error.
 
-The standalone standard-library script \texttt{anc/kstar\_check\_certificates.py} verifies both directions of \Cref{thm:perm_threshold}(c),(d) in under one second:
+The standalone standard-library script \path{kstar_check_certificates.py} verifies both directions of \Cref{thm:perm_threshold}(c),(d) in under one second:
 for the upper bounds ($14\le n\le40$), it asserts strict integer types and dimensions, checks that each basis $B$ lies in $\Lambda_{n,k^*(n)}$ and has exact rational Gram determinant $\prod_{i=0}^{r-1}\|b_i^*\|_2^2=\det(B_{\mathrm{std}}B_{\mathrm{std}}^{\mathsf T})$ (certifying index $[\Lambda_{n,k^*(n)}:\mathrm{span}_\Z(B)]=1$), recomputes the exact Fincke--Pohst ball enumeration (matching the listed vectors at $n\in\{20,22,24,26,34,36,38\}$ and confirming emptiness for the remaining $16$ orders), and checks each violated instance $(p,J)$ of \eqref{eq:col_feasible};
-for the lower bounds, it checks in exact integer arithmetic that every archived witness arrangement in \texttt{anc/data\_witnesses\_variances.json} ($5\le n\le13$) and \texttt{anc/kstar\_witnesses.json} ($14\le n\le40$) is a bijection onto $\{1,\dots,N\}$ with all row sums $M(n)$, $\gamma\ne0$, and vanishing binomial moments $\sum_j\binom jr\gamma_j=0$ for $0\le r\le k^*(n)-1$.
+for the lower bounds, it checks in exact integer arithmetic that every archived witness arrangement in \path{kstar_witnesses.json} ($5\le n\le40$) is a bijection onto $\{1,\dots,N\}$ with all row sums $M(n)$, $\gamma\ne0$, and vanishing binomial moments $\sum_j\binom jr\gamma_j=0$ for $0\le r\le k^*(n)-1$.
 
 \paragraph{Interleaved dipoles, witness search, and tests beyond $n=40$.}
-The witnesses were found with \path{realise.py} and \path{anneal2.c}, seeded from the complementary-row squares of \Cref{lem:twin_squares} (\path{constructions.py}, independently checked by \path{twin_squares.py}).
-The script \path{kstar_chain.py} builds the interleaved-dipole squares of \Cref{prop:chain} across all residue classes ($n\in\{8,12,16,18,20,22,24\}$, every $25\le n\le102$, and $n\in\{199,200,201,202,400\}$, extending the odd construction down to $25\le n\le33$ via $D=H-5$ for $25\le n\le31$ and $D=H-3$ for $n=33$), checks semi-magicness, complementary rows, constant-sign shifted arithmetic-progression swap differences, and every step of \Cref{lem:ap_sums} in exact arithmetic, and evaluates \eqref{eq:box2} in exact integer/rational arithmetic with both exact $|F_j|$ and $qm^2/96$ (including $j=2D-2$, where $q=D-1<2m$ also satisfies \Cref{lem:ap_sums}); \path{kstar_subset_sums.py} checks the non-overlapping precursor.
+The witnesses in \path{kstar_witnesses.json} and \path{kstar_beyond40.json} were found with \path{realise.py} and \path{anneal2.c}, seeded from complementary-row or Siamese semi-magic squares generated by \path{constructions.py} (independently checked by \path{twin_squares.py}).
+The script \path{kstar_chain.py} constructs the interleaved-dipole squares of \Cref{prop:chain} across all residue classes ($n\in\{8,12,16,18,20,22,24\}$, every $25\le n\le102$, and $n\in\{199,200,201,202,400\}$, extending the odd construction down to $25\le n\le33$ via $D=H-5$ for $25\le n\le31$ and $D=H-3$ for $n=33$), checks semi-magicness, complementary rows, constant-sign shifted arithmetic-progression swap differences, and every step of \Cref{lem:ap_sums} in exact arithmetic, and evaluates \eqref{eq:box2} in exact integer/rational arithmetic with both exact $|F_j|$ and $qm^2/96$ (including $j=2D-2$, where $q=D-1<2m$ also satisfies \Cref{lem:ap_sums}); \path{kstar_subset_sums.py} checks the non-overlapping precursor.
 Finally, \path{kstar_beyond40.py} (calling \path{kstar_upper_second/lattice.py}, which—like \path{kstar_verify.py}—uses \path{DomainMatrix.lll_transform()} and checks in exact integer arithmetic that $TB=B_{\mathrm{red}}$ with $\det(B_{\mathrm{red}}B_{\mathrm{red}}^{\mathsf T})=\det(BB^{\mathsf T})>0$ for all $14\le n\le100$) verifies the archived witnesses for $41\le n\le46$, and \path{n3_lowmode_proof.py} verifies each step of \Cref{prop:n3_lowmode} against all $9!$ arrangements of order $3$.
 
-\section{Interleaved-dipole and complementary-row squares}
+\section{Interleaved-dipole constructions for \texorpdfstring{$n\equiv2\pmod4$}{n = 2 (mod 4)} and odd \texorpdfstring{$n\ge35$}{n >= 35}}
 \label{sec:app_twin}
 
-We first complete the proof of \Cref{prop:chain} for $n\equiv2\pmod4$ ($n\ge18$) and for odd $n\ge35$, and then record the small-order complementary-row squares (\Cref{lem:twin_squares}) used to seed the witness search of \Cref{sec:kstar_exact}.
+We complete the proof of \Cref{prop:chain} in the remaining two residue regimes.
 
 \begin{proof}[Proof of \Cref{prop:chain} for $n\equiv2\pmod4$]
 Let $n=2h$ with $h\ge9$ odd, $N=n^2$, $H=h$, $m=(h-1)/2$, and $D=h-7\ge2$ (even).
@@ -734,9 +678,9 @@ The remaining interval $[12h-6,\,2h^2-1]$ is completely unused and has even leng
 For $0\le r<h$ and $0\le q<D$, put $p=r\bmod2$, $\theta=qh+r$, $\epsilon_q=(-1)^q$, and $\iota=\iota_0+2\theta$, and place the domino $\{\iota,\iota+1\}$ with signs $(\epsilon_q,-\epsilon_q)$ in columns $(2q+p)\bmod(2D)$ and $(2q+p+1)\bmod(2D)$ of row $r$.
 Because $D$ is even, these $D$ dominoes contribute $\sum_{q<D}(-2\epsilon_q)=0$.
 The remaining $3(h-1)+(h+3)=4h$ unused dominoes are split $4$ per row with alternating signs $(+,-),(-,+),(+,-),(-,+)$ (contributing $0$) and placed, together with the $6$ special entries, in the last $14$ columns $\{2D,\dots,n-1\}$.
-Thus every row $r$ has signed weight sum $0$, proving (i).
+Thus every row $r$ has signed weight sum $0$, proving~(i).
 
-For (ii), take $j=2q+p\in\{0,\dots,2D-2\}$ ($p=j\bmod2$) and $r=p+2u\in R_j$ ($0\le u<m$; for $p=0$, $|R_j|=m+1$ and we use the first $m$ rows).
+For~(ii), take $j=2q+p\in\{0,\dots,2D-2\}$ ($p=j\bmod2$) and $r=p+2u\in R_j$ ($0\le u<m$; for $p=0$, $|R_j|=m+1$ and we use the first $m$ rows).
 Because $j+1\le2D-1$, no wrap-around occurs, so $\iota=12h-6+2(qh+r)$ and
 \[
 s_{r,j+1}-s_{r,j}=-\tfrac12\epsilon_q(w_\iota+w_{\iota+1})=-\epsilon_q(2\iota+2)=-\epsilon_q\bigl((24h-10+4qh+4p)+8u\bigr),
@@ -795,41 +739,14 @@ For $0\le r<H$ and $0\le q<D$, set $p=r\bmod2$, $\theta=qH+r$, $\epsilon_q=(-1)^
 Since $D=H-3$ is even, these $D$ dominoes contribute $\sum_{q<D}(-\epsilon_q)=0$ to row $r$.
 The remaining unused weights in $[w_0,w_{\mathrm{end}}]$ lie in the even-length gap $[w_0+2H,C_{\min}-1]$ and the even-length remainder $[w_{\mathrm{base}}+2DH,w_{\mathrm{end}}]$, partitioning into $H\cdot d_{\mathrm{rem}}$ consecutive dominoes $\{a,a+1\}$ where $d_{\mathrm{rem}}=(b-1)-D\in\{5,4,3,6\}$ satisfies $d_{\mathrm{rem}}-\delta\in\{4,4,2,6\}$ (positive and even).
 Place $A_r,B_r,-C_r$ and $d_{\mathrm{rem}}$ leftover dominoes in the last $n-2D=2d_{\mathrm{rem}}+3$ columns of row $r$, orienting $\delta$ dominoes as $(-a,a+1)$ (contributing $+\delta$) and the remaining $d_{\mathrm{rem}}-\delta$ alternatingly (contributing $0$).
-Then every row $r<H$ sums to $0$; setting row $H+r$ to the negative of row $r$, stacking the bottom $K_0\times n$ zero-sum rectangle in rows $2H,\dots,n-1$, and adding $c=(N+1)/2$ yields a semi-magic square of order $n$ satisfying (i).
+Then every row $r<H$ sums to $0$; setting row $H+r$ to the negative of row $r$, stacking the bottom $K_0\times n$ zero-sum rectangle in rows $2H,\dots,n-1$, and adding $c=(N+1)/2$ yields a semi-magic square of order $n$ satisfying~(i).
 
 Finally, for $j=2q+p\in\{0,\dots,2D-2\}$ ($p=j\bmod2$) and $r=p+2u\in R_j$ ($0\le u<m$; for $p=0$, $|R_j|=m+1$ and we use the first $m$ rows, while the formula shows constant sign on all $m+1$ rows), no wrap-around occurs and
 \[
 s_{r,j+1}-s_{r,j}=-\epsilon_q(2w+1)=-\epsilon_q\bigl((2w_{\mathrm{base}}+4qH+4p+1)+8u\bigr),
 \]
-which has constant sign $-\epsilon_q$ and absolute value $a_j+8u$ with $a_j=2w_{\mathrm{base}}+4qH+4p+1>4qH>8qm$, proving (ii).
-(The uniform threshold $n\ge35$ arises solely from the worst-case triangle inequality in Step~1 and $14q_0-44\ge12$ in Step~2; \texttt{anc/kstar\_chain.py} verifies the same construction in exact arithmetic down to $n=25$ using $D=H-5$ for $n\in\{25,27,29,31\}$ and $D=H-3$ for $n=33$.)
-\end{proof}
-
-\begin{lemma}[Small-order complementary-row squares]
-\label{lem:twin_squares}
-\leavevmode
-\begin{enumerate}
-\item If $n=2h$ with $h$ even, or with $h$ odd and $h\ge7$, there is a semi-magic square of order $n$ in which rows $r$ and $h+r$ are complementary on all columns, for $0\le r<h$.
-\item If $n\ge9$ is odd, there is a semi-magic square of order $n$ in which rows $\ell$ and $n-1-\ell$ are complementary on the columns $\ell+1,\dots,n-2-\ell$, for $0\le\ell\le(n-9)/2$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}[Proof of \Cref{lem:twin_squares}]
-(1) For $h$ even, give each row $h$ dominoes $\{2t,2t+1\}$ with alternating signs (as in \Cref{prop:chain}).
-For $h\ge7$ odd, the same quadruple $4r,\dots,4r+3$ and pair $(\alpha_r,\beta_r)$ from the $n\equiv2\pmod4$ proof above leave $3(h-1)+(h^2-6h+3)=h(h-3)$ consecutive dominoes (since $h^2-6h+3\ge0$ for $h\ge7$), and $h-3$ is even, so assigning $h-3$ dominoes per row with alternating signs gives signed weight sum $0$ in every row.
-
-(2) Start with a $7\times7$ magic square and border it successively to the orders $9,11,\dots,n$ by the following step, which turns a semi-magic square $T$ of order $n-2$ into one of order $n=2h+1$ ($h\ge4$) whose top and bottom rows are complementary on the inner columns.
-Let $N=n^2$, $c=(N+1)/2$, $A=4h$, $B=4h-2$.
-The inner block is $T+(2n-2)$, which uses the values $2n-1,\dots,N-2n+2$; each inner row and column then sums to $M(n-2)+(n-2)(2n-2)=(n-2)(N+1)/2$.
-The border uses the $4h=2n-2$ complementary pairs $\{p,N+1-p\}$, $1\le p\le4h$.
-Put $s_{00}=N+1-A$, $s_{n-1,n-1}=A$, $s_{0,n-1}=B$, $s_{n-1,0}=N+1-B$.
-Let $\mathcal P=[2h,4h]\setminus\{A,B\}$ and $\mathcal Q=[1,2h-1]$, both of size $2h-1$, so $\sum\mathcal P-\sum\mathcal Q=4h^2-4h+2$.
-Choose an $h$-subset $T_+$ of $[2h,4h-3]\subset\mathcal P$ and an $(h-1)$-subset $T_-$ of $\mathcal Q$ with $\sum T_+-\sum T_-=c-A+B=2h^2+2h-1$.
-This is possible: the subsets of a given size of an interval of integers have as sums all integers between the smallest and the largest such sum, so $\sum T_+-\sum T_-$ takes every integer in $[h^2+h,\,3h^2-2h]$, which contains $2h^2+2h-1$ for $h\ge4$.
-The inner top row consists of the values $N+1-p$ ($p\in T_+$) and $p$ ($p\in T_-$); the inner bottom row of their complements in the same columns; the inner left column of $N+1-p$ ($p\in\mathcal P\setminus T_+$) and $p$ ($p\in\mathcal Q\setminus T_-$); and the inner right column of their complements in the same rows.
-The top row sums to $(h+1)(N+1)-A+B-\sum T_++\sum T_-=(2h+1)c=M(n)$, and the left column to $(h+1)(N+1)-A-B-\sum(\mathcal P\setminus T_+)+\sum(\mathcal Q\setminus T_-)=M(n)$, because $\sum(\mathcal P\setminus T_+)-\sum(\mathcal Q\setminus T_-)=4h^2-4h+2-(2h^2+2h-1)=c-A-B$.
-The bottom row and right column then sum to $n(N+1)-M(n)=M(n)$, each inner row and column to $N+1+(n-2)(N+1)/2=M(n)$, and every value $1,\dots,N$ occurs once.
-Bordering shifts the inner square by a constant $\omega$, and $(u+\omega)+(u'+\omega)=N+1$ whenever $u+u'$ equals the previous $N+1$, so earlier complementary relations persist; this gives the complementary rows $\ell,n-1-\ell$ on the columns $\ell+1,\dots,n-2-\ell$ for $0\le\ell\le(n-9)/2$.
+which has constant sign $-\epsilon_q$ and absolute value $a_j+8u$ with $a_j=2w_{\mathrm{base}}+4qH+4p+1>4qH>8qm$, proving~(ii).
+(The uniform threshold $n\ge35$ arises solely from the worst-case triangle inequality in Step~1 and $14q_0-44\ge12$ in Step~2; in \texttt{anc/}, \path{kstar_chain.py} verifies the same construction in exact arithmetic down to $n=25$ using $D=H-5$ for $n\in\{25,27,29,31\}$ and $D=H-3$ for $n=33$.)
 \end{proof}
 
 

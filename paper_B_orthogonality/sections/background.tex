@@ -5,88 +5,74 @@
 \label{sec:bg_coords}
 
 Throughout, $n\ge3$ and $N=n^2$.
-Cells of the $n\times n$ grid are pairs $c=(i,j)$ with $0\le i,j\le n-1$ ($i$ the row from the top, $j$ the column from the left); ordering the grid row-major identifies the set of all arrangements of order $n$ with the symmetric group $S_{n^2}$.
+Cells of the $n\times n$ grid are indexed by pairs $c=(i,j)$ with $0\le i,j\le n-1$ ($i$ the row from the top, $j$ the column from the left); ordering the grid row-major identifies the set of all arrangements of order $n$ with the symmetric group $S_{n^2}$.
 
 \begin{definition}[Centred coordinates]
 \label{def:coords}
-To the cell $(i,j)$ of an arrangement $S$ assign
+To each cell $(i,j)$ of an arrangement $S=(s_{ij})$ assign
 \begin{equation}
-x_{ij}=x_j=j-\frac{n-1}{2},\qquad y_{ij}=y_i=\frac{n-1}{2}-i,\qquad z_{ij}=s_{ij}-\frac{N+1}{2}.
+x_j=j-\frac{n-1}{2},\qquad y_i=\frac{n-1}{2}-i,\qquad z_{ij}=s_{ij}-\frac{N+1}{2}.
 \label{eq:coords}
 \end{equation}
-We call $z=z(S)$ the \emph{centred entries} of $S$, and regard $x$, $y$ and $z$ as functions on the cells.
+We call $z=(z_{ij})$ the \emph{centred entries} of $S$; an arbitrary real matrix $z\in\R^{n\times n}$ is \emph{centred} if $\sum_{i,j}z_{ij}=0$.
 \end{definition}
 
-A \emph{line} is one of the $n$ rows $R_i$, the $n$ columns $C_j$, the main diagonal $D_{\mathrm m}=\{i=j\}$, or the anti-diagonal $D_{\mathrm a}=\{i+j=n-1\}$, and $\mathbf 1_L$ denotes the indicator of a line $L$.
-Because each line has $n$ cells and $M(n)=n\cdot\frac{N+1}2$, the \emph{deviation} of a line is
+A \emph{line} $L$ of the grid is one of the $n$ rows $R_i$, the $n$ columns $C_j$, the main diagonal $D_{\mathrm m}=\{i=j\}$, or the anti-diagonal $D_{\mathrm a}=\{i+j=n-1\}$.
+Because each line contains $n$ cells and $M(n)=n(N+1)/2$, the \emph{deviation} of a line is simply the sum of the centred entries along it:
 \begin{equation}
 \delta_L(S)=\sum_{c\in L}s_c-M(n)=\sum_{c\in L}z_c.
 \label{eq:line_dev}
 \end{equation}
-We write $\rho_i$, $\gamma_j$, $\delta_{\mathrm m}$, $\delta_{\mathrm a}$ for the deviations of row $i$, column $j$, and the two main diagonals; since $\sum_c z_c=0$, we always have $\sum_i\rho_i=\sum_j\gamma_j=0$.
-On the space $\mathcal F=\R^{\text{cells}}$ of real functions on the grid, we equip $\mathcal F$ with the normalised inner product $\langle f,g\rangle=\frac1N\sum_cf_cg_c$ and call $f\in\mathcal F$ \emph{centred} if $\langle f,\mathbf 1\rangle=0$.
-For vectors in $\R^n$, such as $\rho$ and $\gamma$, $\|\cdot\|_1$ and $\|\cdot\|_2$ denote the usual $\ell^1$ and Euclidean norms.
-For every arrangement, $x$, $y$, and $z$ are centred, with $\langle x,x\rangle=\langle y,y\rangle=(n^2-1)/12$, $\langle z,z\rangle=(N^2-1)/12$, $\langle x,y\rangle=0$, and $\langle\mathbf 1_L,z\rangle=\delta_L/N$ for every line $L$.
+We write $\rho_i=\sum_j z_{ij}$ and $\gamma_j=\sum_i z_{ij}$ for the row and column deviations ($\rho,\gamma\in\R^n$), and $\delta_{\mathrm m},\delta_{\mathrm a}$ for the two main-diagonal deviations.
+Since every arrangement satisfies $\sum_{i,j}z_{ij}=0$, we always have $\sum_i\rho_i=\sum_j\gamma_j=0$, while $\sum_j x_j=\sum_i y_i=0$ and $\sum_j x_j^2=\sum_i y_i^2=n(n^2-1)/12$.
+For vectors in $\R^n$, $\|\cdot\|_1$ and $\|\cdot\|_2$ denote the standard $\ell^1$ and Euclidean norms.
 
 \subsection{The axial moment hierarchy}
 \label{sec:theory_hierarchy}
 
-For any centred $f\in\mathcal F$, let $\gamma_j(f)=\sum_if_{ij}$ and $\rho_i(f)=\sum_jf_{ij}$ be its column and row sums; for $f=z(S)$ these are the deviations $\gamma,\rho$ of $S$.
-For $\gamma\in\R^n$, put $P_\gamma(t)=\sum_{j=0}^{n-1}\gamma_jt^j$.
+For any centred real array $z\in\R^{n\times n}$, let $\gamma_j(z)=\sum_i z_{ij}$ and $\rho_i(z)=\sum_j z_{ij}$ denote its column and row sums, and associate to any vector $\gamma\in\R^n$ the generating polynomial $P_\gamma(t)=\sum_{j=0}^{n-1}\gamma_j t^j$.
 
 \begin{definition}[Degree-$k$ conditions]
 \label{def:degree_k}
-A centred $f\in\mathcal F$ satisfies the \emph{degree-$k$ conditions} ($k\ge1$) if $\langle x^{m},f\rangle=\langle y^{m},f\rangle=0$ for $1\le m\le k$.
-For $f=z(S)$ these read $\sum_{i,j}z_{ij}x_j^m=\sum_{i,j}z_{ij}y_i^m=0$.
+A centred array $z\in\R^{n\times n}$ satisfies the \emph{degree-$k$ conditions} ($k\ge1$) if
+\[
+\sum_{i,j}z_{ij}x_j^m=\sum_{i,j}z_{ij}y_i^m=0\qquad\text{for all }1\le m\le k.
+\]
 \end{definition}
 
 \begin{lemma}[Polynomial form]
 \label{lem:poly_form}
-If $\varphi$ depends only on the column index, $\langle\varphi,f\rangle=\frac1N\sum_j\varphi(j)\gamma_j(f)$; similarly for rows.
-For $\gamma\in\R^{n}$ and $k\ge0$ the following are equivalent:
-(i)~$\sum_jx_j^{m}\gamma_j=0$ for $0\le m\le k$;
+For any $z\in\R^{n\times n}$ and any function $\varphi$ of one coordinate, $\sum_{i,j}z_{ij}\varphi(j)=\sum_j\gamma_j(z)\varphi(j)$ and $\sum_{i,j}z_{ij}\varphi(i)=\sum_i\rho_i(z)\varphi(i)$.
+Moreover, for $\gamma\in\R^{n}$ and $k\ge0$ the following are equivalent:
+(i)~$\sum_j x_j^{m}\gamma_j=0$ for $0\le m\le k$;
 (ii)~$\sum_j\binom{j}{r}\gamma_j=0$ for $0\le r\le k$;
 (iii)~$(t-1)^{k+1}$ divides $P_\gamma(t)$.
-Hence a centred $f$ satisfies the degree-$k$ conditions if and only if $(t-1)^{k+1}$ divides both $P_{\gamma(f)}$ and $P_{\rho(f)}$.
+Consequently, a centred array $z$ satisfies the degree-$k$ conditions if and only if $(t-1)^{k+1}$ divides both $P_{\gamma(z)}(t)$ and $P_{\rho(z)}(t)$.
 \end{lemma}
 
 \begin{proof}
-The first statement is $\sum_{i,j}\varphi(j)f_{ij}=\sum_j\varphi(j)\gamma_j(f)$.
-The families $(x_j^{m})_{m\le k}$ and $(\binom{j}{r})_{r\le k}$ both span the restrictions to $\{0,\dots,n-1\}$ of the polynomials of degree at most $k$ in $j$, so (i)$\Leftrightarrow$(ii); and $P_\gamma(t)=\sum_{r}\bigl(\sum_j\binom jr\gamma_j\bigr)(t-1)^{r}$ is the Taylor expansion at $t=1$, so (ii)$\Leftrightarrow$(iii).
-The case $m=0$ of (i) holds for every centred $f$.
+Summing first over $i$ (or $j$) gives the reduction to $\gamma(z)$ and $\rho(z)$.
+The families $(x_j^{m})_{0\le m\le k}$ and $(\binom{j}{r})_{0\le r\le k}$ both span the space of polynomials of degree at most $k$ on $\{0,\dots,n-1\}$, giving (i)$\Leftrightarrow$(ii), while the Taylor expansion $P_\gamma(t)=\sum_{r\ge0}\bigl(\sum_j\binom jr\gamma_j\bigr)(t-1)^{r}$ at $t=1$ gives (ii)$\Leftrightarrow$(iii).
+For centred $z$, the $m=0$ conditions $\sum_j\gamma_j(z)=\sum_i\rho_i(z)=0$ hold automatically.
 \end{proof}
 
 \begin{proposition}[Real-array moment threshold]
 \label{prop:hierarchy}
-Let $n\ge3$ and let $f\in\mathcal F$ be centred.
+Let $n\ge3$ and let $z\in\R^{n\times n}$ be centred.
 \begin{enumerate}
-\item[(a)] If $\gamma(f)=\rho(f)=0$, then $\langle a(x)+b(y),f\rangle=0$ for all functions $a,b$ on $\{x_0,\dots,x_{n-1}\}$; in particular $f$ satisfies the degree-$k$ conditions for every $k$.
-For $f=z(S)$ with $S$ magic, also $\langle a(x)+b(y)+c_1\mathbf 1_{D_{\mathrm m}}+c_2\mathbf 1_{D_{\mathrm a}},z\rangle=0$.
-\item[(b)] If $k\ge n-1$, the degree-$k$ conditions imply $\gamma(f)=\rho(f)=0$.
-\item[(c)] If $1\le k\le n-2$, the function $f_{ij}=\frac1n(-1)^{j}\binom{k+1}{j}$ ($0\le j\le k+1$), $f_{ij}=0$ ($j>k+1$), satisfies the degree-$k$ conditions but not the degree-$(k+1)$ conditions, and $\gamma(f)\ne0$.
+\item[(a)] If $\gamma(z)=\rho(z)=0$, then $\sum_{i,j}z_{ij}\bigl(a(x_j)+b(y_i)\bigr)=0$ for all functions $a,b$; in particular $z$ satisfies the degree-$k$ conditions for every $k\ge1$.
+\item[(b)] If $k\ge n-1$, the degree-$k$ conditions imply $\gamma(z)=\rho(z)=0$.
+\item[(c)] For every $1\le k\le n-2$, the centred array $z_{ij}=\frac1n(-1)^{j}\binom{k+1}{j}$ ($0\le j\le k+1$), $z_{ij}=0$ ($j>k+1$), satisfies the degree-$k$ conditions with $\gamma(z)\ne0$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(a) is the first statement of \Cref{lem:poly_form}.  (b) A nonzero polynomial of degree at most $n-1$ is not divisible by $(t-1)^{n}$.  (c) Here $\rho(f)=0$ and $P_{\gamma(f)}(t)=(1-t)^{k+1}$.
+Part~(a) follows immediately from \Cref{lem:poly_form}; (b)~holds because no nonzero polynomial of degree at most $n-1$ is divisible by $(t-1)^{n}$; and in~(c), $\rho(z)=0$ while $P_{\gamma(z)}(t)=(1-t)^{k+1}$.
 \end{proof}
 
-Part (a) contains the vanishing of the centre of mass $\sum_cz_c(x_c,y_c)$ and of all axial moments $\sum_cz_cx_c^m$, $\sum_cz_cy_c^m$ of a semi-magic square, in the spirit of the multipole analysis of a magic cube by Rogers and Loly \cite{rogers2005multipole}.
-Parts (b) and (c) express Vandermonde invertibility on $\{0,\dots,n-1\}$: without the permutation constraint, all $n-1$ moments are needed to force semi-magicness.
-In contrast, mixed moments such as $\sum_cz_cx_cy_c$ are not determined by the line sums (for instance, among the $880$ Fr\'enicle $D_4$-orbits of $4\times4$ magic squares \cite{frenicle1693,beck2010enumeration}, $\sum_cz_cx_cy_c$ vanishes on only $56$ and reaches $60$ on square $\#45$ of \cite{mathewson_gems}).
-For completeness, we note how Loly's well-known moment-of-inertia invariant sits inside the degree-$2$ level of this hierarchy.
-
-\begin{corollary}[Loly's invariant {\cite{loly2004invariance}}]
-\label{cor:loly}
-Let $I(S)=\sum_{i,j}s_{ij}(x_{j}^{2}+y_{i}^{2})$ be the moment of inertia about the centre of the masses $s_{ij}$ placed at $(x_j,y_i)$.  For every arrangement,
-\begin{equation}
-I(S)=N\,\langle x^{2}+y^{2},z\rangle+\frac{n^{2}(n^{4}-1)}{12}
-=\sum_j x_j^{2}\gamma_j+\sum_i y_i^{2}\rho_i+\frac{n^{2}(n^{4}-1)}{12}.
-\label{eq:loly_identity}
-\end{equation}
-Hence $I(S)=n^{2}(n^{4}-1)/12$ if and only if the single condition $\langle x^2+y^2,z\rangle=0$ holds; it is implied by the degree-$2$ conditions, hence by the semi-magic property.
-\end{corollary}
-
-\begin{proof}
-Substitute $s_{ij}=z_{ij}+\frac{N+1}2$ and apply \Cref{lem:poly_form}, using $\sum_{i,j}(x_j^{2}+y_i^{2})=n^2(n^2-1)/6$.
-\end{proof}
+\begin{remark}[Physical invariants and mixed moments]
+\label{rem:loly_mixed}
+Part~(a) recovers the vanishing of the centre of mass $\sum_{i,j}z_{ij}(x_j,y_i)$ and all axial multipole moments of a semi-magic square \cite{rogers2005multipole}.
+At degree $m=2$, substituting $s_{ij}=z_{ij}+\frac{N+1}2$ into the planar moment of inertia $I(S)=\sum_{i,j}s_{ij}(x_j^2+y_i^2)$ yields $I(S)=\sum_j x_j^2\gamma_j+\sum_i y_i^2\rho_i+n^2(n^4-1)/12$, recovering Loly's theorem \cite{loly2004invariance} that every semi-magic square of order $n$ has $I(S)=n^2(n^4-1)/12$ (a single scalar trace that is far weaker than the full degree-$2$ conditions).
+By contrast, mixed bivariate moments are unconstrained by row, column, and main-diagonal sums: among the $880$ Fr\'enicle $D_4$-orbits of $4\times4$ magic squares \cite{frenicle1693,beck2010enumeration}, the product of inertia $\sum_{i,j}z_{ij}x_j y_i$ vanishes on only $56$ orbits and reaches $60$ on square $\#45$ of \cite{mathewson_gems} (whereas at $n=3$ central symmetry $s_c+s_{-c}=10$ forces $\sum_{i,j}z_{ij}x_j y_i=0$ on all eight magic squares).
+\end{remark}
