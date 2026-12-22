@@ -1,8 +1,8 @@
 # arXiv metadata, Paper B
 
-**Title:** Moments of Magic Squares: Line-Sum Conditions, a Permutation Threshold, and Random Energies
+**Title:** Polynomial Moments of Magic Squares and the Permutation Threshold
 
-(Title chosen by the author: broad to specific, from moments of magic squares to the line-sum conditions, the permutation threshold and the random energies.)
+(Title chosen by the author: concise, unified focus on polynomial moments of magic squares and the permutation threshold.)
 
 **Author:** Kyle Elliott Mathewson (Faculty of Science, University of Alberta)
 
