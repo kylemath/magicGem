@@ -4,7 +4,7 @@
 \subsection{Centred coordinates}
 \label{sec:bg_coords}
 
-Throughout, $n\ge3$ and $N=n^2$.  Cells are pairs $c=(i,j)$ with $0\le i,j\le n-1$ ($i$ the row from the top, $j$ the column from the left).
+Throughout, $n\ge3$ and $N=n^2$.  Cells are pairs $c=(i,j)$ with $0\le i,j\le n-1$ ($i$ the row from the top, $j$ the column from the left); ordering the grid row-major ($c\leftrightarrow ni+j+1$) identifies the set of all arrangements of order $n$ with the symmetric group $S_{n^2}$.
 
 \begin{definition}[Centred coordinates]
 \label{def:coords}
@@ -80,6 +80,7 @@ This is the energy of the Monte Carlo study of Pinn and Wieczerkowski \cite{pinn
 $\Efull(S)=0$ if and only if $S$ is magic, and $\Efull$ depends on $z$ only through its projection onto $W$ (\Cref{fig:decomposition}).
 Both energies are invariant under the dihedral group $D_4$ of the square, which permutes the lines and maps $\{\pm x,\pm y\}$ to itself.
 All $n$ rows and $n$ columns are kept in \eqref{eq:Efull}: the last row and column are redundant for the zero set, but omitting them would destroy the $D_4$-invariance.
+Exchanging the entries of two distinct cells $a\ne b$ ($S\mapsto S^{ab}$, $d=s_b-s_a$) changes \eqref{eq:Efull_devs} by $N^2(\Efull(S^{ab})-\Efull(S))=d^2\lambda(a,b)+2d(u_S(a)-u_S(b))$ \cite{pinn1998number}, where $u_S(c)=\sum_{L\ni c}\delta_L(S)$ and $\lambda(a,b)\in\{2,\dots,6\}$ counts the lines containing exactly one of $a,b$; in particular, for a magic square $N^2\Efull(S^{ab})=d^2\lambda(a,b)\ge2$, so no two magic squares differ by a single transposition.
 
 \begin{remark}[The four conditions]
 \label{rem:four_term_insufficient}
@@ -128,12 +129,12 @@ Hoeffding's combinatorial central limit theorem \cite[Thm.~4 and condition~(14),
 \lim_{N\to\infty}N\,\frac{\max_i(a_i-\bar a)^2\,\max_j(b_j-\bar b)^2}{\sum_i(a_i-\bar a)^2\,\sum_j(b_j-\bar b)^2}=0 .
 \label{eq:hoeffding_max}
 \end{equation}
-Motoo \cite{motoo1957} gives a Lindeberg-type condition and Bolthausen \cite{bolthausen1984} a Berry--Esseen bound.
+Motoo \cite{motoo1957} gives a Lindeberg-type condition and Bolthausen \cite{bolthausen1984} an $O(N^{-1/2}\max|a_i-\bar a|/\|a-\bar a\|_2)$ Berry--Esseen bound (yielding an $O(n^{-1/2})$ normal-approximation rate for a single line or diagonal sum and $O(n^{-1})$ for $\langle x,z\rangle$).
 
 \subsection{Known counts}
 \label{sec:bg_polytopes}
 
-There are $8$ magic squares of order $3$, all images of the Lo Shu under $D_4$; $7{,}040$ of order $4$, forming the $880$ $D_4$-orbits listed by Fr\'enicle de Bessy \cite{frenicle1693} and recounted many times since \cite{beck2010enumeration}; and $275{,}305{,}224$ $D_4$-orbits of order $5$, i.e.\ $2{,}202{,}441{,}792$ squares, counted by Schroeppel in 1973 and reported by Gardner \cite{gardner1976}.
+There are $8$ magic squares of order $3$, all images of the Lo Shu under $D_4$; $7{,}040$ of order $4$, forming the $880$ $D_4$-orbits listed by Fr\'enicle de Bessy \cite{frenicle1693} (for which Beck and van Herick \cite{beck2010enumeration} computed the full inside-out Ehrhart quasipolynomial counting distinct-entry $4\times4$ magic squares by magic sum); and $275{,}305{,}224$ $D_4$-orbits of order $5$, i.e.\ $2{,}202{,}441{,}792$ squares, counted by Schroeppel in 1973 and reported by Gardner \cite{gardner1976}.
 For $n\ge6$ only statistical estimates are known \cite{pinn1998number,trump2012enumeration}.
 
 \subsection{Notation}
@@ -159,10 +160,10 @@ $\Efull$, $\Efour$ & line-sum energy and four-term energy (\Cref{def:energies})\
 $\sigma_n^2$ & $(n^2+1)/12$ \eqref{eq:sigma}\\
 \midrule
 $P_\gamma(t)$ & $\sum_j\gamma_jt^j$ (\Cref{sec:theory_hierarchy})\\
-$\mathcal{Z}_k(n)$ & arrangements of order $n$ satisfying the degree-$k$ conditions (\Cref{sec:kstar})\\
-$\Lambda_{n,k}$ & $\{\gamma\in\Z^n:(t-1)^{k+1}\mid P_\gamma\}$ (\Cref{sec:kstar})\\
-$k^*(n)$ & permutation threshold (\Cref{def:kstar})\\
-$U(n)$ & least $k$ such that no nonzero vector of $\Lambda_{n,k}$ satisfies \eqref{eq:col_feasible} (\Cref{sec:kstar_exact})\\
+$\mathcal{Z}_k(n)$, $\mathcal{M}_k(n)$ & degree-$k$ axial class; diagonal slice $\mathcal{Z}_k(n)\cap\{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}$ (\Cref{sec:kstar})\\
+$\Lambda_{n,k}$, $\Pi(v)$ & $\{\gamma\in\Z^n:(t-1)^{k+1}\mid P_\gamma\}$; column-feasibility permutohedron (\Cref{sec:kstar}, \Cref{lem:col_feasible})\\
+$k^*(n)$, $k_{\mathrm{mag}}^*(n)$ & permutation threshold for $\mathcal{Z}_k(n)$ and magic threshold for $\mathcal{M}_k(n)$ (\Cref{def:kstar})\\
+$U(n)$ & least $k$ with $(\Lambda_{n,k}\cap\Pi(v))\setminus\{0\}=\emptyset$ (\Cref{sec:kstar_exact})\\
 \midrule
 $T_\varphi$, $\tau_\ell$ & $\langle\varphi,z\rangle$ for a random arrangement; standard deviation of $T_\ell=T_{\varphi_\ell}$ (\Cref{sec:random_energy})\\
 $\Gamma$, $C_n$ & Gram matrix of the centred test functions of an energy; correlation matrix of the four statistics of $\Efour$ (\Cref{prop:random_energy_moments}, \Cref{cor:random_energy_clt})\\

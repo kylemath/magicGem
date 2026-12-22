@@ -9,7 +9,7 @@ MSC 2020: Primary 05B20; Secondary 05A05, 11C08, 60C05, 60F05
 
 Dear Professor Feichtner,
 
-Please find enclosed my manuscript titled "Polynomial Moments of Magic Squares and the Permutation Threshold" (33 pages, 3 figures, 4 tables), which I am submitting for consideration for publication as a Full Length Article in Advances in Applied Mathematics.
+Please find enclosed my manuscript titled "Polynomial Moments of Magic Squares and the Permutation Threshold" (34 pages, 3 figures, 4 tables), which I am submitting for consideration for publication as a Full Length Article in Advances in Applied Mathematics.
 
 In accordance with the journal's submission checklist, the Mathematics Subject Classification (MSC 2020) codes for this manuscript are:
 - Primary MSC 2020: 05B20 (Combinatorial aspects of matrices)

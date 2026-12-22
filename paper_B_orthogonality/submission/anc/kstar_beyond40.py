@@ -25,7 +25,8 @@ U = {int(k): v for k, v in json.load(open(os.path.join(HERE, 'kstar_verify.json'
 def feasible_in_ball(n):
     """all vectors of Lambda_{n,U(n)-1} (up to sign) in the ball ||gamma||^2 <= n^5(n^2-1)/12 that satisfy (10)"""
     from lattice import lll, basis, enumerate_short
-    B = lll(basis(n, U[n] - 1)); R2 = -(-n ** 5 * (n * n - 1) // 12); c = []
+    assert (n ** 5 * (n * n - 1)) % 12 == 0
+    B = lll(basis(n, U[n] - 1)); R2 = n ** 5 * (n * n - 1) // 12; c = []
     enumerate_short(B, R2, lambda x, v: c.append(v) if feasible(v, n) else None)
     return c
 
@@ -75,7 +76,8 @@ def search(n, tmax=3600):
     from lattice import lll, basis, enumerate_short
     from realise import realise, check, start_square
     t0 = time.time(); k = U[n] - 1
-    B = lll(basis(n, k)); R2 = -(-n ** 5 * (n * n - 1) // 12); cands = []
+    assert (n ** 5 * (n * n - 1)) % 12 == 0
+    B = lll(basis(n, k)); R2 = n ** 5 * (n * n - 1) // 12; cands = []
     def cb(x, vec):
         if feasible(vec, n): cands.append(vec)
         return len(cands) >= 400 or time.time() - t0 > 300

@@ -24,12 +24,23 @@ def basis(n, k):
     return B
 
 
+def _prod_frac(xs):
+    p = Fraction(1)
+    for x in xs:
+        p *= x
+    return p
+
+
 def lll(B):
     if len(B) <= 1:
         return [list(b) for b in B]
     M = DomainMatrix([[ZZ(x) for x in row] for row in B], (len(B), len(B[0])), ZZ)
     R = M.lll()
-    return [[int(x) for x in row] for row in R.to_Matrix().tolist()]
+    out = [[int(x) for x in row] for row in R.to_Matrix().tolist()]
+    assert len(out) == len(B) and all(len(row) == len(B[0]) for row in out)
+    # Exact Gram-determinant check: certifies unimodularity (index-1 lattice preservation)
+    assert _prod_frac(gso(out)[1]) == _prod_frac(gso(B)[1]), "LLL failed unimodularity check"
+    return out
 
 
 def gso(B):

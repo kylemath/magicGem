@@ -16,7 +16,9 @@
  *             Members are enumerated explicitly: breakdown by (#rows = M, #cols = M)
  *             is printed, and with a third argument the members are written to a
  *             binary file (N bytes per arrangement, row-major, values 1..N).
- *   XY        T1, T2 only (first-moment balance, no diagonals) -- count only.
+ *   XY        T1, T2 only (first-moment balance Z_1(n), no diagonals) -- count only.
+ *   Z2        degree-2 axial moments Z_2(n): sum j s_ij, sum i s_ij, sum j^2 s_ij, sum i^2 s_ij -- count only.
+ *   M2        diagonal-sliced degree-2 class M_2(n) = Z_2(n) cap {main, anti diag = M} -- count only.
  *   DIAG      T3, T4 only -- count only.
  *   MAGIC     all row sums, all column sums, both diagonals = M -- count only.
  *   SEMI      all row sums and column sums = M (semi-magic) -- count only.
@@ -180,17 +182,23 @@ int main(int argc, char **argv){
     if(argc>=5) nthreads=atoi(argv[4]);
     K = N/2; KB = N-K;           /* n=3: 4/5, n=4: 8/8, n=5: 12/13 */
     Mtarget = (long)n*(N+1)/2;
-    long T12 = (long)(n-1)*N*(N+1)/4;   /* ((n-1)/2) * N(N+1)/2 */
+    long T12 = (long)(n-1)*N*(N+1)/4;   /* Mtarget * sum_{j=0}^{n-1} j */
+    long T2sq = Mtarget * ((long)(n-1)*n*(2*n-1)/6); /* Mtarget * sum_{j=0}^{n-1} j^2 */
 
     int wc[MAXCELLS];
     nstats=0;
 #define CELLW(expr) for(int c=0;c<N;c++){ int i=c/n, j=c%n; (void)i;(void)j; wc[c]=(expr); }
     int useL = !strcmp(mode,"L") || !strcmp(mode,"ROWSL") || !strcmp(mode,"COLSL");
-    if(useL || !strcmp(mode,"XY")){
+    int useZ2 = !strcmp(mode,"Z2") || !strcmp(mode,"M2");
+    if(useL || !strcmp(mode,"XY") || useZ2){
         CELLW(j); add_stat(wc,T12);
         CELLW(i); add_stat(wc,T12);
     }
-    if(useL || !strcmp(mode,"DIAG") || !strcmp(mode,"MAGIC")){
+    if(useZ2){
+        CELLW(j*j); add_stat(wc,T2sq);
+        CELLW(i*i); add_stat(wc,T2sq);
+    }
+    if(useL || !strcmp(mode,"DIAG") || !strcmp(mode,"MAGIC") || !strcmp(mode,"M2")){
         CELLW(i==j); add_stat(wc,Mtarget);
         CELLW(i+j==n-1); add_stat(wc,Mtarget);
     }

@@ -243,16 +243,17 @@ def check(S, H):
 
 
 def subset_sum_counts(S, H, D):
-    """Return (F, r_list) for J = {0, ..., 2D-2}."""
+    """Return (F, r_list) for J = {0, ..., 2D-2}, asserting constant sign per dipole."""
     F = []
     r_list = []
     for j in range(2 * D - 1):
         bits = 1
         cnt = 0
-        for r in range(H):
-            if r % 2 == j % 2:
-                bits |= bits << abs(S[r][j + 1] - S[r][j])
-                cnt += 1
+        diffs = [S[r][j + 1] - S[r][j] for r in range(H) if r % 2 == j % 2]
+        assert all(d > 0 for d in diffs) or all(d < 0 for d in diffs), f"mixed signs in dipole j={j}"
+        for d in diffs:
+            bits |= bits << abs(d)
+            cnt += 1
         F.append(bin(bits).count("1"))
         r_list.append(cnt)
     return F, r_list
@@ -321,7 +322,9 @@ def lower_bound_chain(n):
 
 
 def lower_bound_chain_analytic(n):
-    """Exact K >= 2 from eq. (11) using the analytical bound |F_j| > q m^2 / 96, else None."""
+    """Exact K >= 2 from eq. (11) using the analytical bound |F_j| > q m^2 / 96, else None.
+    Note: includes j = 2D-2 (q = D-1 < 2m, which satisfies Lemma 3.14) and extends to odd 25 <= n <= 33
+    using D = H-5 for 25 <= n <= 31 and D = H-3 for n = 33."""
     if n % 4 == 0 and n >= 8:
         H = D = n // 2
     elif n % 4 == 2 and n >= 18:

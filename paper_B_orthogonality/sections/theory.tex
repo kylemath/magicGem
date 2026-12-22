@@ -78,15 +78,16 @@ The energy $\Efour$ of \eqref{eq:Elow} combines the degree-$1$ conditions with t
 \label{sec:kstar}
 
 By \Cref{prop:hierarchy}, for real-valued $f$ the degree-$k$ conditions force equal row and column sums exactly when $k\ge n-1$.
-For arrangements of order $n$, let $\mathcal{Z}_k(n)$ denote the set of arrangements satisfying the degree-$k$ conditions. This gives a nested filtration
-\[
-S_{n^2}\ \supseteq\ \mathcal{Z}_1(n)\ \supseteq\ \mathcal{Z}_2(n)\ \supseteq\ \cdots\ \supseteq\ \mathcal{Z}_{n-1}(n)\ =\ \{\text{semi-magic squares of order }n\}.
-\]
+For arrangements of order $n$, let $\mathcal{Z}_k(n)$ denote the set of arrangements satisfying the degree-$k$ conditions, and let $\mathcal{M}_k(n)=\mathcal{Z}_k(n)\cap\{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}$ denote its diagonal-balanced slice. This gives two parallel nested filtrations:
+\begin{align*}
+S_{n^2}\ &\supseteq\ \mathcal{Z}_1(n)\ \supseteq\ \mathcal{Z}_2(n)\ \supseteq\ \cdots\ \supseteq\ \mathcal{Z}_{n-1}(n)\ =\ \{\text{semi-magic squares of order }n\},\\
+\{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}\ &\supseteq\ \mathcal{M}_1(n)\ \supseteq\ \mathcal{M}_2(n)\ \supseteq\ \cdots\ \supseteq\ \mathcal{M}_{n-1}(n)\ =\ \{\text{magic squares of order }n\}.
+\end{align*}
 Because the deviations of an arrangement are integers of bounded size, the filtration collapses strictly before $n-1$ once $n$ is large enough.
 
 \begin{definition}
 \label{def:kstar}
-For $n\ge3$, the \emph{permutation threshold} $k^*(n)$ is the least $k\ge1$ such that $\mathcal{Z}_k(n)=\mathcal{Z}_{n-1}(n)$, i.e.\ every arrangement of order $n$ satisfying the degree-$k$ conditions is semi-magic.
+For $n\ge3$, the \emph{permutation threshold} $k^*(n)$ is the least $k\ge1$ such that $\mathcal{Z}_k(n)=\mathcal{Z}_{n-1}(n)$ (every arrangement of order $n$ satisfying the degree-$k$ conditions is semi-magic), and the \emph{magic permutation threshold} $k_{\mathrm{mag}}^*(n)\le k^*(n)$ is the least $k\ge1$ such that $\mathcal{M}_k(n)=\mathcal{M}_{n-1}(n)$.
 A \emph{witness} for $k^*(n)\ge K$ is an arrangement in $\mathcal{Z}_{K-1}(n)$ that is not semi-magic.
 \end{definition}
 
@@ -118,7 +119,7 @@ The question is therefore how large $k$ can be for vectors that are column-devia
 \end{theorem}
 
 Part (a) is Schur's bound on real zeros applied to $P_\gamma$ (\Cref{lem:schur}) and does not use that $\gamma$ comes from an arrangement beyond the bound $\|\gamma\|_1\le n^4/4$ of \Cref{lem:col_feasible}; the constant $2\sqrt2$ is about $2.83$.
-It is below $n-1$ from $n=24$ on, gives $k^*(n)\le n-3$ from $n=27$ on and improves on (c) from $n=30$ on; at $n=40$ and $n=100$ it gives $32$ and $58$, against the exact value $26$ and the computed upper bound $45$ (\Cref{fig:kstar}).
+It is below $n-1$ from $n=24$ on, gives $k^*(n)\le n-3$ from $n=27$ on and improves on (c) from $n=30$ on; at $n=40$ and $n=100$ it gives $32$ and $58$, against the exact value $26$ and the uncertified computed upper bound $U(100)=45$ (\Cref{fig:kstar}).
 In part (c) the lower bounds rest on witness arrangements checked in exact arithmetic (printed in Appendix~\ref{sec:app_witnesses} for $n\le13$ and documented in Appendix~\ref{sec:appendix} for $14\le n\le17$), while the upper bounds are proved by hand.
 Part (d) is computer-assisted: its upper bounds come from an exact lattice enumeration backed by an arithmetic certificate, and its lower bounds from witness arrangements found by computer search and checked in exact arithmetic (\Cref{sec:kstar_exact}).
 
@@ -138,7 +139,7 @@ In particular $|\gamma_j|\le n^{2}(n-1)/2$, $\|\gamma\|_1\le N^{2}/4$ and $\|\ga
 \begin{proof}
 The $pn$ cells of $J$ carry distinct values, whose sum is at most that of the $pn$ largest values, $pn(2N-pn+1)/2$; subtracting $pM(n)=pn(N+1)/2$ gives the upper bound, and the lower bound is symmetric.
 With $p$ the number of positive $\gamma_j$, $\|\gamma\|_1=2\sum_{\gamma_j>0}\gamma_j\le pn(N-pn)\le N^2/4$.
-Finally, $\gamma$ is majorised by the vector $v$ with $v_p=n(N-(2p-1)n)/2$, $1\le p\le n$ (equal totals, $\sum_pv_p=0=\sum_j\gamma_j$, and \eqref{eq:col_feasible} bounds the partial sums of $\gamma$ sorted in decreasing order by $\sum_{p\le P}v_p=Pn(N-Pn)/2$); $\|v\|_2^2=n^5(n^2-1)/12$, and $\|\cdot\|_2^2$ is Schur-convex.
+Finally, $\gamma$ is majorised by the vector $v$ with $v_p=n(N-(2p-1)n)/2$, $1\le p\le n$ (equal totals, $\sum_pv_p=0=\sum_j\gamma_j$, and \eqref{eq:col_feasible} bounds the partial sums of $\gamma$ sorted in decreasing order by $\sum_{p\le P}v_p=Pn(N-Pn)/2$). By Rado's theorem, the set of real zero-sum vectors satisfying \eqref{eq:col_feasible} is precisely the \emph{permutohedron} $\Pi(v)=\operatorname{conv}\{\pi(v):\pi\in S_n\}$; since $\|\cdot\|_2^2$ is Schur-convex, $\|\gamma\|_2^2\le\|v\|_2^2=n^5(n^2-1)/12$ for every $\gamma\in\Pi(v)$.
 \end{proof}
 
 \begin{lemma}[Schur's bound at $t=1$]
@@ -147,7 +148,7 @@ Let $\gamma\in\Z^{n}\setminus\{0\}$ with $(t-1)^{K}\mid P_\gamma$ for some $K\ge
 \end{lemma}
 
 \begin{proof}
-By a theorem of Schur \cite{schur1933} (see \cite[(1.4)]{erdosturan1950}), a polynomial $f=\sum_{j=0}^ma_jt^j$ with $a_0a_m\ne0$ has at most $\bigl(4m\log\bigl(\sum_j|a_j|/\sqrt{|a_0a_m|}\bigr)\bigr)^{1/2}$ real zeros, counted with multiplicity.
+By a theorem of Schur \cite{schur1933} (see \cite[(1.4)]{erdosturan1950}), a real or complex polynomial $f=\sum_{j=0}^ma_jt^j$ with $a_0a_m\ne0$ has at most $\bigl(4m\log\bigl(\sum_j|a_j|/\sqrt{|a_0a_m|}\bigr)\bigr)^{1/2}$ real zeros, counted with multiplicity.
 Write $P_\gamma=t^{\nu}Q$ with $Q(0)\ne0$, and let $d=\deg Q\le n-1$.
 The nonzero coefficients of $Q$ are the nonzero entries of $\gamma$, so the product of its constant and leading coefficients is a nonzero integer, the sum of their absolute values is $\|\gamma\|_1$, and $(t-1)^K\mid Q$.
 The polynomial $Q(t^2)$ has degree $2d$, the same nonzero coefficients, and is divisible by $(t^2-1)^K$, so it has the real zeros $\pm1$, each of multiplicity at least $K$.
@@ -155,8 +156,8 @@ Hence $(2K)^2\le8d\log\|\gamma\|_1$.
 \end{proof}
 
 The same argument gives the form of Schur's theorem for positive zeros in \cite[Thm.~A]{BEK1999}.
-Mignotte's lower bound $h\ge K^2/(4D)-\log D$ for the logarithmic height $h$ of a nonzero integer polynomial of degree less than $D$ with a zero of order $K$ at $1$ \cite{mignotte1982}, quoted in \cite[Sect.~1]{amoroso1995}, rests on the same theorem; with $h\le\log\max_j|\gamma_j|$ and \Cref{lem:col_feasible} it gives $K\le(4+o(1))\sqrt{n\log n}$.
-The order $\sqrt{n\log n}$ also follows from \cite[Thms.~2.1 and 2.8]{BEK1999}, applied to $P_\gamma(t)/(t^{\nu}\max_j|\gamma_j|)$.
+Mignotte's lower bound $h\ge K^2/(4D)-\log D$ for the logarithmic height $h$ of a nonzero integer polynomial of degree less than $D$ with a zero of order $K$ at $1$ \cite{mignotte1982}, quoted in \cite[Sect.~1]{amoroso1995}, applies Schur's bound directly to $Q(t)$ rather than to the symmetrised polynomial $Q(t^2)$ (losing a factor of $2$ in $K^2$); with $h\le\log\max_j|\gamma_j|$ and \Cref{lem:col_feasible} it gives $K\le(4+o(1))\sqrt{n\log n}$.
+Feeding the sharper $\ell^\infty$ or $\ell^2$ bounds of \Cref{lem:col_feasible} ($\log\|\gamma\|_\infty\sim 3\log n$ and $\log\|\gamma\|_2\sim\frac72\log n$, versus $\log\|\gamma\|_1\sim 4\log n$) into Coppersmith--Rivlin-type $\ell^p$ upper bounds \cite[Thms.~2.1 and 2.8]{BEK1999,erdelyi2016} leaves the asymptotic order $\sqrt{n\log n}$ unchanged (modifying at most the constant factor, where the elementary symmetrisation in \Cref{lem:schur} already achieves $2\sqrt2\approx2.83$).
 
 \begin{proof}[Proof of \Cref{thm:perm_threshold}(a)]
 Let $S$ satisfy the degree-$k$ conditions with $(k+1)^2>2(n-1)\log(n^4/4)$.
@@ -165,13 +166,12 @@ So $\gamma=0$, and likewise $\rho=0$.
 The second inequality follows from $(n-1)\log(n^4/4)<4n\log n$.
 \end{proof}
 
-\Cref{lem:schur} uses only that $\gamma$ is a nonzero integer vector with $\|\gamma\|_1\le n^4/4$, and \Cref{lem:col_feasible} does not restrict the order of vanishing much further.
-By Amoroso's upper bound \cite[Thm.~2]{amoroso1995}, obtained from the Bombieri--Vaaler form of Siegel's lemma \cite{bombieri1987low}, as $D,K\to\infty$ with $K/D\to0$ and $K\sqrt{\log D/D}\to\infty$ there are nonzero integer polynomials of degree less than $D$ with a zero of order $K$ at $1$ whose coefficients are at most $\exp\bigl((\frac14+o(1))\frac{K^2}D\log\frac DK\bigr)$ in absolute value.\footnote{Amoroso \cite[Thm.~2]{amoroso1995} obtains the constant $\frac14$ in the exponent $\exp\bigl((\frac14+o(1))\frac{K^2}D\log\frac DK\bigr)$ by forcing the polynomial to vanish at cyclotomic points of small degree. However, the auxiliary construction in his proof operates in the asymptotic regime $\sqrt{D\log D}/K\to0$, which does not hold at the critical scaling $K\asymp\sqrt D$ where $\sqrt{D\log D}/K\asymp\sqrt{\log D}\to\infty$. While Amoroso's result motivates the potential order $\sqrt{24n}$, applying Dirichlet's box principle directly to $\Lambda_{n,k}$ unconditionally gives vectors with a zero of order $(\sqrt{12}-o(1))\sqrt n$ in a box of side $n^{3-\varepsilon}$, which is the order realised for all $n$ by \Cref{thm:perm_threshold}(b), without relying on cyclotomic vanishing or on \cite{amoroso1995}.}
-Taken as stated, for $D=n$ and $K=\lfloor\alpha\sqrt n\rfloor$ with $\alpha<\sqrt{24}$ this gives coefficient bound $n^{\alpha^2/8+o(1)}<n^3/4$ for large $n$; then $\|\gamma\|_1\le n^4/4$, and $|\sum_{j\in J}\gamma_j|\le pn^3/4\le pn(N-pn)/2$ for $|J|=p\le n/2$, and also for $p>n/2$ since $\sum_j\gamma_j=0$, which would yield nonzero vectors in $\Lambda_{n,k}$ satisfying \eqref{eq:col_feasible} up to $k=(\sqrt{24}-o(1))\sqrt n$.
-Unconditionally, the pigeonhole principle alone gives the constant $\sqrt{12}$: for every $\varepsilon>0$ and $k=\lfloor\alpha\sqrt n\rfloor$ with $\alpha^2/4<3-\varepsilon$, the box $\{|\gamma_j|\le n^{3-\varepsilon}\}$ contains $n^{(3-\varepsilon+o(1))n}$ integer vectors, while the $k+1$ moments $\sum_j\gamma_j\binom js$ ($0\le s\le k$) take at most $n^{(1/4+o(1))k^2}=n^{(\alpha^2/4+o(1))n}$ joint values, so two vectors with equal moments differ by a nonzero vector of $\Lambda_{n,k}$ in the box $\{|\gamma_j|\le 2n^{3-\varepsilon}\}$, which satisfies \eqref{eq:col_feasible} for large $n$.
-Thus an upper bound for $k^*(n)$ below $(\sqrt{12}-o(1))\sqrt n$ (or $(\sqrt{24}-o(1))\sqrt n$ under Amoroso's theorem as stated) must use more than \Cref{lem:col_feasible}; and this unconditional $\sqrt{12}$ count is attained for all $n$ by the realisable vectors of \Cref{sec:kstar_lower}.
-Between the order $\sqrt n$ (with constant $\sqrt{12}$ unconditionally, or $\sqrt{24}$ under \cite[Thm.~2]{amoroso1995} as stated) and \Cref{lem:schur} lies the gap, by a factor of order $\log(D/K)$ in the height, between the known lower and upper bounds for the least height of an integer polynomial of degree less than $D$ with a zero of order $K$ at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995}; for coefficients in $\{-1,0,1\}$ the analogous gap is between the orders $\sqrt{n/\log n}$ and $\sqrt n$, and closing it ``looks quite difficult'' \cite[Sect.~2]{BEK1999}.
-Arguments that use integrality only through the size of one coefficient cannot close it: rescaled, \cite[Thm.~2.3]{BEK1999} gives real polynomials of degree $n$ with constant coefficient $1$ and all coefficients at most $H\ge1$ in absolute value that have a zero of order at least $\min\{\frac16\sqrt{n(1+\log H)}-1,n\}$ at $1$; see \cite[Thms.~2.1 and 2.2]{erdelyi2016} for explicit constants in the $\ell^p$ normalisations.
+\Cref{lem:schur} uses only that $\gamma$ is a nonzero integer vector with $\|\gamma\|_1\le n^4/4$, and restricting $\gamma$ to the permutohedron $\Pi(v)$ does not lower the order of vanishing below $\sqrt n$.
+Unconditionally, Dirichlet's box principle gives the constant $\sqrt{12}$: for every $\varepsilon>0$ and $k=\lfloor\alpha\sqrt n\rfloor$ with $\alpha^2/4<3-\varepsilon$, the box $\{|\gamma_j|\le n^{3-\varepsilon}\}$ contains $n^{(3-\varepsilon+o(1))n}$ integer vectors, while the $k+1$ moments $\sum_j\gamma_j\binom js$ ($0\le s\le k$) take at most $n^{(1/4+o(1))k^2}=n^{(\alpha^2/4+o(1))n}$ joint values, so two vectors with equal moments differ by a nonzero vector of $\Lambda_{n,k}$ in $\{|\gamma_j|\le 2n^{3-\varepsilon}\}\subset\Pi(v)$ for large $n$.
+(Applying the Bombieri--Vaaler form of Siegel's lemma \cite{bombieri1987low} directly to the $(k+1)\times n$ binomial-moment matrix yields the same exponent $(\frac12+o(1))\frac{k^2}n\log\frac nk$ and hence the same constant $\sqrt{12}$. Amoroso \cite[Thm.~2]{amoroso1995} improves this exponent from $\frac12$ to $\frac14$—which for $D=n$ and coefficient bound $n^3/4$ would yield vectors in $\Lambda_{n,k}\cap\Pi(v)$ up to $k=(\sqrt{24}-o(1))\sqrt n$—by forcing auxiliary vanishing at small cyclotomic points; however, although his Theorem~2 is stated under $K\sqrt{\log D/D}\to\infty$, the auxiliary construction in its proof operates in the regime $\sqrt{D\log D}/K\to0$, strictly above the critical scaling $K\asymp\sqrt D$. We therefore treat $\sqrt{12}$ as the unconditional lattice benchmark at scale $\sqrt n$ and $\sqrt{24}$ only as a heuristic cyclotomic target.)
+Thus any upper bound for $k^*(n)$ below $(\sqrt{12}-o(1))\sqrt n$ must use more than $\gamma\in\Lambda_{n,k}\cap\Pi(v)$, and this unconditional $\sqrt{12}$ constant is attained for every $n$ by the realisable vectors of \Cref{sec:kstar_lower}.
+Between the order $\sqrt n$ and \Cref{lem:schur} lies the classical gap, by a factor of order $\log(D/K)$ in the logarithmic height, between the known lower and upper bounds for the least height of an integer polynomial of degree less than $D$ with a zero of order $K$ at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995}; for coefficients in $\{-1,0,1\}$ the analogous gap lies between $\sqrt{n/\log n}$ and $\sqrt n$, and closing it ``looks quite difficult'' \cite[Sect.~2]{BEK1999}.
+Arguments that use integrality only through the size of a single extremal coefficient cannot close this gap: as shown by the sharp $\ell^p$ Coppersmith--Rivlin upper bounds and matching real-polynomial constructions of Borwein, Erd\'elyi, and K\'os \cite[Thm.~2.3]{BEK1999} and Erd\'elyi \cite[Thms.~2.1 and 2.2]{erdelyi2016}, real polynomials of degree $n$ with constant term $1$ and coefficients bounded by $H\ge1$ can vanish at $1$ to order $\Theta(\sqrt{n(1+\log H)})$.
 
 \subsection{Proof of the lower bound: interleaved dipoles and a pigeonhole collision}
 \label{sec:kstar_lower}
@@ -256,13 +256,13 @@ Then there exist a semi-magic square $S$ of order $n$, an integer $H$, and an ev
 (H,D)=\begin{cases}
 (h,\,h) & \text{if }n=2h,\ h\ge4\text{ even},\\
 (h,\,h-7) & \text{if }n=2h,\ h\ge9\text{ odd},\\
-\bigl((n-K)/2,\,H-3\bigr) & \text{if }n\ge35\text{ is odd, }K\in\{7,5,3,9\}\text{ for }n\equiv1,3,5,7\pmod8,
+\bigl((n-K_0)/2,\,(n-K_0)/2-3\bigr) & \text{if }n\ge35\text{ is odd},
 \end{cases}
 \]
-such that:
+where $K_0\in\{7,5,3,9\}$ according as $n\equiv1,3,5,7\pmod8$, such that:
 \begin{enumerate}
 \item[(i)] rows $r$ and $H+r$ ($0\le r<H$) are complementary on all $n$ columns;
-\item[(ii)] for every $j\in\{0,\dots,2D-2\}$, setting $R_j=\{r<H:r\equiv j\pmod2\}$, $m=\lfloor H/2\rfloor$, and $q=\lfloor j/2\rfloor$, the swap differences $\{s_{r,j+1}-s_{r,j}:r\in R_j\}$ have constant sign and their absolute values contain an arithmetic progression $\{a_j+8u:0\le u<m\}$ with $a_j>8qm$ whenever $q\ge1$.
+\item[(ii)] for every $j\in\{0,\dots,2D-2\}$, setting $R_j=\{0\le r<H:r\equiv j\pmod2\}$, $m=\lfloor H/2\rfloor$, and $q=\lfloor j/2\rfloor$, the swap differences $\{s_{r,j+1}-s_{r,j}:r\in R_j\}$ have constant sign and their absolute values contain an arithmetic progression $\{a_j+8u:0\le u<m\}$ with $a_j>8qm$ whenever $q\ge1$.
 \end{enumerate}
 \end{proposition}
 
@@ -288,14 +288,14 @@ The explicit constructions for $n\equiv2\pmod4$ ($n\ge18$) and odd $n\ge35$ are 
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:perm_threshold}(b)]
-Fix $\alpha<\sqrt{12}$, set $k=\lfloor\alpha\sqrt n\rfloor$ and $K=k+1$, and let $n\ge35$.
+Fix $\alpha\in(0,\sqrt{12})$, set $k=\lfloor\alpha\sqrt n\rfloor\ge1$ and $K=k+1\ge2$, and let $n\ge35$.
 Take the square $S$ and parameters $(H,D)$ of \Cref{prop:chain}, with $J=\{0,\dots,2D-2\}$ and $m=\lfloor H/2\rfloor\ge2$.
 For each $j\in J$, associate the $r_j=|R_j|$ complementary row pairs $\{(r,H+r):r\in R_j\}$.
 Whenever $j,j'\in J$ satisfy $|j-j'|=1$, the sets $R_j,R_{j'}\subset\{0,\dots,H-1\}$ have opposite parity and are disjoint, so all rows occurring in the pairs of $j$ and $j'$ (both $r$ and $H+r$) are distinct, verifying the hypothesis of \Cref{lem:box2}.
 
 \emph{Left side of \eqref{eq:box2}.}
-In all three cases of \Cref{prop:chain}, $D-2<2m$ (for $4\mid n$, $D=2m$; for $n\equiv2\pmod4$, $D=h-7=2m-6$; for odd $n$, $D=H-3=2m-2$), and both $D=\frac n2-O(1)$ and $m=\frac n4-O(1)$.
-Every $q\in\{1,\dots,D-2\}$ occurs for two values of $j\in J$ ($j=2q,2q+1$), and \Cref{prop:chain}(ii) together with \Cref{lem:ap_sums} (scaling a set by $-1$ preserves its subset-sum count, and adding elements cannot decrease it) gives $|F_j|>qm^2/96$; for $j\in\{0,1,2D-2\}$ the empty subset sum gives $|F_j|\ge1$.
+In all three cases of \Cref{prop:chain}, $D-1<2m$ (for $4\mid n$, $D=2m$; for $n\equiv2\pmod4$, $D=h-7=2m-6$; for odd $n$, $D=H-3=2m-2$), and both $D=\frac n2-O(1)$ and $m=\frac n4-O(1)$.
+Every $q\in\{1,\dots,D-2\}$ occurs for two values of $j\in J$ ($j=2q,2q+1$), and \Cref{prop:chain}(ii) together with \Cref{lem:ap_sums} (scaling a set by $-1$ preserves its subset-sum count, and adding elements cannot decrease it) gives $|F_j|>qm^2/96$; for $j\in\{0,1,2D-2\}$ we simply use $|F_j|\ge1$ from the empty subset sum (even though $j=2D-2$ also satisfies \Cref{lem:ap_sums}, as retained in \texttt{anc/kstar\_chain.py}).
 Hence
 \[
 \log\prod_{j\in J}|F_j|\ \ge\ 2\sum_{q=1}^{D-2}\log\frac{qm^2}{96}
@@ -304,7 +304,7 @@ Hence
 
 \emph{Right side of \eqref{eq:box2}.}
 Since $J\subseteq\{0,\dots,n-2\}$, $r_j\le H\le n$, and $N=n^2$, we have $\sum_{j\in J}r_j\binom js\le n\sum_{j=0}^{n-2}\binom js=n\binom{n-1}{s+1}\le n\binom n{s+1}$, so each factor on the right of \eqref{eq:box2} is at most $n^4\binom n{s+1}\le n^4\,n^{s+1}/(s+1)!$.
-From $\log t!\ge t\log t-t$ and $\sum_{t=1}^{k}t\log t\ge\int_0^kx\log x\,dx=\frac{k^2}2\log k-\frac{k^2}4$, we get $\sum_{t=1}^{k}\log t!\ge\frac{k^2}2\log k-\frac34k^2-\frac k2$, and therefore
+Because $x\log x$ increases on $[1,\infty)$ and $\int_0^1 x\log x\,dx=-\frac14<0$, we have $\sum_{t=1}^{k}t\log t\ge\int_1^kx\log x\,dx>\int_0^kx\log x\,dx=\frac{k^2}2\log k-\frac{k^2}4$; combined with $\log t!\ge t\log t-t$, this gives $\sum_{t=1}^{k}\log t!\ge\frac{k^2}2\log k-\frac34k^2-\frac k2$, and therefore
 \[
 \log(\text{right side})\ \le\ 4k\log n+\sum_{t=1}^{k}\bigl(t\log n-\log t!\bigr)\ \le\ \frac{k^2}2\log\frac nk+O(k^2+k\log n)=\frac{\alpha^2}4\,n\log n+O(n).
 \]
@@ -324,9 +324,9 @@ For small orders not covered by \Cref{prop:chain}, simpler complementary-row squ
 \emph{$3\le n\le13$.}  Here $k^*(n)\le n-1$, and the lower bound needs a witness for $k^*(n)\ge n-1$, i.e.\ an arrangement satisfying the degree-$(n-2)$ conditions that is not semi-magic.  For $n=3$ and $n=4$,
 \[
 \begin{pmatrix}1&3&9\\8&6&5\\7&4&2\end{pmatrix}\ \ \gamma=(1,-2,1),\ \rho=(-2,4,-2);\qquad
-\begin{pmatrix}14&2&5&13\\8&15&7&4\\12&3&9&10\\1&11&16&6\end{pmatrix}\ \ \gamma=(1,-3,3,-1),\ \rho=0.
+\begin{pmatrix}12&3&9&10\\14&2&5&13\\1&11&16&6\\8&15&7&4\end{pmatrix}\ \ \gamma=(1,-3,3,-1),\ \rho=0.
 \]
-In both cases $P_\gamma=(1-t)^{n-1}$ and $P_\rho\in\{0,-2(1-t)^2\}$, so the degree-$(n-2)$ conditions hold.
+In both cases $P_\gamma=(1-t)^{n-1}$ and $P_\rho\in\{0,-2(1-t)^2\}$, so the degree-$(n-2)$ conditions hold; moreover, the $4\times4$ witness also has both main diagonals summing to $M(4)=34$ ($\delta_{\mathrm m}=\delta_{\mathrm a}=0$), so it lies in $\mathcal{M}_2(4)\setminus\mathcal{M}_3(4)$ and proves $k_{\mathrm{mag}}^*(4)=3=k^*(4)$ alongside $k^*(3)=2$.
 For $5\le n\le13$ we found arrangements with $\rho=0$ and $\gamma_j=(-1)^j\binom{n-1}j$, i.e.\ $P_\gamma=(1-t)^{n-1}$ (Appendix~\ref{sec:app_witnesses}).
 
 \emph{The lattices $\Lambda_{n,n-2}$ and $\Lambda_{n,n-3}$.}  $\Lambda_{n,n-2}$ has rank $1$ and is spanned by $v=\bigl((-1)^j\binom{n-1}j\bigr)_j$.  If $\gamma=av\ne0$ with $a\in\Z$, then $\max_j|\gamma_j|\ge\binom{n-1}{\lfloor(n-1)/2\rfloor}$, which exceeds $n^2(n-1)/2$ for $n\ge14$, contradicting \Cref{lem:col_feasible}.
@@ -339,20 +339,20 @@ By Parseval, $\|\gamma\|_2^2=a^2\sum_j\bigl(\binom{n-2}j-\binom{n-2}{j-1}\bigr)^
 At $n=18$ this factor is $70{,}715{,}340>50{,}860{,}872=18^5(18^2-1)/12$.
 From $n$ to $n+1$ the left side grows by the factor $2(2n-3)/n\ge11/3$ and the right side by $(n+1)^4(n+2)/(n^4(n-1))<3/2$.
 So for $n\ge18$ the bound $\|\gamma\|_2^2\le n^5(n^2-1)/12$ of \Cref{lem:col_feasible} forces $a=0$, and $k^*(n)\le n-3$.
-(At the next step $\Lambda_{n,n-4}$ has rank $3$, with $P_\gamma=(t-1)^{n-3}(a+bt+ct^2)$, where eliminating the three parameters $a,b,c$ requires more than evaluating at $t=-1$ and Parseval's identity, so from $n=18$ onward we turn to exact lattice enumeration.)
+(At $n=17$, $a=b=1$ gives $\max_j|\gamma_j|=\binom{15}6-\binom{15}5=2002\le2312$, realised by the witness in \Cref{tab:kstar}, so the Parseval threshold activates sharply at $n=18$; at the next step $\Lambda_{n,n-4}$ has rank $3$, with $P_\gamma=(t-1)^{n-3}(a+bt+ct^2)$, where eliminating $a,b,c$ requires more than $t=-1$ and Parseval's identity, so from $n=18$ onward we turn to exact lattice enumeration.)
 
 \emph{Lower bounds for $14\le n\le17$.}  For each of these $n$ we found an arrangement with all row sums $M(n)$ whose column deviations satisfy $(t-1)^{n-2}\mid P_\gamma$ and $\gamma\ne0$ (verified in exact integer arithmetic, Appendix~\ref{sec:appendix}; $\max_j|\gamma_j|$ is listed in \Cref{tab:kstar}).
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:perm_threshold}(d)]
-\emph{Upper bounds.}  If no nonzero vector of $\Lambda_{n,k}$ satisfies \eqref{eq:col_feasible} for every $p$, then $k^*(n)\le k$.
-By \Cref{lem:col_feasible}, any column-deviation vector $\gamma$ sorted in decreasing order $\gamma_{(1)}\ge\dots\ge\gamma_{(n)}$ satisfies $\sum_{p=1}^P\gamma_{(p)}\le \frac{Pn(N-Pn)}{2}=\sum_{p=1}^P v_p$ for all $1\le P\le n$, with equality at $P=n$. Thus $\gamma$ is majorised by $v$, where $v_p=n(N-(2p-1)n)/2$. Because the squared Euclidean norm $x\mapsto\|x\|_2^2$ is Schur-convex, every column-feasible vector satisfies $\|\gamma\|_2^2\le\|v\|_2^2=n^5(n^2-1)/12=:R^2$. Only vectors within this Euclidean ball of radius $R$ need be examined; we enumerated them exactly with two independent implementations (Appendix~\ref{sec:appendix}).
+\emph{Upper bounds.}  If $(\Lambda_{n,k}\cap\Pi(v))\setminus\{0\}=\emptyset$, i.e.\ no nonzero vector of $\Lambda_{n,k}$ satisfies \eqref{eq:col_feasible} for every $p$, then $k^*(n)\le k$.
+By \Cref{lem:col_feasible}, every $\gamma\in\Pi(v)$ satisfies $\|\gamma\|_2^2\le\|v\|_2^2=n^5(n^2-1)/12=:R^2$, so only lattice vectors within this Euclidean ball of radius $R$ need be examined; we enumerated them exactly with two independent implementations (Appendix~\ref{sec:appendix}).
 At $k=k^*(n)$ the ball contains no nonzero vector for $16$ of the $23$ values of $n$, since the Gram--Schmidt norms of the reduced basis already exceed the radius.
 For $n=20,22,24,26,34,36,38$ it contains $2,2,6,6,6,2,2$ vectors.
 Each violates \eqref{eq:col_feasible}, in every case but one already with $p=1$; the exception is $n=26$, where two of the six vectors need $p=2$.
 The ancillary certificate (Appendix~\ref{sec:appendix}) lists the reduced bases and, for each vector, a violated instance $(p,J)$.
 
-\emph{Lower bounds.}  For each $18\le n\le40$ we found a witness for $k^*(n)\ge K$, with $K$ the value of \Cref{tab:kstar}: an arrangement with all row sums $M(n)$ whose column deviations satisfy $(t-1)^{K}\mid P_\gamma$ and $\gamma\ne0$; each was verified in exact integer arithmetic.
+\emph{Lower bounds.}  For each $18\le n\le40$ we found a witness for $k^*(n)\ge K$, with $K$ the value of \Cref{tab:kstar}: an arrangement with all row sums $M(n)$ whose column deviations satisfy $(t-1)^{K}\mid P_\gamma$ and $\gamma\ne0$; both the upper-bound certificates and the archived lower-bound witnesses are verified end-to-end in exact arithmetic by \texttt{anc/kstar\_check\_certificates.py}.
 \end{proof}
 
 \begin{table}[htbp]
@@ -375,7 +375,7 @@ $n^2(n-1)/2$ & 10584&11774&13050&14415&15872&17424&19074&20825&22680&24642&26714
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_kstar.pdf}
-\caption{The permutation threshold. (a) Exact values of $k^*(n)$ for $3\le n\le40$ (dots), computer-assisted upper bounds $U(n)$ for $41\le n\le100$ (two independent implementations agree, not certified; open circles), the linear-algebra threshold $n-1$, the upper bound of \Cref{thm:perm_threshold}(a), the lower bounds given by \eqref{eq:box2} for the interleaved-dipole squares of \Cref{prop:chain} across all residue classes with exact $|F_j|$ (crosses; shown for $n\in\{8,12,16,18,20,22,24\}$ and every $n\ge25$) and with the analytical bound $|F_j|>qm^2/96$ of \Cref{lem:ap_sums} (open squares, where they give $K\ge2$), and $\sqrt{12n}$, the asymptotic order of \Cref{thm:perm_threshold}(b). (b) The same exact values and upper bounds divided by $\sqrt n$ and by $\sqrt{n\log n}$.}
+\caption{The permutation threshold. (a) Exact values of $k^*(n)$ for $3\le n\le40$ (dots), computer-assisted upper bounds $U(n)$ for $41\le n\le100$ (two implementations agree, not certified; open circles), the linear-algebra threshold $n-1$, the upper bound of \Cref{thm:perm_threshold}(a), the lower bounds given by \eqref{eq:box2} for the interleaved-dipole squares of \Cref{prop:chain} across all residue classes with exact $|F_j|$ (crosses; shown for $n\in\{8,12,16,18,20,22,24\}$ and every $n\ge25$, using the computationally verified odd extension $D=H-5$ for $25\le n\le31$ and $D=H-3$ for $n=33$) and with the analytical bound $|F_j|>qm^2/96$ of \Cref{lem:ap_sums} (open squares, where they give $K\ge2$), and $\sqrt{12n}$, the asymptotic order of \Cref{thm:perm_threshold}(b). (b) The same exact values and upper bounds divided by $\sqrt n$ and by $\sqrt{n\log n}$.}
 \label{fig:kstar}
 \end{figure}
 
@@ -384,17 +384,18 @@ The target vectors $\gamma$ were chosen among the shortest vectors of $\Lambda_{
 Starting from a semi-magic square of \Cref{lem:twin_squares} (or a Siamese (de la Loub\`ere) magic square \cite{andrews1960magic}), a steepest-descent search over exchanges within a row, which fix the row sums, minimised $\sum_j(\text{column sum}_j-M(n)-\gamma_j)^2$, with random exchanges to leave local minima; for the hardest cases a simulated annealing over arbitrary exchanges, with energy the squared distance of both row and column sums to their targets, was used.
 Some witnesses come close to the bound of \Cref{lem:col_feasible}: $\max_j|\gamma_j|=924$ against $1014$ at $n=13$, and $24150$ against $24642$ at $n=37$.
 For each $14\le n\le40$ the witness search succeeded at the last $k$ at which $\Lambda_{n,k}$ still contains a nonzero vector satisfying \eqref{eq:col_feasible}.
-Let $U(n)$ be the least $k$ such that no nonzero vector of $\Lambda_{n,k}$ satisfies \eqref{eq:col_feasible} for every $J$; by \Cref{lem:col_feasible}, $k^*(n)\le U(n)$, and the proofs of (c) and (d) show $k^*(n)=U(n)$ for $3\le n\le40$.
+Let $U(n)$ be the least $k$ such that $(\Lambda_{n,k}\cap\Pi(v))\setminus\{0\}=\emptyset$ (no nonzero vector of $\Lambda_{n,k}$ satisfies \eqref{eq:col_feasible} for every $J$); by \Cref{lem:col_feasible}, $k^*(n)\le U(n)$, and the proofs of (c) and (d) show $k^*(n)=U(n)$ for $3\le n\le40$.
 
 \begin{conjecture}
 \label{conj:lattice}
 $k^*(n)=U(n)$ for every $n\ge3$.
 \end{conjecture}
 
-We tested \Cref{conj:lattice} for $41\le n\le46$, where both implementations give $U(n)=26,27,27,27,28,28$ (not certified).
-For each of these $n$ the same search, run on the vectors of $\Lambda_{n,U(n)-1}$ in the ball $\|\gamma\|_2^2\le n^5(n^2-1)/12$ that satisfy \eqref{eq:col_feasible}, found a witness (verified in exact arithmetic; Appendix~\ref{sec:appendix}).
-So $k^*(n)\ge U(n)$, i.e.\ $k^*(n)\ge26,27,27,27,28,28$, holds unconditionally for $41\le n\le46$; only the upper bounds $k^*(n)\le U(n)$ are uncertified, and the conjecture holds for these $n$ if they are correct.
-The hardest case was $n=42$, where the ball contains a single such vector up to sign, with slack $7$ in one instance of \eqref{eq:col_feasible} with $p=3$; it and one of the $50$ vectors for $n=46$ were realised only by a longer two-stage annealing.
-Beyond $n=40$ the values $U(n)$ are computer-assisted upper bounds for $k^*(n)$ (two independent implementations agree for every $n\le100$, but the values are labeled ``not certified'' in \Cref{fig:kstar} because the Fincke--Pohst tree visits up to millions of nodes, precluding an exportable lightweight certificate); for instance $k^*(50)\le30$, $k^*(80)\le39$ and $k^*(100)\le45$.
+We tested \Cref{conj:lattice} for $41\le n\le46$, where both enumeration scripts give $U(n)=26,27,27,27,28,28$ (not certified).
+For each of these $n$ the same search, run on the vectors of $(\Lambda_{n,U(n)-1}\cap\Pi(v))\setminus\{0\}$ in the ball $\|\gamma\|_2^2\le n^5(n^2-1)/12$, found a witness (verified in exact arithmetic; Appendix~\ref{sec:appendix}).
+So $k^*(n)\ge U(n)$, i.e.\ $k^*(n)\ge26,27,27,27,28,28$, holds unconditionally for $41\le n\le46$; only the upper bounds $k^*(n)\le U(n)$ are uncertified, and the conjecture holds for these $n$ if they are exact.
+The hardest case was $n=42$, where $(\Lambda_{42,26}\cap\Pi(v))\setminus\{0\}$ contains a single vector up to sign, with slack only $7$ in \eqref{eq:col_feasible} at $p=3$; it and one of the $50$ vectors for $n=46$ were realised only by a longer two-stage annealing.
+This near-extremal example illustrates why \Cref{conj:lattice} is delicate: membership in $\Pi(v)$ is necessary for column deviations alone without imposing $\rho=0$, so if $(\Lambda_{n,U(n)-1}\cap\Pi(v))\setminus\{0\}$ ever consists of a single vector with tiny majorisation slack, the cells of those $p$ columns are nearly forced to carry the $pn$ largest entries of $\{1,\dots,n^2\}$, potentially obstructing simultaneous row balance $\rho=0$ (though \Cref{def:kstar} also permits nonzero $\rho\in\Lambda_{n,U(n)-1}\cap\Pi(v)$, as used at $n=3$, and \Cref{conj:lattice} requires only that \emph{at least one} vector in $(\Lambda_{n,U(n)-1}\cap\Pi(v))\setminus\{0\}$ be realisable).
+Beyond $n=40$ the computed values of $U(n)$ remain uncertified upper-bound candidates (two enumeration pipelines with exact Gram-determinant checks agree for every $n\le100$, labeled ``not certified'' in \Cref{fig:kstar} because the Fincke--Pohst tree visits millions of nodes, precluding a compact exported certificate; for instance $U(50)=30$, $U(80)=39$, and $U(100)=45$).
 In \Cref{fig:kstar}(b), $k^*(n)/\sqrt n$ (and $U(n)/\sqrt n$ beyond $n=40$) grows from $3.2$ at $n=14$ to $4.5$ at $n=100$, while the same values divided by $\sqrt{n\log n}$ stay between $2.06$ and $2.18$ for $20\le n\le100$.
-These data do not discriminate between the orders $\sqrt n$ and $\sqrt{n\log n}$: by \Cref{sec:kstar_upper}, the unconditional pigeonhole bound already gives $U(n)\ge(\sqrt{12}-o(1))\sqrt n\approx3.46\sqrt n$ (and Amoroso's bound as stated gives $\sqrt{24}\approx4.90$), so a steady rise of $U(n)/\sqrt n$ across $n\le100$ is expected even if $U(n)$ is of order $\sqrt n$.
+These data do not discriminate between the orders $\sqrt n$ and $\sqrt{n\log n}$: by \Cref{sec:kstar_upper}, the unconditional pigeonhole bound already gives $U(n)\ge(\sqrt{12}-o(1))\sqrt n\approx3.46\sqrt n$ (with cyclotomic constructions suggesting constants up to $\sqrt{24}\approx4.90$), so a steady rise of $U(n)/\sqrt n$ across $n\le100$ is expected even if $U(n)$ is of order $\sqrt n$.

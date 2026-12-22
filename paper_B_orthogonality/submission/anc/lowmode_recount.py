@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Recount of the class L_4 and of Table 4, written independently of lowmode_enum.c (NumPy).
 
-  python3 lowmode_recount.py L      |L_4| split by the number of rows with sum 34 (row margins of Table 4; ~2-3 min)
-  python3 lowmode_recount.py XY     the class <x,z> = <y,z> = 0 only (6,697,177,424), split the same way
+  python3 lowmode_recount.py L      |L_4| = |M_1(4)| split by the number of rows with sum 34 (row margins of Table 4; ~2-3 min)
+  python3 lowmode_recount.py XY     |Z_1(4)| (<x,z> = <y,z> = 0 only: 6,697,177,424), split the same way
+  python3 lowmode_recount.py Z2     |Z_2(4)| (degree-2 axial moments), split by number of rows with sum 34
+  python3 lowmode_recount.py M2     |M_2(4)| (degree-2 axial moments + both diagonals = 34), split the same way
   python3 lowmode_recount.py ROW4   members of L_4 with all four row sums 34, by the number of columns with
                                     sum 34 (the row "4" of Table 4), by direct enumeration (seconds)
 
@@ -17,17 +19,22 @@ from collections import Counter, defaultdict
 import numpy as np
 
 
-def mitm(diagonals=True):
+def mitm(diagonals=True, deg2=False):
     P = np.array(list(itertools.permutations(range(8))), dtype=np.int64)
     top = [(i, j) for i in (0, 1) for j in range(4)]; bot = [(i, j) for i in (2, 3) for j in range(4)]
 
     def coef(cells):
-        d = 1 if diagonals else 0
-        return np.array([[j for i, j in cells], [i for i, j in cells], [d * int(i == j) for i, j in cells],
-                         [d * int(i + j == 3) for i, j in cells]], dtype=np.int64).T
+        cols = [[j for i, j in cells], [i for i, j in cells]]
+        if deg2:
+            cols += [[j * j for i, j in cells], [i * i for i, j in cells]]
+        if diagonals:
+            cols += [[int(i == j) for i, j in cells], [int(i + j == 3) for i, j in cells]]
+        return np.array(cols, dtype=np.int64).T
     Ct, Cb = coef(top), coef(bot)
     Rt = np.array([[int(c[0] == r) for r in (0, 1)] for c in top]); Rb = np.array([[int(c[0] == r) for r in (2, 3)] for c in bot])
-    tgt = np.array([204, 204, 34 if diagonals else 0, 34 if diagonals else 0]); base = np.array([1, 1000, 10 ** 6, 10 ** 9], dtype=np.int64)
+    tgts = [204, 204] + ([476, 476] if deg2 else []) + ([34, 34] if diagonals else [])
+    tgt = np.array(tgts, dtype=np.int64)
+    base = np.array([1000 ** m for m in range(len(tgts))], dtype=np.int64)
     hist = np.zeros(5, dtype=np.int64); allv = np.arange(1, 17)
 
     def table(keys, tags):
@@ -36,8 +43,11 @@ def mitm(diagonals=True):
     for V in itertools.combinations(range(1, 17), 8):
         V = np.array(V); Vc = np.setdiff1d(allv, V)
         XA = V[P]; XB = Vc[P]
-        ka = (XA @ Ct) @ base; kb = (tgt - XB @ Cb) @ base
-        ta = ((XA @ Rt) == 34).sum(1); tb = ((XB @ Rb) == 34).sum(1)
+        ka = (XA @ Ct) @ base
+        diff = tgt - XB @ Cb
+        ok = ((diff >= 0) & (diff < 1000)).all(axis=1)
+        kb = diff[ok] @ base
+        ta = ((XA @ Rt) == 34).sum(1); tb = ((XB[ok] @ Rb) == 34).sum(1)
         ua, MA = table(ka, ta); ub, MB = table(kb, tb)
         common, ia, ib = np.intersect1d(ua, ub, return_indices=True)
         if len(common) == 0:
@@ -85,8 +95,8 @@ def row4():
 
 if __name__ == '__main__':
     mode = (sys.argv[1:] or ['L'])[0].upper(); t0 = time.time()
-    if mode in ('L', 'XY'):
-        h = mitm(diagonals=(mode == 'L'))
+    if mode in ('L', 'XY', 'Z2', 'M2'):
+        h = mitm(diagonals=(mode in ('L', 'M2')), deg2=(mode in ('Z2', 'M2')))
         print(mode, 'members by number of rows with sum 34 (0..4):', h.tolist(), 'total', int(h.sum()), '(%.0f s)' % (time.time() - t0))
     elif mode == 'ROW4':
         npart, h = row4()
