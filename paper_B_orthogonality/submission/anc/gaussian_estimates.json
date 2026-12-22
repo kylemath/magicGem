@@ -1,5 +1,5 @@
 {
- "description": "Gaussian local-limit estimate and exact fourth-cumulant Edgeworth correction for |L_n|\n(the diagonal-sliced first-moment class M_1(n) = L_n = {E_4 = 0}) and for the two-condition\nclasses XY = Z_1(n) = {<x,z> = <y,z> = 0} and DIAG = {both diagonals = M(n)}.\n\nFor the four centred linear statistics X = U - mu_U with exact covariance Sigma_U (Wald--Wolfowitz),\nlet W = Sigma_U^{-1/2} X be the whitened vector (Cov(W) = I_4) and Q = ||W||_2^2 = X^T Sigma_U^{-1} X\nthe Mahalanobis quadratic form z^T A_mah z (symmetric, zero row sums, tr(Sigma_U^{-1} Sigma_U) = 4).\nBecause U - mu_U is odd under entry complementation s -> N + 1 - s, all third cumulants vanish, and\nevaluating the 4-variate Hermite polynomials at 0 gives the fourth-cumulant Edgeworth factor:\n    1 + (1/8) sum_i kappa_{iiii} + (1/4) sum_{i<j} kappa_{iijj}\n      = 1 + (E[Q^2] - 24) / 8 = 1 + (Var(Q) - 8) / 8,\nwhere Var(Q) = Var(z^T A_mah z) is given in exact closed form by Proposition 4.3 (eq. (16))!\n\nWrites gaussian_estimates.json.",
+ "description": "Gaussian local-limit estimate and exact fourth-cumulant Edgeworth correction for |L_n|\n(the diagonal-sliced first-moment class M_1(n) = L_n = {E_4 = 0}) and for the two-condition\nclasses XY = Z_1(n) = {<x,z> = <y,z> = 0} and DIAG = {both diagonals = M(n)}.\n\nFor the four centred linear statistics X = U - mu_U with exact covariance Sigma_U (Wald--Wolfowitz),\nlet W = Sigma_U^{-1/2} X be the whitened vector (Cov(W) = I_4) and Q = ||W||_2^2 = X^T Sigma_U^{-1} X\nthe Mahalanobis quadratic form z^T A_mah z (symmetric, zero row sums, tr(Sigma_U^{-1} Sigma_U) = 4).\nBecause U - mu_U is odd under entry complementation s -> N + 1 - s, all third cumulants vanish, and\nevaluating the 4-variate Hermite polynomials at 0 gives the fourth-cumulant Edgeworth factor:\n    1 + (1/8) sum_i kappa_{iiii} + (1/4) sum_{i<j} kappa_{iijj}\n      = 1 + (E[Q^2] - 24) / 8 = 1 + (Var(Q) - 8) / 8,\nwhere Var(Q) = Var(z^T A_mah z) is given in exact closed form by Proposition 4.3!\n\nWrites gaussian_estimates.json.",
  "edgeworth_asymptotic_odd": "1 - 3/(10*n) - 207/(50*n**2) - 3/(10*n**3)",
  "edgeworth_asymptotic_even": "1 - 3/(10*n) - 96/(25*n**2) - 3/(10*n**3)",
  "per_n": {
@@ -153,7 +153,7 @@
    "gauss_prob_DIAG": 0.0007345612758087474,
    "gauss_count_DIAG": 1.1393934238766665e+22,
    "mc_ratio_L": 0.76,
-   "mc_se_L": 0.045
+   "mc_se_L": 0.042
   },
   "6": {
    "N_factorial": "371993326789901217467999448150835200000000",
@@ -201,7 +201,7 @@
    "gauss_prob_DIAG": 0.0002926789794420708,
    "gauss_count_DIAG": 1.0887462724412903e+38,
    "mc_ratio_L": 0.776,
-   "mc_se_L": 0.1
+   "mc_se_L": 0.099
   },
   "7": {
    "N_factorial": "608281864034267560872252163321295376887552831379210240000000000",

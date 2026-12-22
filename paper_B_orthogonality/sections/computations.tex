@@ -44,7 +44,7 @@ For $n=4$ the equivalence fails (\Cref{rem:four_term_insufficient}).
 
 \begin{proposition}[Filtration ladders at $n=3$ and $n=4$]
 \label{prop:L4}
-At $n=3$, $|\mathcal{Z}_1(3)|=760\supset|\mathcal{Z}_2(3)|=72$ and $|L_3|=|\mathcal{M}_1(3)|=|\mathcal{M}_2(3)|=8$ (\Cref{prop:n3_lowmode}). At $n=4$, both filtrations collapse strictly at degree $k_{\mathrm{mag}}^*(4)=k^*(4)=3$, with exact sizes
+At $n=3$, $|\mathcal{Z}_1(3)|=760 > |\mathcal{Z}_2(3)|=72$ and $|L_3|=|\mathcal{M}_1(3)|=|\mathcal{M}_2(3)|=8$ (\Cref{prop:n3_lowmode}). At $n=4$, both filtrations do not collapse until degree $k_{\mathrm{mag}}^*(4)=k^*(4)=3$ (with strict inclusions at $k=1,2$), with exact sizes
 \begin{align*}
 |\mathcal{Z}_1(4)|&=6{,}697{,}177{,}424,& |\mathcal{Z}_2(4)|&=11{,}088{,}656,& |\mathcal{Z}_3(4)|&=549{,}504\ \text{(semi-magic)},\\
 |L_4|=|\mathcal{M}_1(4)|&=14{,}639{,}440,& |\mathcal{M}_2(4)|&=92{,}832,& |\mathcal{M}_3(4)|&=7{,}040\ \text{(magic)},
@@ -60,7 +60,7 @@ Two independent NumPy programs (\texttt{anc/lowmode\_recount.py} and \texttt{anc
 The diagonal-only count also follows directly: there are $2150$ ordered pairs of disjoint $4$-subsets of $\{1,\dots,16\}$ with sum $34$, and $2150\cdot(4!)^2\cdot8!=49{,}932{,}288{,}000$.
 \end{proof}
 
-Since $D_4$ acts freely on the set of all arrangements (entries are distinct) and preserves each filtration class, $L_4$ consists of $1{,}829{,}930$ $D_4$-orbits of size $8$ (and entry complementation $S\mapsto 17-S$ commutes with $D_4$ while preserving balanced row and column counts, which explains why every individual cell of \Cref{tab:L4}—including off-diagonal cells fixed by only a $4$-element subgroup of $D_4$—is divisible by $8$).
+Since $D_4$ acts freely on the set of all arrangements (entries are distinct) and preserves each filtration class, $L_4$ consists of $1{,}829{,}930$ $D_4$-orbits of size $8$. Moreover, combining the $4$-element row- and column-preserving subgroup $H\subset D_4$ with entry complementation $\iota\colon S\mapsto 17-S$ gives an $8$-element group $H\times\langle\iota\rangle$ that acts freely on the off-diagonal cells $(0,1),(1,0),(1,4),(4,1)$ of \Cref{tab:L4}, explaining their divisibility by $8$ (on $(4,0)$ and $(0,4)$, the fixed-point loci of $s_{\mathrm h}\iota$ and $r_2\iota$, of sizes $6{,}544$ and $496$, form size-$4$ orbits under $H\times\langle\iota\rangle$ and are divisible by $8$ via additional fixed-point-free row-pair involutions preserving them).
 
 \begin{table}[htbp]
 \centering
@@ -83,24 +83,26 @@ total & 11\,910\,864 & 2\,611\,472 & 117\,104 & 14\,639\,440 \\
 \end{table}
 
 Having exactly two or three balanced rows is impossible inside $L_4$, because the row deviations satisfy two linear constraints that cannot hold with only one or two nonzero entries ($\sum_i\rho_i=0$ and $\sum_ii\rho_i=0$), and the same holds for columns.
-(At the next filtration level $k=2$, $\Lambda_{4,2}=\Z(1,-3,3,-1)$ has no zero coordinate at all, so even a single balanced row is impossible: every arrangement in $\mathcal{Z}_2(4)$ and $\mathcal{M}_2(4)$ has either $0$ or $4$ balanced rows, namely $8{,}650{,}208+2{,}438{,}448$ in $\mathcal{Z}_2(4)$ and $65{,}768+27{,}064$ in $\mathcal{M}_2(4)$.)
+(At the next filtration level $k=2$, every nonzero vector of $\Lambda_{4,2}=\Z(1,-3,3,-1)$ has all four coordinates nonzero, so even a single balanced row is impossible: every arrangement in $\mathcal{Z}_2(4)$ and $\mathcal{M}_2(4)$ has either $0$ or $4$ balanced rows, namely $8{,}650{,}208+2{,}438{,}448$ in $\mathcal{Z}_2(4)$ and $65{,}768+27{,}064$ in $\mathcal{M}_2(4)$.)
 Consequently, magic squares make up a tiny fraction of $L_4$ ($7{,}040/14{,}639{,}440\approx0.048\%$, rising to $7{,}040/92{,}832\approx7.58\%$ in $\mathcal{M}_2(4)$), whereas two-thirds of $L_4$ have no balanced row or column at all ($9{,}637{,}312$ arrangements, or $66\%$, including the example of \Cref{rem:four_term_insufficient}).
 Contrasting $n=3$ and $n=4$ thus highlights why higher levels of the filtration become essential: at order $3$, intersecting $\mathcal{Z}_1(3)$ with the two diagonals already forces exact magicness ($k_{\mathrm{mag}}^*(3)=1$), whereas at order $4$, $L_4$ is over two thousand times larger than the magic squares and still requires $k=3$ to collapse.
 
-\paragraph{A local-limit heuristic and Edgeworth expansion.}
+\subsection{Local-limit heuristic and Edgeworth expansion}
+\label{sec:local_limit}
+
 Under a uniformly random arrangement the vector $U=(U_1,\dots,U_4)$ has mean vector $\mu_U$ equal to the target vector and covariance matrix $\Sigma_U$ given by \eqref{eq:ww_identity}: $U_1,U_2$ are uncorrelated with each other and with the diagonal sums, which have correlation $-1/(n-1)$ for even $n$ and $0$ for odd $n$.
 The target mean $\mu_U$ belongs to $\Z^4$ for all $n$: $U_3=U_4=M(n)=n(n^2+1)/2$ and $U_1=U_2=n^2(n-1)(n^2+1)/4$ are integers for every $n$ (if $n$ is even, $4\mid n^2$; if $n$ is odd, both $n-1$ and $n^2+1$ are even).
-Moreover, writing $w(i,j)=(j,i,\mathbf{1}_{i=j},\mathbf{1}_{i+j=n-1})\in\Z^4$, transpositions of consecutive values $\{v,v+1\}$ generate the full lattice $\Z^4$ (covolume $1$) for every $n\ge3$: for $n\ge4$, the off-diagonal pairs $w(0,2)-w(0,1)=e_1$ and $w(2,0)-w(1,0)=e_2$ yield $e_1,e_2$ directly, after which $w(0,0)-w(0,1)=(-1,0,1,0)\equiv e_3\pmod{\Z e_1}$ and $w(0,n-1)-w(0,n-2)=(1,0,0,1)\equiv e_4\pmod{\Z e_1}$ generate $e_3,e_4$; for $n=3$ (where no two off-diagonal cells are adjacent), the four differences $w(0,1)-w(0,0)=(1,0,-1,0)$, $w(1,0)-w(0,0)=(0,1,-1,0)$, $w(0,2)-w(0,1)=(1,0,0,1)$, and $w(2,1)-w(1,0)=(1,1,0,0)$ have determinant $\pm1$ and likewise span $\Z^4$ (and the $2$-dimensional projections $(U_1,U_2)$ and $(U_3,U_4)$ similarly have covolume $1$ for all $n\ge3$).
+Moreover, writing $w(i,j)=(j,i,\mathbf{1}_{i=j},\mathbf{1}_{i+j=n-1})\in\Z^4$, transpositions of consecutive values $\{v,v+1\}$ generate the full lattice $\Z^4$ (covolume $1$) for every $n\ge3$: for $n\ge4$, the off-diagonal pairs $w(0,2)-w(0,1)=e_1$ and $w(2,0)-w(1,0)=e_2$ yield $e_1,e_2$ directly, after which $w(0,0)-w(0,1)=(-1,0,1,0)\equiv e_3\pmod{\Z e_1}$ and $w(0,n-1)-w(0,n-2)=(1,0,0,1)\equiv e_4\pmod{\Z e_1}$ generate $e_3,e_4$; for $n=3$ (where no two off-diagonal cells are adjacent), the four differences $w(0,1)-w(0,0)=(1,0,-1,0)$, $w(1,0)-w(0,0)=(0,1,-1,0)$, $w(0,2)-w(0,1)=(1,0,0,1)$, and $w(1,1)-w(0,0)=(1,1,0,1)$ have determinant $-1$ and likewise span $\Z^4$ (and the $2$-dimensional projections $(U_1,U_2)$ and $(U_3,U_4)$ similarly have covolume $1$ for all $n\ge3$).
 Because $\Sigma_U$ is asymptotically block-diagonal, its determinant scales as
 \begin{equation}
 \det(\Sigma_U)^{1/2}\sim\Var(U_1)\Var(U_3)\sim\Bigl(\frac{n^8}{144}\Bigr)\Bigl(\frac{n^5}{12}\Bigr)=\frac{n^{13}}{1728},
 \label{eq:det_sigma_scaling}
 \end{equation}
 so a leading Gaussian local limit gives the heuristic estimate $G_n:=N!\,(2\pi)^{-2}\det(\Sigma_U)^{-1/2}\asymp N!\,n^{-13}$.
-Evaluating $G_n$ with the \emph{exact} determinant $\det(\Sigma_U)^{1/2}$ from \eqref{eq:ww_identity} tracks the counts closely at small orders (giving $G_3\approx13.62$ vs.\ $|L_3|=8$, ratio $0.588$, and $G_4\approx1.824\times10^7$ vs.\ $|L_4|$, ratio $0.803$; for the two-condition classes at $n=3,4$ the exact-covariance ratios are $0.59,0.91$ for $\mathcal{Z}_1(n)$ and $1.10,0.96$ for diagonals), while large-scale Monte Carlo sampling at orders $5$ and $6$ gives $|L_5|\approx5.1\times10^{17}$ ($\pm6\%$) and $|L_6|\approx1.2\times10^{33}$ ($\pm13\%$, $1\sigma$ Poisson standard errors from $328$ hits in $10^{10}$ samples and $62$ hits in $2\times10^{10}$ samples), with ratios $|L_n|/G_n$ equal to $0.760\pm0.045$ and $0.776\pm0.100$.
+Evaluating $G_n$ with the \emph{exact} determinant $\det(\Sigma_U)^{1/2}$ from \eqref{eq:ww_identity} tracks the counts closely at small orders (giving $G_3\approx13.62$ vs.\ $|L_3|=8$, ratio $0.588$, and $G_4\approx1.824\times10^7$ vs.\ $|L_4|$, ratio $0.803$; for the two-condition classes at $n=3,4$ the exact-covariance ratios are $0.59,0.91$ for $\mathcal{Z}_1(n)$ and $1.10,0.96$ for diagonals), while large-scale Monte Carlo sampling at orders $5$ and $6$ gives $|L_5|\approx5.1\times10^{17}$ ($\pm6\%$) and $|L_6|\approx1.2\times10^{33}$ ($\pm13\%$, $1\sigma$ Poisson standard errors from $328$ hits in $10^{10}$ samples and $62$ hits in $2\times10^{10}$ samples), with ratios $|L_n|/G_n$ equal to $0.760\pm0.042$ and $0.776\pm0.099$.
 
 Why do the empirical ratios $|L_n|/G_n$ for $4\le n\le6$ sit near $0.76$--$0.80$ rather than $1$?
-Because $U-\mu_U$ is odd under entry complementation $s\mapsto N+1-s$, all third cumulants vanish; evaluating the $4$-variate Hermite polynomials at $0$ expresses the fourth-cumulant Edgeworth factor of the whitened vector $W=\Sigma_U^{-1/2}(U-\mu_U)$ directly in terms of the Mahalanobis quadratic form $Q=\|W\|_2^2=(U-\mu_U)^{\mathsf T}\Sigma_U^{-1}(U-\mu_U)=z^{\mathsf T}A_{\mathrm{mah}}z$ (which has zero row sums and $\E[Q]=4$):
+Because $U-\mu_U$ is odd under entry complementation $s\mapsto N+1-s$, all third cumulants vanish; with $\Sigma_U^{-1/2}$ the symmetric positive-definite square root of $\Sigma_U^{-1}$, evaluating the $4$-variate Hermite polynomials at $0$ expresses the fourth-cumulant Edgeworth factor of the whitened vector $W=\Sigma_U^{-1/2}(U-\mu_U)$ directly in terms of the Mahalanobis quadratic form $Q=\|W\|_2^2=(U-\mu_U)^{\mathsf T}\Sigma_U^{-1}(U-\mu_U)=z^{\mathsf T}A_{\mathrm{mah}}z$ (where $A_{\mathrm{mah}}$ is symmetric with zero row sums and $\E[Q]=4$):
 \[
 c_n^{\mathrm{Edg}}:=1+\frac18\sum_{i=1}^4\kappa_{iiii}+\frac14\sum_{1\le i<j\le 4}\kappa_{iijj}=1+\frac{\E[Q^2]-24}8=1+\frac{\Var(Q)-8}8.
 \]
@@ -111,6 +113,6 @@ c_n^{\mathrm{Edg}}=\begin{cases}
 1-\dfrac{3(5n^6+54n^5-123n^4+8n^3-21n^2-86n+187)}{50\,n^2(n-2)(n^4-1)} & (n\text{ even}),
 \end{cases}
 \]
-so $c_n^{\mathrm{Edg}}=1-\frac3{10n}-\frac{c_2}{n^2}+O(n^{-3})$ with $c_2=\frac{207}{50}$ for odd $n$ and $c_2=\frac{96}{25}$ for even $n$, driven at order $n^{-1}$ by the platykurtosis of the two diagonal sums ($\kappa_{3333}=\kappa_{4444}=-\frac6{5n}+O(n^{-2})$).
-At $n=5$ and $n=6$, $c_n^{\mathrm{Edg}}$ evaluates to $0.771$ and $0.841$—matching the Monte Carlo ratios $0.760\pm0.045$ and $0.776\pm0.100$ within standard error—and climbs past $0.93$ by $n=10$, indicating that $|L_n|/G_n\to1$ at rate $O(n^{-1})$.
+so $c_n^{\mathrm{Edg}}=1-\frac3{10n}-\frac{c_2}{n^2}+O(n^{-3})$ with $c_2=\frac{207}{50}$ for odd $n$ and $c_2=\frac{96}{25}$ for even $n$, driven at order $n^{-1}$ by the platykurtosis of the two diagonal sums ($\kappa_{3333}=\kappa_{4444}=-\frac6{5n}+O(n^{-2})$; in the full Edgeworth expansion at $0$, the omitted $O(n^{-2})$ sixth-cumulant and squared-fourth-cumulant terms contribute $-\frac2{7n^2}+\frac{57}{200n^2}=-\frac1{1400n^2}$).
+At $n=5$ and $n=6$, $c_n^{\mathrm{Edg}}$ evaluates to $0.771$ and $0.841$—matching the Monte Carlo ratios $0.760\pm0.042$ and $0.776\pm0.099$ within standard error—and climbs past $0.93$ by $n=10$, indicating that $|L_n|/G_n\to1$ at rate $O(n^{-1})$.
 Rigorous local limit theorems for permutation statistics of this kind are studied in \cite{kuperberg2017probabilistic,eberhard2019additive}, and related counts of integer matrices with prescribed margins in \cite{canfield2010asymptotic}.

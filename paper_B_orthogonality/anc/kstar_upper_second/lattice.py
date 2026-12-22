@@ -34,12 +34,20 @@ def _prod_frac(xs):
 def lll(B):
     if len(B) <= 1:
         return [list(b) for b in B]
-    M = DomainMatrix([[ZZ(x) for x in row] for row in B], (len(B), len(B[0])), ZZ)
-    R = M.lll()
+    r, n = len(B), len(B[0])
+    M = DomainMatrix([[ZZ(x) for x in row] for row in B], (r, n), ZZ)
+    R, T = M.lll_transform()
     out = [[int(x) for x in row] for row in R.to_Matrix().tolist()]
-    assert len(out) == len(B) and all(len(row) == len(B[0]) for row in out)
-    # Exact Gram-determinant check: certifies unimodularity (index-1 lattice preservation)
-    assert _prod_frac(gso(out)[1]) == _prod_frac(gso(B)[1]), "LLL failed unimodularity check"
+    Tm = [[int(x) for x in row] for row in T.to_Matrix().tolist()]
+    assert len(out) == r and all(len(row) == n for row in out)
+    assert len(Tm) == r and all(len(row) == r for row in Tm)
+    # Exact pure-Python certification: T @ B == out (out subset span_Z(B)) and det_out == det_B > 0 (|det T| == 1)
+    for i in range(r):
+        for j in range(n):
+            assert sum(Tm[i][t] * B[t][j] for t in range(r)) == out[i][j], "LLL transform mismatch (T @ B != out)"
+    det_out = _prod_frac(gso(out)[1])
+    det_in = _prod_frac(gso(B)[1])
+    assert det_out > 0 and det_out == det_in, "LLL failed unimodularity check"
     return out
 
 

@@ -11,7 +11,7 @@ Because U - mu_U is odd under entry complementation s -> N + 1 - s, all third cu
 evaluating the 4-variate Hermite polynomials at 0 gives the fourth-cumulant Edgeworth factor:
     1 + (1/8) sum_i kappa_{iiii} + (1/4) sum_{i<j} kappa_{iijj}
       = 1 + (E[Q^2] - 24) / 8 = 1 + (Var(Q) - 8) / 8,
-where Var(Q) = Var(z^T A_mah z) is given in exact closed form by Proposition 4.3 (eq. (16))!
+where Var(Q) = Var(z^T A_mah z) is given in exact closed form by Proposition 4.3!
 
 Writes gaussian_estimates.json.
 """
@@ -176,7 +176,7 @@ def main():
         3: {"L": 8, "XY": 760, "DIAG": 4224},
         4: {"L": 14639440, "XY": 6697177424, "DIAG": 49932288000},
     }
-    mc_ratios = {5: (0.760, 0.045), 6: (0.776, 0.100)}
+    mc_ratios = {5: (0.760, 0.042), 6: (0.776, 0.099)}
     out = {
         "description": __doc__.strip(),
         "edgeworth_asymptotic_odd": str(sym_edg['odd'][1]),

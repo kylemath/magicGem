@@ -5,3 +5,5 @@
 {"n": 3, "mode": "SEMI", "count": 72, "seconds": 0.00, "threads": 16}
 {"n": 3, "mode": "ROWSL", "count": 8, "seconds": 0.00, "threads": 16}
 {"n": 3, "mode": "COLSL", "count": 8, "seconds": 0.00, "threads": 16}
+{"n": 3, "mode": "Z2", "count": 72, "seconds": 0.00, "threads": 16}
+{"n": 3, "mode": "M2", "count": 8, "seconds": 0.00, "threads": 16}

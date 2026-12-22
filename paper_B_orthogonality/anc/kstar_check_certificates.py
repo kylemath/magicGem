@@ -80,11 +80,12 @@ def check_witness_square(S, n, k_req):
 
 
 def verify_all(cert, wit_small, wit_14_40):
-    assert set(map(int, cert.keys())) == set(range(14, 41)), "certificate keys must cover 14..40"
+    assert set(cert.keys()) == {str(n) for n in range(14, 41)}, "certificate keys must be canonical '14'..'40'"
     certified_k = {}
     for key, c in sorted(cert.items(), key=lambda t: int(t[0])):
         assert type(c['k']) is int and isinstance(c['R2'], (int, str)) and type(c['R2']) is not bool
         n, k, B, N = int(key), c['k'], c['basis'], int(key) ** 2
+        assert 1 <= k <= n - 2
         assert isinstance(B, list) and len(B) == n - k - 1 and all(in_lattice(b, k, n) for b in B)
         R2, nrm = F(c['R2']), gs_norms(B)
         std = [[0] * i + [(-1) ** (k + 1 - j) * comb(k + 1, j) for j in range(k + 2)] + [0] * (n - k - 2 - i)
@@ -97,7 +98,7 @@ def verify_all(cert, wit_small, wit_14_40):
             assert not c['vectors']
         else:
             found = ball(B, R2)
-            assert len(found) == len(set(found)) and set(found) == {tuple(v['gamma']) for v in c['vectors']}
+            assert len(found) == len(set(found)) == len(c['vectors']) and set(found) == {tuple(v['gamma']) for v in c['vectors']}
         for v in c['vectors']:
             g, p, J, sgn = v['gamma'], v['p'], v['J'], v['sign']
             assert is_int_vec(g, n) and in_lattice(g, k, n) and any(g) and sum(x * x for x in g) <= R2
@@ -112,18 +113,18 @@ def verify_all(cert, wit_small, wit_14_40):
                  'min |b*|^2 > R^2' if min(nrm) > R2 else 'complete by enumeration', tail))
 
     small_sq = wit_small['witnesses_k_star_n_minus_1']['squares']
-    assert set(map(int, small_sq.keys())) == set(range(5, 14)), "small witnesses must cover 5..13"
+    assert set(small_sq.keys()) == {str(n) for n in range(5, 14)}, "small witnesses must be canonical '5'..'13'"
     for n in range(5, 14):
         gam = check_witness_square(small_sq[str(n)], n, n - 1)
         assert gam == [(-1) ** j * comb(n - 1, j) for j in range(n)]
 
-    assert set(map(int, wit_14_40.keys())) == set(range(14, 41)), "14..40 witnesses must cover 14..40"
+    assert set(wit_14_40.keys()) == {str(n) for n in range(14, 41)}, "14..40 witnesses must be canonical '14'..'40'"
     for n in range(14, 41):
         rec = wit_14_40[str(n)]
-        assert int(rec['n']) == n and int(rec['kstar']) == certified_k[n]
+        assert type(rec['n']) is int and rec['n'] == n and type(rec['kstar']) is int and rec['kstar'] == certified_k[n]
         gam = check_witness_square(rec['square'], n, certified_k[n])
         expected_g = rec['gamma'] if isinstance(rec['gamma'], list) else json.loads(rec['gamma'])
-        assert gam == expected_g
+        assert is_int_vec(expected_g, n) and gam == expected_g
 
     print('all upper-bound certificates (14 <= n <= 40) and lower-bound witnesses (5 <= n <= 40) verified')
 

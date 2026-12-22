@@ -8,7 +8,7 @@
   python3 lowmode_recount.py ROW4   members of L_4 with all four row sums 34, by the number of columns with
                                     sum 34 (the row "4" of Table 4), by direct enumeration (seconds)
 
-Modes L and XY: meet in the middle over the top two rows (cells 0..7) and bottom two rows (cells 8..15).  For each
+Modes L, XY, Z2, and M2: meet in the middle over the top two rows (cells 0..7) and bottom two rows (cells 8..15).  For each
 8-set V of values placed in the top half and each of the 8! placements of V and of its complement, the partial
 sums of U1 = sum j s_ij, U2 = sum i s_ij (and, in mode L, of the two diagonal sums) are packed into an integer key;
 matching keys are counted with multiplicities.  Row sums are separable across the split, so each half is tagged

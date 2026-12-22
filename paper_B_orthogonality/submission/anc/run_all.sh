@@ -9,7 +9,8 @@ python3 variance_proof.py > variance_proof.log      # symbolic proof of the vari
 python3 make_figures.py                              # figures -> ../figures/ (fig_kstar needs kstar_verify.json)
 # exact count of the class L_4 (Proposition 5.3; 16 threads, ~10 s)
 cc -O3 -march=native -o lowmode_enum lowmode_enum.c -lpthread
-./lowmode_enum 3 L - 16 ; ./lowmode_enum 4 L - 16
+./lowmode_enum 3 L - 16 ; ./lowmode_enum 3 Z2 - 16 ; ./lowmode_enum 3 M2 - 16
+./lowmode_enum 4 L - 16 ; ./lowmode_enum 4 Z2 - 16 ; ./lowmode_enum 4 M2 - 16
 python3 gaussian_estimate.py                         # Gaussian local-limit estimates
 python3 search_reduced.py                            # reduced-scale local-search experiment (~30 s)
 python3 kstar_enum_independent.py --certificate > kstar_enum_independent.log   # second enumeration + certificate (~1 min)
@@ -21,7 +22,7 @@ python3 kstar_beyond40.py > kstar_beyond40.log       # check the witnesses for 4
 #   python3 kstar_verify.py 100 > kstar_verify.log   # permutation threshold: witnesses, lattice enumeration (a few hours)
 #   cc -O3 -o anneal2 anneal2.c -lm; python3 kstar_beyond40.py search 41 42 43 44 45 46   # witness search beyond n = 40 (up to about an hour per n)
 #   python3 twin_squares.py                          # independent check of the squares with complementary rows
-#   python3 lowmode_recount.py ROW4; python3 lowmode_recount.py L; python3 lowmode_recount.py XY   # recount of L_4 (~6 min)
+#   python3 lowmode_recount.py ROW4; python3 lowmode_recount.py L; python3 lowmode_recount.py XY; python3 lowmode_recount.py Z2; python3 lowmode_recount.py M2   # recount of L_4, Z_1(4), Z_2(4), M_2(4) (~9 min)
 #   python3 table4_recount.py                        # recount of Table 4, cell (1,1) (~17 min)
 #   python3 algorithms.py                            # full local-search experiment (steepest descent / annealing)
 #   python3 mc.py                                    # 10^8-sample Monte Carlo of the random energies (hours)

@@ -69,7 +69,7 @@ For an arrangement $S$ with centred entries $z$,
 We call $\Efour$ the \emph{four-term energy}.
 \end{definition}
 
-The two energies sit at opposite ends of the axial moment filtration: $\Efull$ measures the squared projection onto the full $2n$-dimensional line space $W$ (equivalent to all $n-1$ axial moments together with both diagonals), whereas $\Efour$ retains the two diagonals and replaces the $2n-2$ independent row and column conditions by only the two degree-$1$ moment conditions (\Cref{prop:hierarchy}). Because $\Efour$ is $D_4$-invariant and has a fixed number of terms, it provides a natural low-degree test case for an asymptotic limit law (\Cref{cor:random_energy_clt}).
+The two energies sit at opposite ends of the diagonal-sliced filtration $\mathcal{M}_k(n)$: $\Efull$ is equivalent to $\|P_Wz\|^2$ (\Cref{rem:quant_balance}) and vanishes on the full $2n$-dimensional line space $W$ (equivalent to all $n-1$ axial moments together with both diagonals), whereas $\Efour$ retains the two diagonals and replaces the $2n-2$ independent row and column conditions by only the two degree-$1$ moment conditions (\Cref{prop:hierarchy}). Because $\Efour$ is $D_4$-invariant and has a fixed number of terms, it provides a natural low-degree test case for an asymptotic limit law (\Cref{cor:random_energy_clt}).
 By \Cref{lem:variances},
 \begin{equation}
 N^{2}\Efull(S)=\sum_{L}\delta_L(S)^{2}=\sum_i\rho_i^{2}+\sum_j\gamma_j^{2}+\delta_{\mathrm m}^{2}+\delta_{\mathrm a}^{2},
@@ -129,7 +129,7 @@ Hoeffding's combinatorial central limit theorem \cite[Thm.~4 and condition~(14),
 \lim_{N\to\infty}N\,\frac{\max_i(a_i-\bar a)^2\,\max_j(b_j-\bar b)^2}{\sum_i(a_i-\bar a)^2\,\sum_j(b_j-\bar b)^2}=0 .
 \label{eq:hoeffding_max}
 \end{equation}
-Motoo \cite{motoo1957} gives a Lindeberg-type condition and Bolthausen \cite{bolthausen1984} an $O(N^{-1/2}\max|a_i-\bar a|/\|a-\bar a\|_2)$ Berry--Esseen bound (yielding an $O(n^{-1/2})$ normal-approximation rate for a single line or diagonal sum and $O(n^{-1})$ for $\langle x,z\rangle$).
+Motoo \cite{motoo1957} gives a Lindeberg-type condition and Bolthausen \cite{bolthausen1984} a Berry--Esseen bound of order $O\bigl(\sqrt N\,(\max_i|a_i-\bar a|/\|a-\bar a\|_2)\,(\max_j|b_j-\bar b|/\|b-\bar b\|_2)\bigr)$, which for $b_v=v-\frac{N+1}2$ reduces to $O(\max_i|a_i-\bar a|/\|a-\bar a\|_2)$ (yielding an $O(n^{-1/2})$ normal-approximation rate for a single line or diagonal sum and $O(n^{-1})$ for $\langle x,z\rangle$).
 
 \subsection{Known counts}
 \label{sec:bg_polytopes}

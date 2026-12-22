@@ -16,12 +16,13 @@
    that ball.  LLL reduction (sympy, exact) followed by Fincke--Pohst enumeration with exact rational
    Gram--Schmidt.  Feasibility is monotone in k, so U(n) := 1 + (largest k with a feasible vector).
 3. Level n-3 for 18 <= n <= 400 (rank-2 lattices, explicit box), and the range n >= 27 in which the bound
-   floor(sqrt(2(n-1) log(n^4/4))) of Theorem 3.7(a) (Schur's bound, Lemma 3.9) gives k*(n) <= n-3.
+   floor(sqrt(2(n-1) log(n^4/4))) of Theorem 3.8(a) (Schur's bound, Lemma 3.10) gives k*(n) <= n-3.
 """
 import json, os, sys, time
 from fractions import Fraction as Fr
 from math import comb, isqrt, floor, ceil, log
-from sympy import Matrix
+from sympy import ZZ
+from sympy.polys.matrices import DomainMatrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -65,11 +66,40 @@ def basis(n, k):
     return B
 
 
+def _gso_norms(B):
+    Bs, nn = [], []
+    for row in B:
+        v = [Fr(x) for x in row]
+        for u, nu in zip(Bs, nn):
+            m = sum(a * b for a, b in zip(row, u)) / nu
+            v = [a - m * b for a, b in zip(v, u)]
+        Bs.append(v); nn.append(sum(a * a for a in v))
+    return nn
+
+
+def _prod_fr(xs):
+    p = Fr(1)
+    for x in xs:
+        p *= x
+    return p
+
+
 def has_feasible(n, k):
     """True iff Lambda_{n,k} has a nonzero vector satisfying F1-F2 (exact)."""
-    B = basis(n, k)
-    if len(B) > 1:
-        B = [list(map(int, r)) for r in Matrix(B).lll().tolist()]
+    B_in = basis(n, k)
+    if len(B_in) > 1:
+        r0 = len(B_in)
+        M = DomainMatrix([[ZZ(x) for x in row] for row in B_in], (r0, n), ZZ)
+        R, T = M.lll_transform()
+        B = [[int(x) for x in row] for row in R.to_Matrix().tolist()]
+        Tm = [[int(x) for x in row] for row in T.to_Matrix().tolist()]
+        for i in range(r0):
+            for j in range(n):
+                assert sum(Tm[i][t] * B_in[t][j] for t in range(r0)) == B[i][j]
+        det_out, det_in = _prod_fr(_gso_norms(B)), _prod_fr(_gso_norms(B_in))
+        assert det_out > 0 and det_out == det_in
+    else:
+        B = B_in
     r = len(B)
     dot = lambda u, v: sum(a * b for a, b in zip(u, v))
     Bs, nn, mu = [], [], [[Fr(0)] * r for _ in range(r)]
@@ -159,7 +189,7 @@ def main():
         if ok and first is None: first = n
         if not ok: first = None
     out['theorem_a_gives_n_minus_3_from'] = first
-    print('Theorem 3.7(a) gives k* <= n-3 for all n in [%d, 10^6]' % first)
+    print('Theorem 3.8(a) gives k* <= n-3 for all n in [%d, 10^6]' % first)
     # 2. upper bounds
     U = {}
     for n in range(14, NMAX + 1):
