@@ -5,9 +5,9 @@
                                          vectors in each ball (exact, a few seconds)
   python3 kstar_beyond40.py search 41 42 rerun the search for the given n (needs ./anneal2: cc -O3 -o anneal2 anneal2.c -lm)
 
-U(n) is the least k such that no nonzero vector of Lambda_{n,k} satisfies (10), as computed (not certified) by
+U(n) is the least k such that no nonzero vector of Lambda_{n,k} satisfies (4), as computed (not certified) by
 kstar_verify.py and kstar_upper_second/.  The search enumerates exactly the vectors of Lambda_{n,U(n)-1} in the ball
-||gamma||^2 <= n^5(n^2-1)/12 that satisfy (10) (kstar_upper_second/lattice.py), sorts them by sup-norm and tries to
+||gamma||^2 <= n^5(n^2-1)/12 that satisfy (4) (kstar_upper_second/lattice.py), sorts them by sup-norm and tries to
 realise them as column deviations with all row sums M(n): first realise.py (steepest descent over within-row swaps)
 and anneal2 from the square of Lemma B.1, then, if that fails, a two-stage annealing (T0 = 300 for 3e9 steps,
 then restarts from the final state at T0 = 3).  A success is a witness for k*(n) >= U(n), hence k*(n) = U(n)
@@ -23,7 +23,7 @@ U = {int(k): v for k, v in json.load(open(os.path.join(HERE, 'kstar_verify.json'
 
 
 def feasible_in_ball(n):
-    """all vectors of Lambda_{n,U(n)-1} (up to sign) in the ball ||gamma||^2 <= n^5(n^2-1)/12 that satisfy (10)"""
+    """all vectors of Lambda_{n,U(n)-1} (up to sign) in the ball ||gamma||^2 <= n^5(n^2-1)/12 that satisfy (4)"""
     from lattice import lll, basis, enumerate_short
     assert (n ** 5 * (n * n - 1)) % 12 == 0
     B = lll(basis(n, U[n] - 1)); R2 = n ** 5 * (n * n - 1) // 12; c = []
@@ -49,7 +49,7 @@ def check_archive():
         assert e['U'] == U[n]
         c = feasible_in_ball(n); assert len(c) == e['n_candidates']
         if len(c) == 1:
-            print(n, 'the ball holds a single feasible vector up to sign; its least slack in (10) is %d, at p = %d' % slack(c[0], n))
+            print(n, 'the ball holds a single feasible vector up to sign; its least slack in (4) is %d, at p = %d' % slack(c[0], n))
         if e['witness'] is None:
             print(n, 'U(n) = %d, %d feasible vectors in the ball, no witness found' % (e['U'], e['n_candidates'])); continue
         S = e['witness']['square']; N = n * n

@@ -322,7 +322,7 @@ def lower_bound_chain(n):
 
 
 def lower_bound_chain_analytic(n):
-    """Exact K >= 2 from eq. (11) using the analytical bound |F_j| > q m^2 / 96, else None.
+    """Exact K >= 2 from eq. (5) using the analytical bound |F_j| > q m^2 / 96, else None.
     Note: includes j = 2D-2 (q = D-1 < 2m, which satisfies Lemma 3.14) and extends to odd 25 <= n <= 33
     using D = H-5 for 25 <= n <= 31 and D = H-3 for n = 33."""
     if n % 4 == 0 and n >= 8:

@@ -110,7 +110,7 @@ if __name__ == '__main__':
     lb = {n: lower_bound_34(n) for n in range(5, 121)}
     first_even = min(n for n in lb if n % 2 == 0 and (lb[n] or 0) >= 2)
     first_odd = min(n for n in lb if n % 2 == 1 and (lb[n] or 0) >= 2)
-    print('|F_q| >= ceil(r_q/2)+1: (11) first gives K >= 2 at n = %d (even n) and n = %d (odd n)' % (first_even, first_odd))
+    print('|F_q| >= ceil(r_q/2)+1: (5) first gives K >= 2 at n = %d (even n) and n = %d (odd n)' % (first_even, first_odd))
     print('  K at n = 14, 100:', lower_bound_34(14), lower_bound_34(100), '; at n = 999, 1000, 1001:',
           lower_bound_34(999), lower_bound_34(1000), lower_bound_34(1001))
     json.dump({str(k): v for k, v in out.items()}, open(os.path.join(HERE, 'kstar_subset_sums.json'), 'w'), indent=0)

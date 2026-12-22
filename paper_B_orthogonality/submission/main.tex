@@ -116,12 +116,6 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
-\newcommand{\Cov}{\mathrm{Cov}}
-\newcommand{\Var}{\mathrm{Var}}
-\newcommand{\Efull}{E_{\mathrm{full}}}
-\newcommand{\Efour}{E_4}
-\newcommand{\E}{\mathbb{E}}
-\newcommand{\tr}{\operatorname{tr}}
 
 
 \title{\textbf{Polynomial Moments of Magic Squares\\ and the Permutation Threshold}}
@@ -138,82 +132,74 @@
 \maketitle
 
 \begin{abstract}
-Every semi-magic square of order $n$ automatically satisfies a full hierarchy of axial moment identities equating its power-weighted row and column sums to those of a balanced grid ($\sum_{i,j}s_{ij}j^m=\sum_{i,j}s_{ij}i^m=M(n)\sum_jj^m$ for all $m\ge1$, where $M(n)=n(n^2+1)/2$). Imposing these identities through degree $k$ defines two parallel nested filtrations on the permutation group $S_{n^2}$: the axial filtration $\mathcal{Z}_1(n)\supseteq\dots\supseteq\mathcal{Z}_{n-1}(n)$ collapsing to the semi-magic squares at the \emph{permutation threshold} $k^*(n)$, and its diagonal slice $\mathcal{M}_k(n)$ (with both main diagonals balanced) collapsing to the magic squares at $k_{\mathrm{mag}}^*(n)\le k^*(n)$. Whereas real matrices require all $n-1$ moments, the axial filtration $\mathcal{Z}_k(n)$ on permutation arrangements of $\{1,\dots,n^2\}$ collapses strictly earlier once $n\ge14$. In terms of column-sum deviations, the degree-$k$ conditions state that $\sum_j\gamma_jt^j$ is divisible by $(t-1)^{k+1}$, linking $k^*(n)$ to the Prouhet--Tarry--Escott problem. While Schur's bound on real zeros yields $k^*(n)\le\sqrt{2(n-1)\log(n^4/4)}$, we prove a universal realisability lower bound $k^*(n)\ge(\sqrt{12}-o(1))\sqrt n$ for all $n$ via interleaved horizontal swaps on complementary-row semi-magic squares and a pigeonhole argument on binomial moments, matching the unrestricted pigeonhole constant on the vanishing lattice. We also determine $k^*(n)$ by hand through $n=17$ ($n-1$ for $3\le n\le13$, $n-2$ for $14\le n\le17$, and $\le n-3$ for $n\ge18$) and via certified lattice enumeration in the column-feasibility permutohedron through $n=40$. At the base of the filtrations, we adapt the Mantel--Hubert variance formula to derive exact means, variances, and finite-$n$ kurtosis and sampling-without-replacement deficits for the first-moment-plus-diagonal energy, the full line-sum energy, and Loly's moment of inertia ($\Efour$, $\Efull$, and $I$), establish an exponential limit law for $\Efour$, obtain a fourth-cumulant Edgeworth correction $1-\frac{3}{10n}+O(n^{-2})$ for $|\mathcal{M}_1(n)|$, and compute the complete filtration ladders through $n=4$ ($k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$, whereas $k_{\mathrm{mag}}^*(4)=3=k^*(4)$ with $|\mathcal{M}_1(4)|=14{,}639{,}440$ and $|\mathcal{M}_2(4)|=92{,}832$).
+Every semi-magic square of order $n$ automatically satisfies a hierarchy of axial polynomial moment identities equating its power-weighted row and column sums to those of a balanced grid ($\sum_{i,j}s_{ij}j^m=\sum_{i,j}s_{ij}i^m=M(n)\sum_j j^m$ for all $m\ge1$, where $M(n)=n(n^2+1)/2$). Imposing these identities through degree $k$ defines two parallel nested filtrations on the symmetric group $S_{n^2}$: the axial filtration $\mathcal{Z}_1(n)\supseteq\dots\supseteq\mathcal{Z}_{n-1}(n)$ collapsing to the semi-magic squares at the \emph{permutation threshold} $k^*(n)$, and its diagonal-balanced slice $\mathcal{M}_k(n)$ collapsing to the magic squares at the \emph{magic permutation threshold} $k_{\mathrm{mag}}^*(n)\le k^*(n)$. Whereas real arrays require all $n-1$ moments by Vandermonde invertibility, the bounded distinct-entry permutation constraint forces the axial filtration to collapse strictly earlier once $n\ge14$.
+
+In terms of the column-sum deviations $\gamma_j$, the degree-$k$ conditions state that $\sum_j\gamma_jt^j$ is divisible by $(t-1)^{k+1}$, linking $k^*(n)$ to integer polynomials with a high-order zero at $1$ and the Prouhet--Tarry--Escott problem. While Schur's bound on real zeros yields $k^*(n)\le\lfloor\sqrt{2(n-1)\log(n^4/4)}\rfloor$, we prove a universal realisability lower bound $k^*(n)\ge(\sqrt{12}-o(1))\sqrt n$ for every order $n$ by constructing interleaved-dipole semi-magic squares with complementary row pairs across all residue classes and applying a pigeonhole argument to binomial moments, matching the unrestricted Dirichlet box-principle constant on the vanishing lattice. We also determine $k^*(n)$ by hand through $n=17$ ($n-1$ for $3\le n\le13$, $n-2$ for $14\le n\le17$, and $\le n-3$ for all $n\ge18$), certify exact values through $n=40$ via exact lattice enumeration in the column-feasibility permutohedron, and show that diagonal balance drops the threshold at order $3$ ($k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$) but not at order $4$ ($k_{\mathrm{mag}}^*(4)=3=k^*(4)$).
 
 \medskip
-\noindent\textbf{Keywords:} magic squares; Prouhet--Tarry--Escott problem; integer polynomials; permutation threshold; permutation statistics; combinatorial central limit theorem; quadratic assignment
+\noindent\textbf{Keywords:} magic squares; Prouhet--Tarry--Escott problem; integer polynomials; permutation threshold; permutohedron
 
-\noindent\textbf{MSC 2020:} 05B20 (primary); 05A05, 11C08, 60C05, 60F05
+\noindent\textbf{MSC 2020:} 05B20 (primary); 05A05, 11C08
 \end{abstract}
 
 
 \section{Introduction}
 \label{sec:introduction}
 
-Magic squares are among the oldest objects of recreational mathematics: the $3\times3$ Lo Shu appears in Chinese sources more than two millennia old, a $4\times4$ square is engraved in D\"urer's \emph{Melencolia~I} (1514), and constructions for every order have been known since the seventeenth century \cite{andrews1960magic,pickover2002zen}.
-The modern literature treats them through Ehrhart theory for non-negative integer matrices with prescribed line sums \cite{stanley1973magic,ehrhart1973magic,ahmed2003polyhedral} and inside-out polytopes enforcing pairwise distinct entries \cite{beck2006insideout,beck2010enumeration}, through spectral and matrix properties \cite{loly2009spectra,nordgren2012properties,nordgren2014spectra,cameron2013signatura}, and, in work of Loly and collaborators, through physical invariants such as the moment of inertia and the multipole moments \cite{loly2004invariance,rogers2004inertia,rogers2005multipole}.
+Magic squares are among the oldest objects of recreational mathematics, with constructions for every order known since the seventeenth century \cite{andrews1960magic,pickover2002zen}.
+The modern literature approaches them through Ehrhart theory for non-negative integer matrices with prescribed line sums \cite{stanley1973magic,ehrhart1973magic,ahmed2003polyhedral}, inside-out polytopes enforcing pairwise distinct entries \cite{beck2006insideout,beck2010enumeration}, linear-algebraic and spectral invariants \cite{ward1980vector,loly2009spectra,nordgren2012properties}, and multipole or inertia moments \cite{loly2004invariance,rogers2004inertia,rogers2005multipole}.
 
 \begin{definition}[Magic square]
 \label{def:magic_square}
 An \emph{arrangement} of order $n$ is a bijection $S=(s_{ij})$ from the cells of the $n\times n$ grid onto $\{1,\dots,n^2\}$.
-It is a \emph{magic square} if every row, every column and both main diagonals sum to the magic constant $M(n)=n(n^2+1)/2$, and \emph{semi-magic} if the rows and columns do.
+It is a \emph{magic square} if every row, every column and both main diagonals sum to the magic constant $M(n)=n(n^2+1)/2$, and \emph{semi-magic} if every row and every column do.
 \end{definition}
 
-We centre both the grid and the entries (\Cref{def:coords}), placing each cell at centred coordinates and shifting its entry to zero mean ($(x_j,y_i)=(j-\frac{n-1}2,\frac{n-1}2-i)$ and $z_{ij}=s_{ij}-\frac{n^2+1}2$).
-A \emph{test function} is a real function on the cells, paired with the centred arrangement through the normalised inner product ($\langle\varphi,z\rangle=n^{-2}\sum_{i,j}\varphi_{ij}z_{ij}$).
-Requiring a line to sum to the magic constant is equivalent to requiring the centred arrangement to be orthogonal to the centred indicator of that line. Consequently, an arrangement is magic if and only if it is orthogonal to a fixed $2n$-dimensional subspace of test functions ($W$), recovering the classical fact that real magic squares of order $n\ge3$ form a vector space of dimension $n^2-2n$ \cite{ward1980vector}, while the squared length of the line-deviation vector yields the energy functional studied in the Monte Carlo work of Pinn and Wieczerkowski ($\sum_L\delta_L^2$ \cite{pinn1998number}).
+Centring both the grid coordinates and the entries around zero (\Cref{def:coords}), $(x_j,y_i)=(j-\frac{n-1}2,\frac{n-1}2-i)$ and $z_{ij}=s_{ij}-\frac{n^2+1}2$, every semi-magic square automatically satisfies all axial polynomial moment identities $\sum_{i,j}z_{ij}x_j^m=\sum_{i,j}z_{ij}y_i^m=0$ for $m\ge1$.
+In the companion paper \cite{mathewson_gems}, the lifted points $(x_j,y_i,z_{ij})\in\R^3$ are studied geometrically through their convex hull (the \emph{Magic Gem} of $S$).
+Here we ask a complementary algebraic and combinatorial question: \emph{how many axial polynomial moments are needed to force exact row- and column-sum balance when the entries are constrained to be a permutation of $\{1,\dots,n^2\}$?}
 
-In the companion paper \cite{mathewson_gems}, the lifted cell coordinates and centred entries are viewed geometrically as a point set in $\R^3$ whose convex hull is the \emph{Magic Gem} of the square. Here we ask a complementary algebraic and probabilistic question: \emph{how closely do low-degree polynomial moments approximate the full line-sum conditions when the entries are constrained to be a permutation of $\{1,\dots,n^2\}$?} Imposing vanishing axial moments through degree $k$ defines two parallel nested filtrations on the permutation group $S_{n^2}$—an axial filtration collapsing to the semi-magic squares, and its diagonal-balanced slice $\mathcal{M}_k(n)=\mathcal{Z}_k(n)\cap\{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}$ collapsing to the magic squares:
+Imposing the vanishing of the first $k$ axial moments defines two parallel nested filtrations on the symmetric group $S_{n^2}$—an axial filtration $\mathcal{Z}_k(n)$ collapsing to the semi-magic squares, and its diagonal-balanced slice $\mathcal{M}_k(n)=\mathcal{Z}_k(n)\cap\{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}$ collapsing to the magic squares:
 \begin{align*}
 S_{n^2}\ &\supseteq\ \mathcal{Z}_1(n)\ \supseteq\ \mathcal{Z}_2(n)\ \supseteq\ \cdots\ \supseteq\ \mathcal{Z}_{k^*(n)}(n)\ =\ \{\text{semi-magic squares of order }n\},\\
 \{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}\ &\supseteq\ \mathcal{M}_1(n)\ \supseteq\ \mathcal{M}_2(n)\ \supseteq\ \cdots\ \supseteq\ \mathcal{M}_{k_{\mathrm{mag}}^*(n)}(n)\ =\ \{\text{magic squares of order }n\}.
 \end{align*}
-This paper investigates both ends of these filtrations: the extremal degree $k^*(n)$ (with $k_{\mathrm{mag}}^*(n)\le k^*(n)$) at which the moment conditions force exact line-sum balance (\Cref{sec:theory}), and the probabilistic and enumerative behaviour at the base $k=1$—where $L_n:=\mathcal{M}_1(n)$ is the zero set of the four-term energy $\Efour$—contrasted against full line-sum balance $\Efull$ and tracked across $k=1,2,3$ for small orders (Sections~\ref{sec:random_energy} and~\ref{sec:computations}).
+For real-valued arrays—or unbounded non-negative integer magic cones—Vandermonde invertibility forces the axial filtration to require all $n-1$ moments (\Cref{prop:hierarchy}).
+For permutation arrangements, by contrast, the bounded distinct-entry constraint causes $\mathcal{Z}_k(n)$ to collapse strictly before $n-1$ once $n\ge14$.
+We call the collapse degree $k^*(n)$ the \emph{permutation threshold}, and $k_{\mathrm{mag}}^*(n)\le k^*(n)$ the \emph{magic permutation threshold} (\Cref{def:kstar}).
 
-\paragraph{Top of the filtration: the permutation threshold.}
-Replacing the line indicators by coordinate powers up to degree $k$ yields the \emph{degree-$k$ conditions}, which state equivalently that the first $k$ moments of both the row-sum and column-sum deviation vectors vanish ($\sum_{i,j}z_{ij}x_j^m=\sum_{i,j}z_{ij}y_i^m=0$ for $1\le m\le k$; \Cref{lem:poly_form}).
-These identities hold for every semi-magic square, and for real-valued arrays—or unbounded non-negative integer cones—they force equal row and column sums if and only if all moments through degree $n-1$ vanish (by Vandermonde invertibility).
-For permutation arrangements, however, the bounded distinct-entry constraint causes the filtration to collapse strictly earlier.
-We define the \emph{permutation threshold} $k^*(n)$ as the least degree such that $\mathcal{Z}_k(n)$ consists solely of semi-magic squares (and $k_{\mathrm{mag}}^*(n)\le k^*(n)$ analogously for $\mathcal{M}_k(n)$), and call an arrangement in $\mathcal{Z}_{K-1}(n)$ that is not semi-magic a \emph{witness} for $k^*(n)\ge K$.
-In polynomial form, writing $\gamma_j$ for the $j$-th column-sum deviation, the degree-$k$ conditions state that the generating polynomial $\sum_j\gamma_jt^j$ is divisible by $(t-1)^{k+1}$, and similarly for the rows, so that the positive and negative parts of the deviations solve a Prouhet--Tarry--Escott system \cite{wright1959prouhet,borwein2002computational}.
-Our main result is the universal realisability lower bound in \Cref{thm:perm_threshold}(b), which pairs with Schur's upper bound in \Cref{thm:perm_threshold}(a) to give
+In terms of the column-sum deviation vector $\gamma=(\gamma_0,\dots,\gamma_{n-1})$, the degree-$k$ conditions state that the generating polynomial $P_\gamma(t)=\sum_j\gamma_jt^j$ is divisible by $(t-1)^{k+1}$, and similarly for the rows (\Cref{lem:poly_form}).
+Equivalently, $\gamma$ lies in the vanishing lattice $\Lambda_{n,k}=\{\gamma\in\Z^n:(t-1)^{k+1}\mid P_\gamma(t)\}$, so its positive and negative parts form a Prouhet--Tarry--Escott system \cite{wright1959prouhet,borwein2002computational}.
+Our main theorem (\Cref{thm:perm_threshold}) brackets $k^*(n)$ across all orders and determines it exactly through order $40$:
 \[
-(\sqrt{12}-o(1))\sqrt n\ \le\ k^*(n)\ \le\ \sqrt{2(n-1)\log(n^4/4)}\ \le\ 2\sqrt2\,\sqrt{n\log n}
+(\sqrt{12}-o(1))\sqrt n\ \le\ k^*(n)\ \le\ \Bigl\lfloor\sqrt{2(n-1)\log(n^4/4)}\Bigr\rfloor\ \le\ 2\sqrt2\,\sqrt{n\log n},
 \]
-for every order $n$ (\Cref{thm:perm_threshold}(a),(b)). Because $\sqrt{12}$ is already the constant yielded by the pigeonhole principle for arbitrary integer vectors in the vanishing lattice ($\Lambda_{n,k}$; \Cref{sec:kstar_upper}), requiring the deviations to arise from an arrangement costs nothing at this order.
-We also determine the exact threshold by hand for all small orders through $n=17$ ($k^*(n)=n-1$ for $3\le n\le13$, $k^*(n)=n-2$ for $14\le n\le17$, and $k^*(n)\le n-3$ for all $n\ge18$, with explicit witnesses printed in Appendix~\ref{sec:app_witnesses} for $n\le13$), and determine it with computer assistance through order $40$ ($18\le n\le40$; \Cref{tab:kstar}).
+with $k^*(n)=n-1$ for $3\le n\le13$, $k^*(n)=n-2$ for $14\le n\le17$, $k^*(n)\le n-3$ for all $n\ge18$ (all proved by hand), and certified exact values for $18\le n\le40$ (\Cref{tab:kstar}).
 
-The upper bound does not use permutation structure beyond the fact that the column deviations form a nonzero integer vector of bounded $\ell^1$ norm ($\|\gamma\|_1\le n^4/4$).
-For such vectors it is Schur's bound on real zeros \cite{schur1933,erdosturan1950}; the same order also follows from Mignotte's lower bound on the height of an integer polynomial with a high-order zero at $1$ \cite{mignotte1982,amoroso1995} and from Coppersmith--Rivlin-type bounds \cite{BEK1999,erdelyi2016}.
-This bound drops below the linear-algebra threshold $n-1$ starting at $n=24$ and improves on $n-3$ from $n=30$ onward.
-In the opposite direction, the pigeonhole principle (or Siegel's lemma \cite{bombieri1987low} applied directly to the binomial-moment matrix) unconditionally produces integer vectors vanishing at $1$ to order $(\sqrt{12}-o(1))\sqrt n$, while Amoroso's cyclotomic-vanishing construction \cite[Thm.~2]{amoroso1995} motivates the larger constant $\sqrt{24}$ when extrapolated below its auxiliary proof regime (\Cref{sec:kstar_upper}). Between $\sqrt n$ and $\sqrt{n\log n}$ lies the classical $\sqrt{\log n}$ gap between constructions and bounds for integer polynomials with a prescribed zero at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995,BEK1999}.
-The new ingredient in our lower bound is realisability: the integer vectors must arise as column-deviation vectors of arrangements whose row sums all equal the magic constant.
-We construct them by starting from semi-magic squares containing many pairs of complementary rows, where matched horizontal swaps realise prescribed column deviations, and combining these perturbations with the pigeonhole principle.
-Whether the permutation threshold grows like $\sqrt n$ or like $\sqrt{n\log n}$ remains open, and our computed values through order $100$ (exact and certified for $n\le40$, uncertified upper bounds beyond) do not settle the question (\Cref{fig:kstar}).
-Geometrically, the majorisation constraints satisfied by column deviations define a permutohedron $\Pi(v)\subset\R^n$; writing $U(n)$ for the least degree at which the lattice-polytope intersection $\Lambda_{n,k}\cap\Pi(v)$ contains no nonzero vector, we have $k^*(n)\le U(n)$ in general, equality holds through order $40$, witnesses establish $k^*(n)\ge U(n)$ unconditionally through order $46$ (against uncertified values of $U(n)$), and we conjecture that $k^*(n)=U(n)$ for every order (\Cref{conj:lattice}).
+The upper bound is Schur's bound on real zeros \cite{schur1933,erdosturan1950} applied to the symmetrised polynomial $Q(t^2)$, using only the $\ell^1$ bound $\|\gamma\|_1\le n^4/4$ (\Cref{lem:col_feasible}); the same asymptotic order $\sqrt{n\log n}$ also follows from Mignotte's height bound \cite{mignotte1982,amoroso1995} and Coppersmith--Rivlin-type inequalities \cite{BEK1999,erdelyi2016}.
+In the opposite direction, Dirichlet's box principle (or Siegel's lemma \cite{bombieri1987low}) unconditionally produces nonzero integer vectors in $\Lambda_{n,k}$ of permutation scale vanishing at $1$ to order $(\sqrt{12}-o(1))\sqrt n$, leaving the classical $\sqrt{\log n}$ gap between constructions and upper bounds for integer polynomials with a high-order zero at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995,BEK1999}.
+The essential new ingredient of our lower bound is \emph{permutation realisability}: the deviation vector $\gamma$ must arise from an actual bijection onto $\{1,\dots,n^2\}$ whose row sums all equal $M(n)$.
+We achieve this for every order $n$—matching the unrestricted lattice constant $\sqrt{12}$ with no loss—by constructing semi-magic squares with $n/2-O(1)$ pairs of complementary rows whose adjacent-column swap differences form shifted arithmetic progressions of step $8$, and applying a pigeonhole collision on binomial moments to interleaved horizontal swaps (\Cref{sec:kstar_lower}, Appendix~\ref{sec:app_twin}).
 
-\paragraph{Bottom of the filtrations: random arrangements and small-order ladders.}
-Whereas \Cref{sec:theory} determines how far up $\mathcal{Z}_k(n)$ one must climb to force semi-magicness, Sections~\ref{sec:random_energy} and~\ref{sec:computations} examine the base of the diagonal-sliced filtration $\mathcal{M}_1(n)=L_n=\{\Efour=0\}$ across the entire permutation group ($S_{n^2}$).
-For a uniformly random arrangement, each inner product with a test function is a linear permutation statistic. Comparing the full line-sum energy—which measures the squared projection onto the entire $2n$-dimensional line space $W$ (zero set $\mathcal{M}_{n-1}(n)$)—against the four-term energy—which projects onto the $4$-dimensional subspace spanned by the two first-degree axial moments and the two main diagonals (zero set $\mathcal{M}_1(n)$; \Cref{def:energies})—places both endpoints into the framework of quadratic assignment statistics.
-Specialising the permutation variance formula of Mantel \cite{mantel1967} and Hubert \cite{hubert1987assignment} to symmetric matrices $A$ with zero row sums via M\"obius inversion on the partition lattice (\Cref{prop:var_identity}), we express the variance of each quadratic form $z^{\mathsf T}Az$ in terms of three matrix trace invariants and obtain exact closed-form means and variances for both energies at every order (\Cref{thm:var_closed}).
-Comparing these exact variances to a Gaussian $\chi^2$-mixture approximation separates two finite-$n$ effects—the platykurtosis of the discrete uniform entries and negative correlations from sampling without replacement—whose relative deficit scales with effective rank as $O(1/n)$ for $\Efull$ versus $O(1/n^2)$ for $\Efour$ (\Cref{rem:gauss_mixture}).
-Hoeffding's combinatorial central limit theorem then shows that the normalised four-term energy converges in distribution to a standard exponential law ($\Efour/\E[\Efour]\xrightarrow{d}\mathrm{Exp}(1)$ as $n\to\infty$; \Cref{cor:random_energy_clt}), dominated by the two first-moment terms, while Loly's moment-of-inertia constant for semi-magic squares \cite{loly2004invariance} emerges simply as the null expectation $\E[I(S)]=n^2(n^4-1)/12$ (\Cref{cor:loly_null}).
-
-Finally, in \Cref{sec:computations} we trace the complete filtration ladders $\mathcal{Z}_k(n)$ and $\mathcal{M}_k(n)$ across $k$ for $n=3$ and $n=4$. At order $3$, axial moments alone require degree $2$ ($|\mathcal{Z}_1(3)|=760$ versus $|\mathcal{Z}_2(3)|=72$ semi-magic squares, so $k^*(3)=2$), yet a short elementary proof shows that adjoining the two main diagonals collapses the degree-$1$ slice directly to the $8$ magic squares ($|\mathcal{M}_1(3)|=|L_3|=8$, so $k_{\mathrm{mag}}^*(3)=1<k^*(3)$; \Cref{prop:n3_lowmode}). At order $4$, by contrast, meet-in-the-middle enumeration reveals the full three-step collapse on both tracks ($|\mathcal{Z}_1(4)|=6{,}697{,}177{,}424 > |\mathcal{Z}_2(4)|=11{,}088{,}656 > |\mathcal{Z}_3(4)|=549{,}504$ and $|\mathcal{M}_1(4)|=|L_4|=14{,}639{,}440 > |\mathcal{M}_2(4)|=92{,}832 > |\mathcal{M}_3(4)|=7{,}040$, so $k_{\mathrm{mag}}^*(4)=3=k^*(4)$; \Cref{prop:L4}), while applying \Cref{prop:var_identity} to the whitened Mahalanobis quadratic form yields a fourth-cumulant Edgeworth correction $1-\frac{3}{10n}+O(n^{-2})$ that explains the finite-$n$ ratios of $|L_n|$ to the Gaussian local-limit density across $3\le n\le6$.
+Geometrically, the majorisation inequalities satisfied by column deviations define a permutohedron $\Pi(v)\subset\R^n$ (\Cref{lem:col_feasible}).
+Writing $U(n)$ for the least degree at which $(\Lambda_{n,k}\cap\Pi(v))\setminus\{0\}=\emptyset$, we have $k^*(n)\le U(n)$ for every $n$; exact lattice enumeration backed by sub-second arithmetic certificates verifies $k^*(n)=U(n)$ for all $3\le n\le40$, explicit witnesses verify $k^*(n)\ge U(n)$ unconditionally through $n=46$ (against uncertified $U(n)$), and we conjecture that $k^*(n)=U(n)$ for every order (\Cref{conj:lattice}).
+Finally, comparing the two filtrations at small orders shows that adjoining the two main diagonals drops the threshold at $n=3$ ($k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$) by an elementary parity-and-squares argument, whereas an explicit diagonal-balanced witness restores equality already at $n=4$ ($k_{\mathrm{mag}}^*(4)=3=k^*(4)$; \Cref{sec:magic_slice}).
 
 \paragraph{Organisation.}
-\Cref{sec:background} sets up the centred coordinates, the orthogonal decomposition onto the line space, the single-transposition energy increment, and the classical permutation-statistic tools (summarised in \Cref{tab:notation}).
-\Cref{sec:theory} develops the polynomial moment hierarchy and proves \Cref{thm:perm_threshold} on the permutation threshold (with the complementary-row square constructions in Appendix~\ref{sec:app_twin} and explicit witnesses in Appendix~\ref{sec:app_witnesses}).
-\Cref{sec:random_energy} establishes the exact mean, variance, and limit law for the random energies and moment of inertia (with explicit trace evaluations in Appendix~\ref{sec:app_variance}), \Cref{sec:computations} analyses the small-order filtration ladders and the local-limit / Edgeworth asymptotics of $|L_n|$, and \Cref{sec:discussion} collects open questions. All computational verifications and exact certificates are documented in Appendix~\ref{sec:appendix}.
+\Cref{sec:background} introduces centred coordinates, line deviations, and the polynomial form of the axial moment hierarchy (including Loly's moment-of-inertia invariant).
+\Cref{sec:theory} defines the filtrations $\mathcal{Z}_k(n)$ and $\mathcal{M}_k(n)$ and proves \Cref{thm:perm_threshold} (upper bound in \Cref{sec:kstar_upper}, interleaved-dipole lower bound in \Cref{sec:kstar_lower}, exact values and the permutohedron conjecture in \Cref{sec:kstar_exact}, and the small-order diagonal slice in \Cref{sec:magic_slice}).
+\Cref{sec:discussion} collects open questions.
+Appendix~\ref{sec:appendix} documents the exact rational lattice certification and verification scripts in \texttt{anc/}, and Appendix~\ref{sec:app_twin} gives the explicit interleaved-dipole constructions for $n\equiv2\pmod4$ and odd $n\ge35$.
 
 
-\section{Notation and tools}
+\section{Centred coordinates and axial polynomial moments}
 \label{sec:background}
 
-\subsection{Centred coordinates}
+\subsection{Centred coordinates and line deviations}
 \label{sec:bg_coords}
 
-Throughout, $n\ge3$ and $N=n^2$.  Cells are pairs $c=(i,j)$ with $0\le i,j\le n-1$ ($i$ the row from the top, $j$ the column from the left); ordering the grid row-major ($c\leftrightarrow ni+j+1$) identifies the set of all arrangements of order $n$ with the symmetric group $S_{n^2}$.
+Throughout, $n\ge3$ and $N=n^2$.
+Cells of the $n\times n$ grid are pairs $c=(i,j)$ with $0\le i,j\le n-1$ ($i$ the row from the top, $j$ the column from the left); ordering the grid row-major identifies the set of all arrangements of order $n$ with the symmetric group $S_{n^2}$.
 
 \begin{definition}[Centred coordinates]
 \label{def:coords}
@@ -225,174 +211,22 @@ x_{ij}=x_j=j-\frac{n-1}{2},\qquad y_{ij}=y_i=\frac{n-1}{2}-i,\qquad z_{ij}=s_{ij
 We call $z=z(S)$ the \emph{centred entries} of $S$, and regard $x$, $y$ and $z$ as functions on the cells.
 \end{definition}
 
-The function $z$ is the vertical coordinate of the lifted points $(x_c,y_c,z_c)$ studied in the companion paper \cite{mathewson_gems}.
-A \emph{line} is one of the $n$ rows $R_i$, the $n$ columns $C_j$, the main diagonal $D_{\mathrm m}=\{i=j\}$ or the anti-diagonal $D_{\mathrm a}=\{i+j=n-1\}$, and $\mathbf 1_L$ denotes the indicator of a line $L$.
-Each line has $n$ cells, and since $M(n)=n\cdot\frac{N+1}2$ the \emph{deviation} of a line is
+A \emph{line} is one of the $n$ rows $R_i$, the $n$ columns $C_j$, the main diagonal $D_{\mathrm m}=\{i=j\}$, or the anti-diagonal $D_{\mathrm a}=\{i+j=n-1\}$, and $\mathbf 1_L$ denotes the indicator of a line $L$.
+Because each line has $n$ cells and $M(n)=n\cdot\frac{N+1}2$, the \emph{deviation} of a line is
 \begin{equation}
-\delta_L(S)=\sum_{c\in L}s_c-M(n)=\sum_{c\in L}z_c .
+\delta_L(S)=\sum_{c\in L}s_c-M(n)=\sum_{c\in L}z_c.
 \label{eq:line_dev}
 \end{equation}
-We write $\rho_i$, $\gamma_j$, $\delta_{\mathrm m}$, $\delta_{\mathrm a}$ for the deviations of row $i$, column $j$ and the two diagonals; $\sum_i\rho_i=\sum_j\gamma_j=0$.
-On the space $\mathcal F=\R^{\text{cells}}$ we use $\langle f,g\rangle=\frac1N\sum_cf_cg_c$ and $\|f\|=\langle f,f\rangle^{1/2}$; $\bar f=\langle f,\mathbf 1\rangle$ is the mean of $f$ and $\tilde f=f-\bar f\mathbf 1$ its centred version.
+We write $\rho_i$, $\gamma_j$, $\delta_{\mathrm m}$, $\delta_{\mathrm a}$ for the deviations of row $i$, column $j$, and the two main diagonals; since $\sum_c z_c=0$, we always have $\sum_i\rho_i=\sum_j\gamma_j=0$.
+On the space $\mathcal F=\R^{\text{cells}}$ of real functions on the grid, we equip $\mathcal F$ with the normalised inner product $\langle f,g\rangle=\frac1N\sum_cf_cg_c$ and call $f\in\mathcal F$ \emph{centred} if $\langle f,\mathbf 1\rangle=0$.
 For vectors in $\R^n$, such as $\rho$ and $\gamma$, $\|\cdot\|_1$ and $\|\cdot\|_2$ denote the usual $\ell^1$ and Euclidean norms.
+For every arrangement, $x$, $y$, and $z$ are centred, with $\langle x,x\rangle=\langle y,y\rangle=(n^2-1)/12$, $\langle z,z\rangle=(N^2-1)/12$, $\langle x,y\rangle=0$, and $\langle\mathbf 1_L,z\rangle=\delta_L/N$ for every line $L$.
 
-\begin{lemma}
-\label{lem:variances}
-For every arrangement, $\bar x=\bar y=\bar z=0$, $\|x\|^2=\|y\|^2=\frac{n^2-1}{12}$, $\|z\|^2=\frac{N^2-1}{12}$, $\langle x,y\rangle=0$, and $\langle\mathbf 1_L,z\rangle=\delta_L/N$ for every line $L$.
-\end{lemma}
-
-\begin{proof}
-$x$, $y$ and $z$ take $n$, $n$ and $N$ equally spaced values centred at $0$, each equally often; $\langle x,y\rangle=\frac1N\sum_jx_j\sum_iy_i=0$; the last claim is \eqref{eq:line_dev}.
-\end{proof}
-
-\subsection{The line space and the energies}
-\label{sec:theory_projection}
-
-Let $\tilde{\mathbf 1}_L=\mathbf 1_L-\frac1n\mathbf 1$ be the centred indicator of a line and
-$W_R=\operatorname{span}\{\tilde{\mathbf 1}_{R_i}\}$, $W_C=\operatorname{span}\{\tilde{\mathbf 1}_{C_j}\}$, $W_D=\operatorname{span}\{\tilde{\mathbf 1}_{D_{\mathrm m}},\tilde{\mathbf 1}_{D_{\mathrm a}}\}$, $W=W_R+W_C+W_D\subset\mathbf 1^\perp$.
-$P_W$ denotes the orthogonal projection onto $W$.
-
-\begin{lemma}[The line space]
-\label{lem:W_structure}
-Let $n\ge3$.  For lines $L,L'$, $N\langle\tilde{\mathbf 1}_L,\tilde{\mathbf 1}_{L'}\rangle=|L\cap L'|-1$.  Consequently:
-\begin{enumerate}
-\item $W_R$ consists of the zero-mean functions of the row index and $W_C$ of the zero-mean functions of the column index; both have dimension $n-1$, and the orthogonal projection of $z$ onto them is $(i,j)\mapsto\rho_i/n$, resp.\ $\gamma_j/n$.
-\item $W_R$, $W_C$, $W_D$ are mutually orthogonal, and the Gram matrix of $(\tilde{\mathbf 1}_{D_{\mathrm m}},\tilde{\mathbf 1}_{D_{\mathrm a}})$ is $\Gamma_D/N$ with $\Gamma_D=\bigl(\begin{smallmatrix}n-1&\epsilon_n\\ \epsilon_n&n-1\end{smallmatrix}\bigr)$, $\epsilon_n=0$ for odd and $-1$ for even $n$; its eigenvalues are $n-1,n-1$ (odd $n$) and $n-2,n$ (even $n$).
-\item $W=W_R\oplus W_C\oplus W_D$ has dimension $2n$, and $z\perp W$ if and only if $S$ is magic.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-Each line has $n$ of the $N$ cells, which gives the inner products: a row meets every column and each diagonal in one cell, two distinct rows (or columns) are disjoint, and the diagonals meet in the centre cell if and only if $n$ is odd (so $|D_{\mathrm m}\cap D_{\mathrm a}|-1$ is $0$ or $-1$).  The projection onto the functions of the row index replaces $z$ by its row means $\rho_i/n$.  Finally $\langle\tilde{\mathbf 1}_L,z\rangle=\delta_L/N$ by \Cref{lem:variances}.
-\end{proof}
-
-Part~3 is equivalent to the classical fact that real magic squares of order $n\ge3$ with a prescribed magic sum (such as $0$ in $\mathbf 1^\perp$) form a subspace of dimension $N-2n$ (or $N-2n+1$ when the common line sum is allowed to vary freely, as in Ward \cite{ward1980vector}). By contrast, the two first-degree moment conditions $\langle x,z\rangle=\langle y,z\rangle=0$ leave an $(N-3)$-dimensional subspace in $\mathbf 1^\perp$.
-
-\begin{definition}[Energies]
-\label{def:energies}
-For an arrangement $S$ with centred entries $z$,
-\begin{align}
-\Efull(S)&=\sum_{L}\langle\mathbf 1_L,z\rangle^{2}\qquad\text{(all $2n+2$ lines)},\label{eq:Efull}\\
-\Efour(S)&=\langle x,z\rangle^{2}+\langle y,z\rangle^{2}+\langle\mathbf 1_{D_{\mathrm m}},z\rangle^{2}+\langle\mathbf 1_{D_{\mathrm a}},z\rangle^{2}.\label{eq:Elow}
-\end{align}
-We call $\Efour$ the \emph{four-term energy}.
-\end{definition}
-
-The two energies sit at opposite ends of the diagonal-sliced filtration $\mathcal{M}_k(n)$: $\Efull$ is equivalent to $\|P_Wz\|^2$ (\Cref{rem:quant_balance}) and vanishes on the full $2n$-dimensional line space $W$ (equivalent to all $n-1$ axial moments together with both diagonals), whereas $\Efour$ retains the two diagonals and replaces the $2n-2$ independent row and column conditions by only the two degree-$1$ moment conditions (\Cref{prop:hierarchy}). Because $\Efour$ is $D_4$-invariant and has a fixed number of terms, it provides a natural low-degree test case for an asymptotic limit law (\Cref{cor:random_energy_clt}).
-By \Cref{lem:variances},
-\begin{equation}
-N^{2}\Efull(S)=\sum_{L}\delta_L(S)^{2}=\sum_i\rho_i^{2}+\sum_j\gamma_j^{2}+\delta_{\mathrm m}^{2}+\delta_{\mathrm a}^{2},
-\label{eq:Efull_devs}
-\end{equation}
-the sum of the squared deviations of all $2n+2$ lines, a non-negative integer.
-This is the energy of the Monte Carlo study of Pinn and Wieczerkowski \cite{pinn1998number}, who use $\sum_L\delta_L^2=N^2\Efull$; we follow them in calling $\Efull$ and $\Efour$ energies.
-$\Efull(S)=0$ if and only if $S$ is magic, and $\Efull$ depends on $z$ only through its projection onto $W$ (\Cref{fig:decomposition}).
-Both energies are invariant under the dihedral group $D_4$ of the square, which permutes the lines and maps $\{\pm x,\pm y\}$ to itself.
-All $n$ rows and $n$ columns are kept in \eqref{eq:Efull}: the last row and column are redundant for the zero set, but omitting them would destroy the $D_4$-invariance.
-Exchanging the entries of two distinct cells $a\ne b$ ($S\mapsto S^{ab}$, $d=s_b-s_a$) changes \eqref{eq:Efull_devs} by $N^2(\Efull(S^{ab})-\Efull(S))=d^2\lambda(a,b)+2d(u_S(a)-u_S(b))$ \cite{pinn1998number} (since each line through $a$ alone changes by $+d$ and through $b$ alone by $-d$), where $u_S(c)=\sum_{L\ni c}\delta_L(S)$ and $\lambda(a,b)\in\{2,\dots,6\}$ counts the lines containing exactly one of $a,b$; in particular, for a magic square $N^2\Efull(S^{ab})=d^2\lambda(a,b)\ge2$, so no two magic squares differ by a single transposition.
-
-\begin{remark}[The four conditions]
-\label{rem:four_term_insufficient}
-$\Efour=0$ consists of four linear conditions on $z$, and ``magic'' of $2n$ independent ones; for every $n\ge3$ the four conditions are therefore strictly weaker than the magic conditions on real-valued $z$.
-For permutations the two coincide when $n=3$ (\Cref{prop:n3_lowmode}) but not when $n=4$: the arrangement
-\[
-S=\begin{pmatrix}9&4&12&3\\16&1&14&7\\10&15&11&8\\2&5&6&13\end{pmatrix}
-\]
-has both diagonal sums $34$, row sums $(28,38,44,26)$ and column sums $(37,25,43,31)$, so $\gamma=(3,-9,9,-3)$ and $\rho=(-6,4,10,-8)$, and $\langle x,z\rangle=\langle y,z\rangle=0$; so $\Efour(S)=0$ while $N^2\Efull(S)=396$.
-Both orders are treated in \Cref{sec:lowmode_n4}.
-\end{remark}
-
-\begin{remark}[Linear functionals and $\Efull$]
-\label{rem:quant_balance}
-By \Cref{lem:W_structure}, with $\delta=(\delta_{\mathrm m},\delta_{\mathrm a})$,
-\[
-\|P_Wz\|^2=\frac{n\bigl(\|\rho\|_2^2+\|\gamma\|_2^2\bigr)}{N^2}+\frac1N\,\delta^{\mathsf T}\Gamma_D^{-1}\delta ,
-\]
-and since the eigenvalues of $\Gamma_D$ are $n-1,n-1$ for odd $n$ and $n-2,n$ for even $n$, comparison with \eqref{eq:Efull_devs} gives $n\Efull\le\|P_Wz\|^2\le\lambda_n\Efull$, with $\lambda_n=n^2/(n-1)$ for odd $n$ and $\lambda_n=n^2/(n-2)$ for even $n$.
-Hence $|\sum_cz_c\varphi_c|=N|\langle\varphi,P_Wz\rangle|\le N\|\varphi\|\sqrt{\lambda_n\Efull}$ for every $\varphi\in W$; for instance $x,y\in W_C\oplus W_R$, so the centre of mass $\sum_cz_c(x_c,y_c)$ is controlled by $\Efull$.
-\end{remark}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{fig_decomposition.pdf}
-\caption{The line space for $n=4$. $W$ is the $2n$-dimensional span of the centred line indicators, and $W^{\perp}\cap\mathbf 1^{\perp}$ (dimension $N-1-2n$) is its orthogonal complement among the zero-mean functions. (a)~The arrangement of \Cref{rem:four_term_insufficient}, shaded by $z$, with its row and column deviations (both diagonal deviations are $0$). (b)~Schematic of the orthogonal splitting $z=P_Wz+(z-P_Wz)$; the arrangement is magic if and only if $P_Wz=0$. (c)~The squared norms $\|P_{W_R}z\|^2,\|P_{W_C}z\|^2,\|P_{W_D}z\|^2$ and that of the complement, for the arrangement of (a) ($3.38+2.81+0+15.06$) and for D\"urer's magic square (all of $\|z\|^2=21.25$ lies in the complement).}
-\label{fig:decomposition}
-\end{figure}
-
-\subsection{Permutation statistics}
-\label{sec:bg_perm}
-
-Let $\pi$ be a uniformly random permutation of $\{1,\dots,N\}$ and $a,a',b\in\R^N$.
-For the linear permutation statistics $\Phi_a=\sum_ia_ib_{\pi(i)}$ one has $\E\Phi_a=N\bar a\bar b$ (here $\bar a=\frac1N\sum_ia_i$) and, by the theorem of Wald and Wolfowitz \cite{waldwolfowitz1944,noether1949} (polarised),
-\begin{equation}
-\Cov(\Phi_a,\Phi_{a'})=\frac{1}{N-1}\sum_i(a_i-\bar a)(a'_i-\bar a')\sum_j(b_j-\bar b)^2 .
-\label{eq:ww_identity}
-\end{equation}
-For a uniformly random arrangement, $z_c=b_{\pi(c)}$ with $b$ the centred values $b_v=v-\frac{N+1}2$, $1\le v\le N$; we put
-\begin{equation}
-\sigma_n^2=\frac{\|z\|^2}{N-1}=\frac{N+1}{12}=\frac{n^2+1}{12}.
-\label{eq:sigma}
-\end{equation}
-Hoeffding's combinatorial central limit theorem \cite[Thm.~4 and condition~(14), p.~560]{hoeffding1951} states that for real vectors $a=a^{(N)}$, $b=b^{(N)}$ the statistic $\sum_ia_ib_{\pi(i)}$ is asymptotically normal, i.e.\ $\bigl(\sum_ia_ib_{\pi(i)}-\E\bigr)/\sqrt{\Var}$ converges in distribution to $\mathcal N(0,1)$, if
-\begin{equation}
-\lim_{N\to\infty}N\,\frac{\max_i(a_i-\bar a)^2\,\max_j(b_j-\bar b)^2}{\sum_i(a_i-\bar a)^2\,\sum_j(b_j-\bar b)^2}=0 .
-\label{eq:hoeffding_max}
-\end{equation}
-Motoo \cite{motoo1957} gives a Lindeberg-type condition and Bolthausen \cite{bolthausen1984} a Berry--Esseen bound of order $O\bigl(\sqrt N\,(\max_i|a_i-\bar a|/\|a-\bar a\|_2)\,(\max_j|b_j-\bar b|/\|b-\bar b\|_2)\bigr)$, which for $b_v=v-\frac{N+1}2$ reduces to $O(\max_i|a_i-\bar a|/\|a-\bar a\|_2)$ (yielding an $O(n^{-1/2})$ normal-approximation rate for a single line or diagonal sum and $O(n^{-1})$ for $\langle x,z\rangle$).
-
-\subsection{Known counts}
-\label{sec:bg_polytopes}
-
-There are $8$ magic squares of order $3$, all images of the Lo Shu under $D_4$; $7{,}040$ of order $4$, forming the $880$ $D_4$-orbits listed by Fr\'enicle de Bessy \cite{frenicle1693} (for which Beck and van Herick \cite{beck2010enumeration} computed the full inside-out Ehrhart quasipolynomial counting distinct-entry $4\times4$ magic squares by magic sum); and $275{,}305{,}224$ $D_4$-orbits of order $5$, i.e.\ $2{,}202{,}441{,}792$ squares, counted by Schroeppel in 1973 and reported by Gardner \cite{gardner1976}.
-For $n\ge6$ only statistical estimates are known \cite{pinn1998number,trump2012enumeration}.
-
-\subsection{Notation}
-\label{sec:notation}
-
-\Cref{tab:notation} lists the main symbols and where they are defined.
-
-\begin{table}[htbp]
-\centering\small
-\renewcommand{\arraystretch}{1.12}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.68\textwidth}@{}}
-\toprule
-symbol & meaning (where defined)\\
-\midrule
-$n$, $N=n^2$, $M(n)$ & order, number of cells, magic constant $n(N+1)/2$ (\Cref{def:magic_square})\\
-$c=(i,j)$, $s_c$ & cell in row $i$ and column $j$ ($0\le i,j<n$); entry of the arrangement $S$\\
-$x$, $y$, $z$ & centred column and row coordinates, centred entries (\Cref{def:coords})\\
-$\langle f,g\rangle$, $\|f\|$, $\bar f$, $\tilde f$ & $N^{-1}\sum_cf_cg_c$, its norm, the mean and the centred version of $f$ (\Cref{sec:bg_coords})\\
-$\delta_L$, $\rho$, $\gamma$, $\delta$ & deviation of the line $L$; row and column deviation vectors; $(\delta_{\mathrm m},\delta_{\mathrm a})$ \eqref{eq:line_dev}\\
-$W$; $W_R$, $W_C$, $W_D$; $P_W$ & span of the centred line indicators; its row, column and diagonal parts; orthogonal projection onto $W$ (\Cref{lem:W_structure})\\
-$\Gamma_D$, $\epsilon_n$ & $N$ times the Gram matrix of the centred diagonal indicators; $\epsilon_n=0$ ($n$ odd), $-1$ ($n$ even) (\Cref{lem:W_structure})\\
-$\Efull$, $\Efour$ & line-sum energy and four-term energy (\Cref{def:energies})\\
-$\sigma_n^2$ & $(n^2+1)/12$ \eqref{eq:sigma}\\
-\midrule
-$P_\gamma(t)$ & $\sum_j\gamma_jt^j$ (\Cref{sec:theory_hierarchy})\\
-$\mathcal{Z}_k(n)$, $\mathcal{M}_k(n)$ & degree-$k$ axial class; diagonal slice $\mathcal{Z}_k(n)\cap\{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}$ (\Cref{sec:kstar})\\
-$\Lambda_{n,k}$, $\Pi(v)$ & $\{\gamma\in\Z^n:(t-1)^{k+1}\mid P_\gamma\}$; column-feasibility permutohedron (\Cref{sec:kstar}, \Cref{lem:col_feasible})\\
-$k^*(n)$, $k_{\mathrm{mag}}^*(n)$ & permutation threshold for $\mathcal{Z}_k(n)$ and magic threshold for $\mathcal{M}_k(n)$ (\Cref{def:kstar})\\
-$U(n)$ & least $k$ with $(\Lambda_{n,k}\cap\Pi(v))\setminus\{0\}=\emptyset$ (\Cref{sec:kstar_exact})\\
-\midrule
-$T_\varphi$, $\tau_\ell$ & $\langle\varphi,z\rangle$ for a random arrangement; standard deviation of $T_\ell=T_{\varphi_\ell}$ (\Cref{sec:random_energy})\\
-$\Gamma$, $C_n$ & Gram matrix of the centred test functions of an energy; correlation matrix of the four statistics of $\Efour$ (\Cref{prop:random_energy_moments}, \Cref{cor:random_energy_clt})\\
-$A$, $h_c$ & matrix of an energy as a quadratic form in $z$; $h_c=A_{cc}$ (\Cref{sec:random_var}, Appendix~\ref{sec:app_variance})\\
-$L_n$, $U_1,\dots,U_4$, $\Sigma_U$ & arrangements with $\Efour=0$; the four additive statistics defining $L_n$; their covariance matrix (\Cref{sec:lowmode_n4})\\
-\bottomrule
-\end{tabular}
-\caption{Notation.}
-\label{tab:notation}
-\end{table}
-
-
-\section{Moment conditions and the permutation threshold}
-\label{sec:theory}
-
-\subsection{Moment conditions}
+\subsection{The axial moment hierarchy}
 \label{sec:theory_hierarchy}
 
-For a centred $f\in\mathcal F$ let $\gamma_j(f)=\sum_if_{ij}$ and $\rho_i(f)=\sum_jf_{ij}$ be its column and row sums; for $f=z(S)$ these are the deviations $\gamma,\rho$ of $S$.
-For $\gamma\in\R^n$ put $P_\gamma(t)=\sum_{j=0}^{n-1}\gamma_jt^j$.
+For any centred $f\in\mathcal F$, let $\gamma_j(f)=\sum_if_{ij}$ and $\rho_i(f)=\sum_jf_{ij}$ be its column and row sums; for $f=z(S)$ these are the deviations $\gamma,\rho$ of $S$.
+For $\gamma\in\R^n$, put $P_\gamma(t)=\sum_{j=0}^{n-1}\gamma_jt^j$.
 
 \begin{definition}[Degree-$k$ conditions]
 \label{def:degree_k}
@@ -416,7 +250,7 @@ The families $(x_j^{m})_{m\le k}$ and $(\binom{j}{r})_{r\le k}$ both span the re
 The case $m=0$ of (i) holds for every centred $f$.
 \end{proof}
 
-\begin{proposition}[Moment conditions]
+\begin{proposition}[Real-array moment threshold]
 \label{prop:hierarchy}
 Let $n\ge3$ and let $f\in\mathcal F$ be centred.
 \begin{enumerate}
@@ -432,15 +266,9 @@ For $f=z(S)$ with $S$ magic, also $\langle a(x)+b(y)+c_1\mathbf 1_{D_{\mathrm m}
 \end{proof}
 
 Part (a) contains the vanishing of the centre of mass $\sum_cz_c(x_c,y_c)$ and of all axial moments $\sum_cz_cx_c^m$, $\sum_cz_cy_c^m$ of a semi-magic square, in the spirit of the multipole analysis of a magic cube by Rogers and Loly \cite{rogers2005multipole}.
-Parts (b) and (c) are the invertibility of a Vandermonde matrix.
-The mixed moments are not determined by the line sums:
-
-\begin{remark}[Mixed moments]
-\label{rem:product_inertia}
-The magic square with rows $(1,6,11,16)$, $(8,15,2,9)$, $(12,3,14,5)$, $(13,10,7,4)$ (square $\#45$ in the Fr\'enicle numbering of \cite{mathewson_gems}) has mixed moment $\sum_cz_cx_cy_c=60$ (Loly's product of inertia).
-Among the $880$ magic squares of order $4$ up to $D_4$, the mixed moment $\sum_cz_cx_cy_c$ is nonzero for $824$ and takes $48$ distinct absolute values between $0$ and $60$, and the mixed moments $\sum_cz_cx_c^2y_c$, $\sum_cz_cx_cy_c^2$ are nonzero for $623$ and $773$ of them.
-For $n=3$ the mixed moment $\sum_cz_cx_cy_c$ vanishes for all eight magic squares, because $s_c+s_{-c}=10$ for centrally opposite cells, so $z$ is odd under $(x,y)\mapsto(-x,-y)$ while $xy$ is even.
-\end{remark}
+Parts (b) and (c) express Vandermonde invertibility on $\{0,\dots,n-1\}$: without the permutation constraint, all $n-1$ moments are needed to force semi-magicness.
+In contrast, mixed moments such as $\sum_cz_cx_cy_c$ are not determined by the line sums (for instance, among the $880$ Fr\'enicle $D_4$-orbits of $4\times4$ magic squares \cite{frenicle1693,beck2010enumeration}, $\sum_cz_cx_cy_c$ vanishes on only $56$ and reaches $60$ on square $\#45$ of \cite{mathewson_gems}).
+For completeness, we note how Loly's well-known moment-of-inertia invariant sits inside the degree-$2$ level of this hierarchy.
 
 \begin{corollary}[Loly's invariant {\cite{loly2004invariance}}]
 \label{cor:loly}
@@ -454,14 +282,14 @@ Hence $I(S)=n^{2}(n^{4}-1)/12$ if and only if the single condition $\langle x^2+
 \end{corollary}
 
 \begin{proof}
-Substitute $s_{ij}=z_{ij}+\frac{N+1}2$ and use \Cref{lem:variances} and \Cref{lem:poly_form}: $\frac{N+1}2\sum_{i,j}(x_j^{2}+y_i^{2})=\frac{N+1}2\cdot\frac{n^{2}(n^{2}-1)}{6}$.
+Substitute $s_{ij}=z_{ij}+\frac{N+1}2$ and apply \Cref{lem:poly_form}, using $\sum_{i,j}(x_j^{2}+y_i^{2})=n^2(n^2-1)/6$.
 \end{proof}
 
-Loly's derivation uses the row and column sums in the same way \cite{loly2004invariance}.
-The single condition is much weaker than the degree-$2$ conditions: for $n=3$, $24{,}192$ of the $9!$ arrangements have $I=60$, while $72$ (the semi-magic squares, \Cref{rem:n3_enum}) satisfy the degree-$2$ conditions.
-The energy $\Efour$ of \eqref{eq:Elow} combines the degree-$1$ conditions with the two diagonal conditions: $\Efour=\langle x,z\rangle^2+\langle y,z\rangle^2+(\delta_{\mathrm m}^2+\delta_{\mathrm a}^2)/N^2$.
 
-\subsection{The permutation threshold}
+\section{The permutation threshold}
+\label{sec:theory}
+
+\subsection{The filtrations and main theorem}
 \label{sec:kstar}
 
 By \Cref{prop:hierarchy}, for real-valued $f$ the degree-$k$ conditions force equal row and column sums exactly when $k\ge n-1$.
@@ -507,7 +335,7 @@ The question is therefore how large $k$ can be for vectors that are column-devia
 
 Part (a) is Schur's bound on real zeros applied to $P_\gamma$ (\Cref{lem:schur}) and does not use that $\gamma$ comes from an arrangement beyond the bound $\|\gamma\|_1\le n^4/4$ of \Cref{lem:col_feasible}; the constant $2\sqrt2$ is about $2.83$.
 It is below $n-1$ from $n=24$ on, gives $k^*(n)\le n-3$ from $n=27$ on and improves on (c) from $n=30$ on; at $n=40$ and $n=100$ it gives $32$ and $58$, against the exact value $26$ and the uncertified computed upper bound $U(100)=45$ (\Cref{fig:kstar}).
-In part (c) the lower bounds rest on witness arrangements checked in exact arithmetic (printed in Appendix~\ref{sec:app_witnesses} for $n\le13$ and documented in Appendix~\ref{sec:appendix} for $14\le n\le17$), while the upper bounds are proved by hand.
+In part (c) the lower bounds rest on witness arrangements checked in exact arithmetic (displayed inline for $n=3,4$ and archived in \texttt{anc/} for $5\le n\le17$; Appendix~\ref{sec:appendix}), while the upper bounds are proved by hand.
 Part (d) is computer-assisted: its upper bounds come from an exact lattice enumeration backed by an arithmetic certificate, and its lower bounds from witness arrangements found by computer search and checked in exact arithmetic (\Cref{sec:kstar_exact}).
 
 \subsection{Proof of the upper bound}
@@ -715,7 +543,7 @@ For small orders not covered by \Cref{prop:chain}, simpler complementary-row squ
 \begin{pmatrix}12&3&9&10\\14&2&5&13\\1&11&16&6\\8&15&7&4\end{pmatrix}\ \ \gamma=(1,-3,3,-1),\ \rho=0.
 \]
 In both cases $P_\gamma=(1-t)^{n-1}$ and $P_\rho\in\{0,-2(1-t)^2\}$, so the degree-$(n-2)$ conditions hold; moreover, the $4\times4$ witness also has both main diagonals summing to $M(4)=34$ ($\delta_{\mathrm m}=\delta_{\mathrm a}=0$), so it lies in $\mathcal{M}_2(4)\setminus\mathcal{M}_3(4)$ and proves $k_{\mathrm{mag}}^*(4)=3=k^*(4)$ alongside $k^*(3)=2$.
-For $5\le n\le13$ we found arrangements with $\rho=0$ and $\gamma_j=(-1)^j\binom{n-1}j$, i.e.\ $P_\gamma=(1-t)^{n-1}$ (Appendix~\ref{sec:app_witnesses}).
+For $5\le n\le13$ we found witness arrangements with $\rho=0$ and $\gamma_j=(-1)^j\binom{n-1}j$, i.e.\ $P_\gamma=(1-t)^{n-1}$, archived in \texttt{anc/data\_witnesses\_variances.json} and verified in exact integer arithmetic by \texttt{anc/kstar\_check\_certificates.py} (Appendix~\ref{sec:appendix}).
 
 \emph{The lattices $\Lambda_{n,n-2}$ and $\Lambda_{n,n-3}$.}  $\Lambda_{n,n-2}$ has rank $1$ and is spanned by $v=\bigl((-1)^j\binom{n-1}j\bigr)_j$.  If $\gamma=av\ne0$ with $a\in\Z$, then $\max_j|\gamma_j|\ge\binom{n-1}{\lfloor(n-1)/2\rfloor}$, which exceeds $n^2(n-1)/2$ for $n\ge14$, contradicting \Cref{lem:col_feasible}.
 (At $n=14$, $\binom{13}6=1716>1274$; passing from $n$ to $n+1$ multiplies the left side by $2$ for even $n$ and by $2n/(n+1)\ge15/8$ for odd $n\ge15$, and the right side by $(n+1)^2/(n(n-1))$, which decreases in $n$ and equals $225/182<15/8$ at $n=14$.)
@@ -788,226 +616,15 @@ Beyond $n=40$ the computed values of $U(n)$ remain uncertified upper-bound candi
 In \Cref{fig:kstar}(b), $k^*(n)/\sqrt n$ (and $U(n)/\sqrt n$ beyond $n=40$) grows from $3.2$ at $n=14$ to $4.5$ at $n=100$, while the same values divided by $\sqrt{n\log n}$ stay between $2.06$ and $2.18$ for $20\le n\le100$.
 These data do not discriminate between the orders $\sqrt n$ and $\sqrt{n\log n}$: by \Cref{sec:kstar_upper}, the unconditional pigeonhole bound already gives $U(n)\ge(\sqrt{12}-o(1))\sqrt n\approx3.46\sqrt n$ (with cyclotomic constructions suggesting constants up to $\sqrt{24}\approx4.90$), so a steady rise of $U(n)/\sqrt n$ across $n\le100$ is expected even if $U(n)$ is of order $\sqrt n$.
 
+\subsection{The diagonal-balanced slice at small orders}
+\label{sec:magic_slice}
 
-\section{The energy of a random arrangement}
-\label{sec:random_energy}
-
-Whereas Section~\ref{sec:theory} determined how far up the axial moment filtration $\mathcal{Z}_k(n)$ one must ascend before it collapses to the semi-magic squares, the remainder of this paper examines the base of the diagonal-sliced filtration $\mathcal{M}_1(n)=L_n=\{\Efour=0\}$ from a probabilistic and enumerative perspective.
-Specifically, Sections~\ref{sec:random_energy} and~\ref{sec:computations} contrast the four-term energy $\Efour$—which projects onto the $4$-dimensional subspace spanned by the two first-degree axial moments and the two main diagonals—against the full line-sum energy $\Efull$ (which projects onto the entire $2n$-dimensional line space $W$, with zero set $\mathcal{M}_{n-1}(n)$) and Loly's second-degree moment-of-inertia functional ($\langle x^2+y^2,z\rangle$).
-By analysing these observables over uniformly random arrangements, we obtain exact null moments, separate the finite-$n$ contributions of uniform platykurtosis and sampling without replacement, and establish asymptotic distribution laws and fourth-cumulant Edgeworth estimates for the density of balanced squares.
-
-This section specialises classical results on permutation statistics.
-The energies are quadratic forms $z^{\mathsf T}Az$ in a random permutation $z$ of fixed values, i.e.\ quadratic assignment statistics, a form that goes back to Daniels's generalised correlation coefficient \cite{daniels1944}; Bloemena \cite{bloemena1964} proved asymptotic normality for the number of edges of a graph joining randomly sampled points, and Mantel \cite{mantel1967} and Hubert \cite{hubert1987assignment} give the general mean and variance.
-What is specific here is the evaluation of the invariants for the energies, with its dependence on the parity of $n$ (\Cref{thm:var_closed}).
-
-Let $S$ be a uniformly random arrangement: $z_c=b_{\pi(c)}$ with $\pi$ uniform and $b$ the centred values $b_v=v-\frac{N+1}2$, $1\le v\le N$.
-For a test function $\varphi$ put $T_\varphi=\langle\varphi,z\rangle=\sum_ca_cz_c$ with $a_c=\tilde\varphi_c/N$, a linear permutation statistic (\Cref{sec:bg_perm}); recall that $\tilde\varphi=\varphi-\bar\varphi\mathbf 1$ and $\sigma_n^2=(n^2+1)/12$ \eqref{eq:sigma}.
-Throughout this section $\E$, $\Var$ and $\Cov$ refer to the random arrangement.
-
-\subsection{Means}
-
-\begin{proposition}[Means and covariance structure]
-\label{prop:random_energy_moments}
-For all test functions $\varphi,\psi$, $\E[T_\varphi]=0$ and $\E[T_\varphi T_\psi]=\sigma_n^2\langle\tilde\varphi,\tilde\psi\rangle$.
-Consequently
-\begin{gather}
-\E\,\langle x,z\rangle^2=\E\,\langle y,z\rangle^2=\frac{n^4-1}{144},\qquad
-\E\,\langle\mathbf 1_L,z\rangle^2=\frac{(n-1)(n^2+1)}{12\,n^2}\ \text{ for every line }L,
-\label{eq:single_terms}\\
-\E[\Efour]=\frac{(n-1)(n^2+1)(n^3+n^2+12)}{72\,n^2},\qquad
-\E[\Efull]=\frac{n^4-1}{6\,n^2}.
-\label{eq:mean_low}
-\end{gather}
-The covariance matrix of the vector of statistics in $\Efour$ (resp.\ $\Efull$) is $\sigma_n^2\Gamma$, with $\Gamma=(\langle\tilde\varphi_\ell,\tilde\varphi_{\ell'}\rangle)_{\ell,\ell'}$ the Gram matrix of the centred test functions $\varphi_\ell$ of the energy; its eigenvalues are
-\begin{equation}
-\Efour:\ \sigma_n^2\Bigl\{\tfrac{n^2-1}{12}\,(\times2),\ \tfrac{n-1}{n^2}\,(\times2)\Bigr\},
-\qquad
-\Efull:\ \sigma_n^2\Bigl\{\tfrac1n\,(\times\,2n-2),\ \tfrac{n-1}{n^2}\,(\times2),\ 0\,(\times2)\Bigr\}
-\label{eq:weights}
-\end{equation}
-for odd $n$; for even $n$ the pair $\{\tfrac{n-1}{n^2},\tfrac{n-1}{n^2}\}$ is replaced by $\{\tfrac1n,\tfrac{n-2}{n^2}\}$.
-\end{proposition}
-
-\begin{proof}
-$\sum_ca_c=0$ gives $\E T_\varphi=0$, and \eqref{eq:ww_identity} with $\sum_vb_v^2=N\|z\|^2$ gives $\E[T_\varphi T_\psi]=\frac1{N-1}\cdot\frac{\langle\tilde\varphi,\tilde\psi\rangle}{N}\cdot N\|z\|^2=\sigma_n^2\langle\tilde\varphi,\tilde\psi\rangle$.
-The entries of $\Gamma$ follow from \Cref{lem:W_structure}: $\|\tilde{\mathbf 1}_L\|^2=(n-1)/n^2$, two lines meeting in $r$ cells have $\langle\tilde{\mathbf 1}_L,\tilde{\mathbf 1}_{L'}\rangle=r/N-1/n^2$, and $x$, $y$ are orthogonal to each other and to the centred diagonal indicators, since a diagonal meets every row and every column once.
-The rows give the block $\frac1n(I-\frac1nJ_n)$ (with $J_n$ the $n\times n$ all-ones matrix), the columns likewise, and the means are the traces.
-\end{proof}
-
-The means are elementary (sampling without replacement): a line sum is the sum of a sample of size $n$ drawn without replacement from $\{1,\dots,N\}$, so $\E\delta_L^2=n\|z\|^2\frac{N-n}{N-1}$.
-The two means differ only through the $x$, $y$ terms of $\Efour$ and the $2n$ row and column terms of $\Efull$, whose means are $(n^4-1)/72$ and $(n-1)(n^2+1)/(6n)$.
-These agree if and only if $n(n+1)=12$, i.e.\ $n=3$, where both energies have mean $40/27$.
-
-\begin{corollary}[Mean and variance of Loly's invariant]
-\label{cor:loly_null}
-For a uniformly random arrangement, $I(S)$ of \Cref{cor:loly} satisfies
-\begin{equation}
-\E[I(S)]=\frac{n^{2}(n^{4}-1)}{12},\qquad
-\Var\bigl(I(S)\bigr)=N^{2}\sigma_n^{2}\,\bigl\|\widetilde{x^2+y^2}\bigr\|^2=\frac{n^{4}(n^{4}-1)(n^{2}-4)}{1080}.
-\label{eq:loly_null}
-\end{equation}
-The mean equals Loly's value $n^2(n^4-1)/12$ for every random arrangement with $\E z_c=0$ for every cell (for instance any distribution invariant under complementation $s\mapsto N+1-s$); magic and semi-magic squares take this value exactly.
-\end{corollary}
-
-\begin{proof}
-By \eqref{eq:loly_identity}, $I(S)-\frac{n^2(n^4-1)}{12}=N\,T_{x^2+y^2}$, so \Cref{prop:random_energy_moments} gives the mean and $\Var(I)=N^2\sigma_n^2\|\widetilde{x^2+y^2}\|^2$.
-Since $x^2$ depends only on the column and $y^2$ only on the row, $\widetilde{x^2}\perp\widetilde{y^2}$, so $\|\widetilde{x^2+y^2}\|^2=2\bigl(\langle x^4,\mathbf 1\rangle-\langle x^2,\mathbf 1\rangle^2\bigr)$ with $\langle x^2,\mathbf 1\rangle=\frac{n^2-1}{12}$ and $\langle x^4,\mathbf 1\rangle=\frac{(n^2-1)(3n^2-7)}{240}$, which gives $\frac{(n^2-1)(n^2-4)}{90}$.
-\end{proof}
-
-At small orders, the distribution of Loly's invariant is discrete and concentrated around its null mean (for $n=3$, $\Var(I)=30$ across $29$ values from $46$ to $74$; for $n=4$, $\Var(I)=2176/3$ with $\Pr(I=340)=13049/450450\approx0.029$).
-
-\subsection{Variances}
-\label{sec:random_var}
-
-Write a random energy as a quadratic form $E=\sum_\ell T_{\varphi_\ell}^2=z^{\mathsf T}Az$ with $A=\sum_\ell a_\ell a_\ell^{\mathsf T}$, where $a_\ell=\tilde\varphi_\ell/N$.
-$A$ is symmetric with zero row sums.
-
-\begin{proposition}[{Mantel \cite{mantel1967}, Hubert \cite{hubert1987assignment}; specialised to zero row sums and centred values}]
-\label{prop:var_identity}
-Let $A$ be a symmetric $N\times N$ matrix with zero row sums, $N\ge4$, and let $z$ be a uniformly random permutation of the centred values $b_v=v-\frac{N+1}2$, $1\le v\le N$.  Then $\E[z^{\mathsf T}Az]=\frac{N(N+1)}{12}\tr A$ and
-\begin{equation}
-\Var(z^{\mathsf T}Az)=-\frac{N(N+1)(2N+3)}{360}\,(\tr A)^2+\frac{N(N^2-1)(5N+6)}{360}\,\tr(A^2)-\frac{N^2(N+1)^2}{120}\sum_aA_{aa}^2 .
-\label{eq:var_identity}
-\end{equation}
-\end{proposition}
-
-\begin{proof}
-Because $\sum_vb_v=0$, the power sums $p_r=\sum_vb_v^r$ satisfy $\E[z_a^2]=p_2/N$ and $\E[z_az_b]=-p_2/(N)_2$ for $a\ne b$, where $(N)_k=N(N-1)\cdots(N-k+1)$. Since each row of $A$ sums to zero, $\sum_{a\ne b}A_{ab}=-\tr A$, giving $\E[z^{\mathsf T}Az]=\frac{p_2}{N-1}\tr A=\frac{N(N+1)}{12}\tr A$.
-
-To compute the second moment $\E[(z^{\mathsf T}Az)^2]=\sum_{a,b,c,d}A_{ab}A_{cd}\E[z_az_bz_cz_d]$, observe that the expectation $m_\nu=\E[z_az_bz_cz_d]$ depends only on the equality pattern of the $4$-tuple $(a,b,c,d)$, which is a set partition $\nu$ of $\{1,2,3,4\}$. Order the partition lattice $\Pi_4$ by refinement from the finest partition $1|2|3|4$ up to the single-block partition $1234$ (so $\nu\ge\nu'$ means $\nu$ merges blocks of $\nu'$), let $S^=(\nu)$ be the restricted sum of $A_{ab}A_{cd}$ over tuples with exact equality pattern $\nu$, and let $S^\ge(\nu')=\sum_{\nu\ge\nu'}S^=(\nu)$ be the \emph{unrestricted} sum over all tuples satisfying at least the equalities of $\nu'$. By M\"obius inversion on $\Pi_4$,
-\[
-\E[(z^{\mathsf T}Az)^2]=\sum_{\nu\in\Pi_4}m_\nu S^=(\nu)=\sum_{\nu'\in\Pi_4}\theta(\nu')S^\ge(\nu'),\qquad\text{where}\quad \theta(\nu')=\sum_{\nu\le\nu'}\mu(\nu,\nu')m_\nu.
-\]
-Here the zero-row-sum hypothesis produces a dramatic simplification: if a partition $\nu'$ contains any singleton block, the corresponding cell index appears in only one factor of $A_{ab}A_{cd}$ and is summed freely over all cells, yielding a row sum of $A$, which is zero! Thus $S^\ge(\nu')=0$ for all eleven partitions with singletons. Only the four singleton-free partitions survive: the three pair partitions $12|34$, $13|24$, $14|23$—which evaluate to $(\tr A)^2$, $\tr(A^2)$, and $\tr(A^2)$—and the single-block partition $1234$, which evaluates to $\sum_a A_{aa}^2$. Substituting the M\"obius coefficients $\theta(12|34)=m_{22}-2m_{211}+m_{1111}$ and $\theta(1234)=m_4-4m_{31}-3m_{22}+12m_{211}-6m_{1111}$ (writing $m_\lambda$ for $m_\nu$ on any partition $\nu$ of block type $\lambda$; Appendix~\ref{sec:app_variance}) along with $p_2=N(N^2-1)/12$ and $p_4=N(N^2-1)(3N^2-7)/240$ and subtracting $(\E[z^{\mathsf T}Az])^2$ yields \eqref{eq:var_identity}.
-\end{proof}
-
-For the energies $\Efour$ and $\Efull$, the three trace invariants are explicit rational functions of $n$ (Appendix~\ref{sec:app_variance}); even and odd orders $n$ give different rational expressions because the two main diagonals intersect at the centre cell if and only if $n$ is odd, yet their asymptotic expansions agree to the first three leading orders.
-
-\begin{theorem}[Variances of the energies]
-\label{thm:var_closed}
-For every $n\ge3$,
-\[
-\Var(\Efour)=\begin{cases}\dfrac{(n-1)(n^2+1)\,V_{\mathrm o}(n)}{129600\,n^{6}}& n\text{ odd},\\[3mm]
-\dfrac{(n^2+1)\,V_{\mathrm e}(n)}{129600\,n^{4}}& n\text{ even},\end{cases}\quad
-\Var(\Efull)=\begin{cases}\dfrac{(n-1)(n^2+1)\,G_{\mathrm o}(n)}{180\,n^{6}}& n\text{ odd},\\[3mm]
-\dfrac{(n-2)(n^2+1)\,G_{\mathrm e}(n)}{180\,n^{5}}& n\text{ even},\end{cases}
-\]
-where
-\begin{align*}
-V_{\mathrm o}&=25n^{11}+25n^{10}-82n^9-82n^8-9n^7-1209n^6+3738n^5-5862n^4\\&\qquad+2160n^3-2880n^2-4320n+4320,\\
-V_{\mathrm e}&=25n^{10}-107n^8+73n^6-1200n^5+4947n^4-9600n^3+13782n^2-13680n+10080,\\
-G_{\mathrm o}&=5n^6-5n^5-17n^4+11n^3-24n^2+18n+6,\qquad
-G_{\mathrm e}=5n^5-12n^3+12n^2-23n+12 .
-\end{align*}
-For both parities,
-\[
-\Var(\Efour)=\frac{n^8}{5184}-\frac{41\,n^6}{64800}+O(n^4),\qquad
-\Var(\Efull)=\frac{n^3}{36}-\frac{n^2}{18}-\frac{7n}{180}+O(1).
-\]
-\end{theorem}
-
-\begin{proof}
-Substituting $N=n^2\ge9\ge4$ and the explicit trace invariants \eqref{eq:inv_low}--\eqref{eq:inv_full} of Appendix~\ref{sec:app_variance} into \Cref{prop:var_identity} yields the rational variance formulas and their Laurent expansions.
-\end{proof}
-
-
-At order $3$, these closed forms match the exact values obtained by enumerating all $9!$ arrangements ($\Var(\Efour)=1532/2187$ and $\Var(\Efull)=398/2187$).
-
-\subsection{Limit law}
-
-\begin{corollary}[Limit law]
-\label{cor:random_energy_clt}
-Let $\varphi_1=x$, $\varphi_2=y$, $\varphi_3=\mathbf 1_{D_{\mathrm m}}$, $\varphi_4=\mathbf 1_{D_{\mathrm a}}$, $T_\ell=T_{\varphi_\ell}$, and let $\tau_\ell^2=\Var T_\ell$ (the diagonal of $\sigma_n^2\Gamma$).
-As $n\to\infty$, $\bigl(T_1/\tau_1,\dots,T_4/\tau_4\bigr)$ converges in distribution to a standard Gaussian vector in $\R^4$, and
-\begin{equation}
-\frac{\Efour}{\E[\Efour]}\ \xrightarrow{\ d\ }\ \mathrm{Exp}(1).
-\label{eq:low_limit}
-\end{equation}
-\end{corollary}
-
-\begin{proof}
-Fix $\alpha\in\R^4\setminus\{0\}$ and let $a=\sum_\ell\alpha_\ell a_\ell/\tau_\ell$ be the corresponding combination of the four vectors $a_\ell=\tilde\varphi_\ell/N$.
-Then $\sum_\ell\alpha_\ell T_\ell/\tau_\ell=\sum_ca_cz_c=\sum_ca_cb_{\pi(c)}$ with $\sum_ca_c=\sum_vb_v=0$, and
-\[
-\biggl(N\,\frac{\max_ca_c^2\,\max_vb_v^2}{\sum_ca_c^2\,\sum_vb_v^2}\biggr)^{1/2}=\frac{\max_c|a_c|}{\|a\|_2}\cdot\frac{\max_v|b_v|}{(\sum_vb_v^2/N)^{1/2}}
-\]
-is the square root of the quotient in \eqref{eq:hoeffding_max}.
-The second factor tends to $\sqrt3$.
-For the first, $\max_c|a_c|\le\sum_\ell|\alpha_\ell|\max_c|a_{\ell,c}|/\tau_\ell$, and $\max_c|a_{\ell,c}|/\|a_\ell\|_2$ is $O(n^{-1})$ for $x$ and $y$ and $O(n^{-1/2})$ for a diagonal indicator (a centred indicator of $n$ of the $N$ cells).
-Since $\Var T_\ell=\sigma_n^2N\|a_\ell\|_2^2$ by \eqref{eq:ww_identity}, $\|a_\ell\|_2/\tau_\ell=(\sigma_n\sqrt N)^{-1}$ for every $\ell$, so $\|a\|_2^2=\alpha^{\mathsf T}C_n\alpha/(N\sigma_n^2)$ with $C_n$ the correlation matrix of $(T_1,\dots,T_4)$, which tends to the identity matrix $I_4$ because the only nonzero off-diagonal correlation is $\operatorname{corr}(T_3,T_4)=-1/(n-1)$ for even $n$.
-Hence $\max_c|a_c|/\|a\|_2\le\sum_\ell|\alpha_\ell|\bigl(\max_c|a_{\ell,c}|/\|a_\ell\|_2\bigr)/(\alpha^{\mathsf T}C_n\alpha)^{1/2}\to0$, condition \eqref{eq:hoeffding_max} holds, and \cite[Thm.~4]{hoeffding1951} gives asymptotic normality of the standardized linear combination $(\sum_\ell\alpha_\ell W_{n,\ell})/(\alpha^{\mathsf T}C_n\alpha)^{1/2}\Rightarrow\mathcal N(0,1)$ where $W_{n,\ell}=T_\ell/\tau_\ell$.
-Because $\alpha^{\mathsf T}C_n\alpha\to\|\alpha\|_2^2$, Slutsky's theorem implies $\sum_\ell\alpha_\ell W_{n,\ell}\Rightarrow\mathcal N(0,\|\alpha\|_2^2)$, and the Cram\'er--Wold device establishes the joint Gaussian limit $(W_{n,1},\dots,W_{n,4})\Rightarrow\mathcal N(0,I_4)$.
-In $\Efour=\tau_1^2(W_{n,1}^2+W_{n,2}^2)+\tau_3^2(W_{n,3}^2+W_{n,4}^2)$ (with $\tau_1=\tau_2$ and $\tau_3=\tau_4$), the diagonal weights satisfy $\tau_3^2/\tau_1^2=12/(n^2(n+1))\to0$; by the continuous mapping theorem, $\Efour/(2\tau_1^2)\to\frac12\chi^2_2=\mathrm{Exp}(1)$, and since $\E[\Efour]/(2\tau_1^2)\to1$, \eqref{eq:low_limit} follows.
-\end{proof}
-
-The diagonal terms therefore become negligible in the large-$n$ limit (with individual normal-approximation error $O(n^{-1/2})$ by \cite{bolthausen1984}, against $O(n^{-1})$ for $W_{n,1},W_{n,2}$): their share of the expected four-term energy drops rapidly with order ($\tau_3^2/(\tau_1^2+\tau_3^2)=12/(n^3+n^2+12)$, equal to $0.25$, $0.074$, and $0.020$ at $n=3,5,8$), and the same argument shows that the normalised first-moment energy alone converges to the same standard exponential law ($(\langle x,z\rangle^2+\langle y,z\rangle^2)/\E[\langle x,z\rangle^2+\langle y,z\rangle^2]\xrightarrow{d}\mathrm{Exp}(1)$).
-Nevertheless, the diagonals play an essential role in the exact finite-$n$ moments and in the small-order zero sets of \Cref{sec:lowmode_n4}.
-
-\begin{remark}[The $\chi^2$-mixture approximation at finite $n$]
-\label{rem:gauss_mixture}
-The $\chi^2$-mixture approximation, which treats the statistics of an energy as jointly Gaussian, replaces the energy by $\sum_jw_j\chi^2_{1,j}$, with independent $\chi^2_1$ variables and weights $w_j$ the eigenvalues \eqref{eq:weights}; its density can be computed by inversion of the characteristic function \cite{imhof1961} (\Cref{fig:random_energy}).
-It has the exact mean but variance $2\sum_jw_j^2$, and by \Cref{thm:var_closed} the ratio of the exact variance to this value is
-\[
-1-\frac2n-\frac{7}{5n^2}+O(n^{-3})\quad(\Efull),\qquad 1-\frac{82}{25n^2}+O(n^{-3})\quad(\Efour).
-\]
-The $\chi^2$-mixture variance is $V_{\chi^2}=2\tr\bigl((\sigma_n^2\Gamma)^2\bigr)=N^2(N+1)^2\tr(A^2)/72$.
-Dividing \eqref{eq:var_identity} by $V_{\chi^2}$ gives
-\[
-\frac{\Var(z^{\mathsf T}Az)}{V_{\chi^2}}=1-\frac{4N+6}{5N(N+1)}-\frac{2N+3}{5N(N+1)}\,\frac{(\tr A)^2}{\tr(A^2)}-\frac35\,\frac{\sum_aA_{aa}^2}{\tr(A^2)}.
-\]
-This separates two distinct finite-$n$ mechanisms. Even for independent i.i.d.\ uniform entries drawn \emph{with} replacement ($\Var_{\mathrm{iid}}(z^{\mathsf T}Az)=2\sigma^4\tr(A^2)+\kappa_4\sigma^4\sum_aA_{aa}^2$, where $\sigma^2=(N^2-1)/12$ is the discrete-uniform variance), the platykurtosis of the discrete uniform distribution ($\kappa_4=-\frac65\frac{N^2+1}{N^2-1}\to-\frac65$) contributes $\frac{\kappa_4}{2}\sum_aA_{aa}^2/\tr(A^2)=(-\frac35+O(N^{-2}))\sum_aA_{aa}^2/\tr(A^2)$, matching the final term to leading order and accounting for over half of the leading variance deficit ($-\frac6{5n}$ out of $-\frac2n$, or $60\%$, for $\Efull$; $-\frac{42}{25n^2}$ out of $-\frac{82}{25n^2}$, or $51\%$, for $\Efour$). The remaining deficit ($-\frac4{5n}$ from $(\tr A)^2$ for $\Efull$, and $-\frac4{5n^2}-\frac4{5n^2}=-\frac8{5n^2}$ from $\tr(A^2)$ and $(\tr A)^2$ for $\Efour$) arises from negative correlations under sampling without replacement. In both terms, the $O(n^{-1})$ versus $O(n^{-2})$ scaling reflects the effective-rank ratio $r_{\mathrm{eff}}/N$ ($r_{\mathrm{eff}}=(\tr A)^2/\tr(A^2)\sim 2n$ for $\Efull$ versus $r_{\mathrm{eff}}\sim 2$ for $\Efour$).
-For $\Efull$ the number of statistics grows with $n$ and \Cref{cor:random_energy_clt} does not apply.
-The approximation is poor for small $n$: at $n=3$ the $\chi^2$-mixture standard deviation of $\Efull$ is about twice the exact one (\Cref{tab:random_energy}).
-\end{remark}
-
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabular}{c l r r r r}
-\toprule
-$n$ & energy & $\E[E]$ & $\sqrt{\Var E}$ & $\chi^2$-mixture sd & variance ratio \\
-\midrule
-3 & $\Efour$  & $40/27$ & 0.8370 & 1.171 & 0.511 \\
-3 & $\Efull$ & $40/27$ & 0.4266 & 0.869 & 0.241 \\
-4 & $\Efour$  & $391/96$ & 3.1284 & 3.586 & 0.761 \\
-4 & $\Efull$ & $85/32$ & 0.9074 & 1.349 & 0.453 \\
-5 & $\Efour$  & $234/25$ & 8.0483 & 8.694 & 0.857 \\
-5 & $\Efull$ & $104/25$ & 1.3966 & 1.867 & 0.560 \\
-6 & $\Efour$  & $2035/108$ & 17.122 & 18.007 & 0.904 \\
-6 & $\Efull$ & $1295/216$ & 1.9671 & 2.459 & 0.640 \\
-7 & $\Efour$  & $5050/147$ & 32.174 & 33.349 & 0.931 \\
-7 & $\Efull$ & $400/49$ & 2.5697 & 3.089 & 0.692 \\
-8 & $\Efour$  & $22295/384$ & 55.377 & 56.888 & 0.948 \\
-8 & $\Efull$ & $1365/128$ & 3.2352 & 3.777 & 0.734 \\
-\bottomrule
-\end{tabular}
-\caption{Exact means and standard deviations of the two energies (\Cref{prop:random_energy_moments}, \Cref{thm:var_closed}), the standard deviation of the $\chi^2$-mixture approximation of \Cref{rem:gauss_mixture}, and the ratio of the exact to the $\chi^2$-mixture variance.}
-\label{tab:random_energy}
-\end{table}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.92\textwidth]{fig_random_energy.pdf}
-\caption{Energy of a uniformly random arrangement. (a)~Distribution of $\Efour/\E[\Efour]$ for $n=3$ (all $9!$ arrangements) and $n=5,8$ ($10^8$ Monte Carlo samples each), with the densities of the $\chi^2$-mixture approximation (dashed) and the limit $\mathrm{Exp}(1)$ of \Cref{cor:random_energy_clt} (dotted). (b)~The same for $\Efull$, where the $\chi^2$-mixture approximation improves slowly (\Cref{rem:gauss_mixture}). (c)~Exact mean (solid) and standard deviation (dashed) of both energies for $3\le n\le40$, with Monte Carlo values for $3\le n\le8$ (open markers).}
-\label{fig:random_energy}
-\end{figure}
-
-
-\section{Computations for small orders}
-\label{sec:computations}
-
-All counts below were computed in exact integer arithmetic; the methods are described in Appendix~\ref{sec:appendix}, and every number is produced by a script in the ancillary directory \texttt{anc/}.
-
-\subsection{Small-order filtration ladders and \texorpdfstring{$L_4$}{L4}}
-\label{sec:lowmode_n4}
-
-To track both the axial filtration $\mathcal{Z}_k(n)$ and its diagonal-balanced slice $\mathcal{M}_k(n)=\mathcal{Z}_k(n)\cap\{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}$ from $k=1$ up to collapse, let $L_n = \mathcal{M}_1(n) = \{\Efour=0\}$ denote the base of the diagonal-sliced filtration ($\langle x,z\rangle=\langle y,z\rangle=0$ and both diagonal sums equal to $M(n)$).
-With cells indexed by $(i,j)$, these are the conditions $U_1=U_2=\frac{n-1}2\cdot\frac{N(N+1)}2$ and $U_3=U_4=M(n)$ on the sums
-$U_1=\sum_{i,j}j\,s_{ij}$, $U_2=\sum_{i,j}i\,s_{ij}$, $U_3=\sum_is_{ii}$, $U_4=\sum_is_{i,n-1-i}$, which are additive over cells.
+Because $\mathcal{M}_k(n)=\mathcal{Z}_k(n)\cap\{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}$, we always have $k_{\mathrm{mag}}^*(n)\le k^*(n)$.
+At order $3$, adjoining the two main diagonals strictly lowers the collapse threshold below $k^*(3)=2$.
 
 \begin{proposition}
 \label{prop:n3_lowmode}
-For $n=3$, $\Efour(S)=0$ if and only if $S$ is magic; that is, $L_3=\mathcal{M}_1(3)$ consists of the eight magic squares, so $k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$.
+For $n=3$, every arrangement in $\mathcal{M}_1(3)$ is magic; hence $k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$.
 \end{proposition}
 
 \begin{proof}
@@ -1022,114 +639,39 @@ z=\begin{pmatrix}\kappa+a'&-\xi'-a'-c'&\kappa+c'\\-\eta'-a'+c'&-2\kappa&-\eta'+a
 \sum_cz_c^2=2\bigl(4\kappa^2+3(a'^2+c'^2)+\xi'^2+\eta'^2\bigr),
 \]
 so $4\kappa^2+3(a'^2+c'^2)+\xi'^2+\eta'^2=30$.
-Because the four corners of $z$ equal $\kappa\pm a'$ and $\kappa\pm c'$, pairwise distinctness of the nine arrangement entries forces $a',c'\in\Z\setminus\{0\}$ with $|a'|\ne|c'|$ (since $a'=0$, $c'=0$, or $|a'|=|c'|$ would equate at least two corners), whence $a'^2+c'^2\ge 1^2+2^2=5$. Therefore $4\kappa^2+\xi'^2+\eta'^2$ is a multiple of $3$ and at most $15$, and $a'^2+c'^2=10-(4\kappa^2+\xi'^2+\eta'^2)/3$.
+Because the four corners of $z$ equal $\kappa\pm a'$ and $\kappa\pm c'$, pairwise distinctness of the nine arrangement entries forces $a',c'\in\Z\setminus\{0\}$ with $|a'|\ne|c'|$, whence $a'^2+c'^2\ge 1^2+2^2=5$.
+Therefore $4\kappa^2+\xi'^2+\eta'^2$ is a multiple of $3$ and at most $15$, and $a'^2+c'^2=10-(4\kappa^2+\xi'^2+\eta'^2)/3$.
 So $|\kappa|\le1$.
 If $|\kappa|=1$, then $\xi'+\eta'=\pm1$ makes $\xi'^2+\eta'^2$ odd, so $4\kappa^2+\xi'^2+\eta'^2\in\{9,15\}$ (as it is at least $5$) and $\xi'^2+\eta'^2\in\{5,11\}$; $11$ is not a sum of two squares, and $\xi'^2+\eta'^2=5$ gives $a'^2+c'^2=7$, which is not either.
 So $\kappa=0$, $\eta'=-\xi'$, and $2\xi'^2\le15$ divisible by $3$ forces $\xi'=0$.
 Hence $\xi=\eta=0$: all rows, columns and diagonals have deviation $0$, and $S$ is magic.
-The converse is clear.
 \end{proof}
 
-\begin{remark}
-\label{rem:n3_enum}
-Although the four conditions $\Efour(S)=0$ are strictly weaker than the $2n$ magic conditions for real arrays $z$, the proof above uses that the entries are distinct integers satisfying $\sum_cz_c^2=60$. Among all $9!=362{,}880$ arrangements of order $3$, exactly $760$ satisfy the degree-$1$ conditions, $4{,}224$ have both diagonal sums equal to $15$, $72$ (the semi-magic squares) satisfy the degree-$2$ conditions, and their intersection with the diagonal condition consists solely of the $8$ magic squares.
-\end{remark}
-
-For $n=4$ the equivalence fails (\Cref{rem:four_term_insufficient}).
-
-\begin{proposition}[Filtration ladders at $n=3$ and $n=4$]
-\label{prop:L4}
-At $n=3$, $|\mathcal{Z}_1(3)|=760 > |\mathcal{Z}_2(3)|=72$ and $|L_3|=|\mathcal{M}_1(3)|=|\mathcal{M}_2(3)|=8$ (\Cref{prop:n3_lowmode}). At $n=4$, both filtrations do not collapse until degree $k_{\mathrm{mag}}^*(4)=k^*(4)=3$ (with strict inclusions at $k=1,2$), with exact sizes
-\begin{align*}
-|\mathcal{Z}_1(4)|&=6{,}697{,}177{,}424,& |\mathcal{Z}_2(4)|&=11{,}088{,}656,& |\mathcal{Z}_3(4)|&=549{,}504\ \text{(semi-magic)},\\
-|L_4|=|\mathcal{M}_1(4)|&=14{,}639{,}440,& |\mathcal{M}_2(4)|&=92{,}832,& |\mathcal{M}_3(4)|&=7{,}040\ \text{(magic)},
-\end{align*}
-while the diagonal-balanced class $\{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}$ alone has $49{,}932{,}288{,}000$ members.
-\end{proposition}
-
-\begin{proof}[Computation]
-The $4\times4$ witness of \Cref{sec:kstar_exact} lies in $\mathcal{M}_2(4)\setminus\mathcal{M}_3(4)$, proving $k_{\mathrm{mag}}^*(4)=3$ by hand.
-The exact counts come from a meet-in-the-middle enumeration splitting the grid into the top two and bottom two rows (Appendix~\ref{sec:appendix}); for $L_4$, matching pairs were expanded to obtain the breakdown of \Cref{tab:L4}.
-The same program (\texttt{anc/lowmode\_enum.c}) reproduces the brute-force counts for $n=3$ ($8$, $760$, $4224$, and $72$ semi-magic squares) and the $7{,}040$ magic and $549{,}504$ semi-magic squares of order $4$.
-Two independent NumPy programs (\texttt{anc/lowmode\_recount.py} and \texttt{anc/table4\_recount.py}; Appendix~\ref{sec:appendix}) reproduce $|L_4|=14{,}639{,}440=8\times1{,}829{,}930$, $|\mathcal{Z}_1(4)|$, $|\mathcal{Z}_2(4)|$, $|\mathcal{M}_2(4)|$, and every entry of \Cref{tab:L4}.
-The diagonal-only count also follows directly: there are $2150$ ordered pairs of disjoint $4$-subsets of $\{1,\dots,16\}$ with sum $34$, and $2150\cdot(4!)^2\cdot8!=49{,}932{,}288{,}000$.
-\end{proof}
-
-Since $D_4$ acts freely on the set of all arrangements (entries are distinct) and preserves each filtration class, $L_4$ consists of $1{,}829{,}930$ $D_4$-orbits of size $8$. Moreover, combining the $4$-element row- and column-preserving subgroup $H=\{\mathrm{id},s_{\mathrm h},s_{\mathrm v},r_2\}\subset D_4$ (identity, horizontal and vertical reflections, and half-turn) with entry complementation $\iota\colon S\mapsto 17-S$ gives an $8$-element group $H\times\langle\iota\rangle$ that acts freely on the off-diagonal cells $(0,1),(1,0),(1,4),(4,1)$ of \Cref{tab:L4}, explaining their divisibility by $8$ (on $(4,0)$ and $(0,4)$, the fixed-point loci of $s_{\mathrm h}\iota$ and $r_2\iota$, of sizes $6{,}544$ and $496$, form size-$4$ orbits under $H\times\langle\iota\rangle$ and are divisible by $8$ via additional fixed-point-free row-pair involutions preserving them).
-
-\begin{table}[htbp]
-\centering
-\small
-\begin{tabular}{lrrrr}
-\toprule
- & \multicolumn{4}{c}{columns with sum 34} \\
-\cmidrule(lr){2-5}
-rows with sum 34 & 0 & 1 & 4 & total \\
-\midrule
-0 & 9\,637\,312 & 2\,172\,824 & 100\,728 & 11\,910\,864 \\
-1 & 2\,172\,824 & 429\,312 & 9\,336 & 2\,611\,472 \\
-4 & 100\,728 & 9\,336 & \textbf{7\,040} (magic) & 117\,104 \\
-\midrule
-total & 11\,910\,864 & 2\,611\,472 & 117\,104 & 14\,639\,440 \\
-\bottomrule
-\end{tabular}
-\caption{The members of $L_4$ by the number of rows and of columns with sum $M(4)=34$; the table is symmetric under transposition.}
-\label{tab:L4}
-\end{table}
-
-Having exactly two or three balanced rows is impossible inside $L_4$, because the row deviations satisfy two linear constraints that cannot hold with only one or two nonzero entries ($\sum_i\rho_i=0$ and $\sum_ii\rho_i=0$), and the same holds for columns.
-(At the next filtration level $k=2$, every nonzero vector of $\Lambda_{4,2}=\Z(1,-3,3,-1)$ has all four coordinates nonzero, so even a single balanced row is impossible: every arrangement in $\mathcal{Z}_2(4)$ and $\mathcal{M}_2(4)$ has either $0$ or $4$ balanced rows, namely $8{,}650{,}208+2{,}438{,}448$ in $\mathcal{Z}_2(4)$ and $65{,}768+27{,}064$ in $\mathcal{M}_2(4)$.)
-Consequently, magic squares make up a tiny fraction of $L_4$ ($7{,}040/14{,}639{,}440\approx0.048\%$, rising to $7{,}040/92{,}832\approx7.58\%$ in $\mathcal{M}_2(4)$), whereas two-thirds of $L_4$ have no balanced row or column at all ($9{,}637{,}312$ arrangements, or $66\%$, including the example of \Cref{rem:four_term_insufficient}).
-Contrasting $n=3$ and $n=4$ thus highlights why higher levels of the filtration become essential: at order $3$, intersecting $\mathcal{Z}_1(3)$ with the two diagonals already forces exact magicness ($k_{\mathrm{mag}}^*(3)=1$), whereas at order $4$, $L_4$ is over two thousand times larger than the magic squares and still requires $k=3$ to collapse.
-
-\subsection{Local-limit heuristic and Edgeworth expansion}
-\label{sec:local_limit}
-
-Under a uniformly random arrangement the vector $U=(U_1,\dots,U_4)$ has mean vector $\mu_U$ equal to the target vector and covariance matrix $\Sigma_U$ given by \eqref{eq:ww_identity}: $U_1,U_2$ are uncorrelated with each other and with the diagonal sums, which have correlation $-1/(n-1)$ for even $n$ and $0$ for odd $n$.
-The target mean $\mu_U$ belongs to $\Z^4$ for all $n$: $U_3=U_4=M(n)=n(n^2+1)/2$ and $U_1=U_2=n^2(n-1)(n^2+1)/4$ are integers for every $n$ (if $n$ is even, $4\mid n^2$; if $n$ is odd, both $n-1$ and $n^2+1$ are even).
-Moreover, writing $w(i,j)=(j,i,\mathbf{1}_{i=j},\mathbf{1}_{i+j=n-1})\in\Z^4$, transpositions of consecutive values $\{v,v+1\}$ generate the full lattice $\Z^4$ (covolume $1$) for every $n\ge3$: for $n\ge4$, the off-diagonal pairs $w(0,2)-w(0,1)=e_1$ and $w(2,0)-w(1,0)=e_2$ yield $e_1,e_2$ directly, after which $w(0,0)-w(0,1)=(-1,0,1,0)\equiv e_3\pmod{\Z e_1}$ and $w(0,n-1)-w(0,n-2)=(1,0,0,1)\equiv e_4\pmod{\Z e_1}$ generate $e_3,e_4$; for $n=3$ (where no two off-diagonal cells are adjacent), the four differences $w(0,1)-w(0,0)=(1,0,-1,0)$, $w(1,0)-w(0,0)=(0,1,-1,0)$, $w(0,2)-w(0,1)=(1,0,0,1)$, and $w(1,1)-w(0,0)=(1,1,0,1)$ have determinant $-1$ and likewise span $\Z^4$ (and the $2$-dimensional projections $(U_1,U_2)$ and $(U_3,U_4)$ similarly have covolume $1$ for all $n\ge3$).
-Because $\Sigma_U$ is asymptotically block-diagonal, its determinant scales as
-\begin{equation}
-\det(\Sigma_U)^{1/2}\sim\Var(U_1)\Var(U_3)\sim\Bigl(\frac{n^8}{144}\Bigr)\Bigl(\frac{n^5}{12}\Bigr)=\frac{n^{13}}{1728},
-\label{eq:det_sigma_scaling}
-\end{equation}
-so a leading Gaussian local limit gives the heuristic estimate $G_n:=N!\,(2\pi)^{-2}\det(\Sigma_U)^{-1/2}\asymp N!\,n^{-13}$.
-Evaluating $G_n$ with the \emph{exact} determinant $\det(\Sigma_U)^{1/2}$ from \eqref{eq:ww_identity} tracks the counts closely at small orders (giving $G_3\approx13.62$ vs.\ $|L_3|=8$, ratio $0.588$, and $G_4\approx1.824\times10^7$ vs.\ $|L_4|$, ratio $0.803$; for the two-condition classes at $n=3,4$ the exact-covariance ratios are $0.59,0.91$ for $\mathcal{Z}_1(n)$ and $1.10,0.96$ for diagonals), while large-scale Monte Carlo sampling at orders $5$ and $6$ gives $|L_5|\approx5.1\times10^{17}$ ($\pm6\%$) and $|L_6|\approx1.2\times10^{33}$ ($\pm13\%$, $1\sigma$ Poisson standard errors from $328$ hits in $10^{10}$ samples and $62$ hits in $2\times10^{10}$ samples), with ratios $|L_n|/G_n$ equal to $0.760\pm0.042$ and $0.776\pm0.099$.
-
-Why do the empirical ratios $|L_n|/G_n$ for $4\le n\le6$ sit near $0.76$--$0.80$ rather than $1$?
-Because $U-\mu_U$ is odd under entry complementation $s\mapsto N+1-s$, all third cumulants vanish; with $\Sigma_U^{-1/2}$ the symmetric positive-definite square root of $\Sigma_U^{-1}$, evaluating the $4$-variate Hermite polynomials at $0$ expresses the fourth-cumulant Edgeworth factor of the whitened vector $W=\Sigma_U^{-1/2}(U-\mu_U)$ directly in terms of the Mahalanobis quadratic form $Q=\|W\|_2^2=(U-\mu_U)^{\mathsf T}\Sigma_U^{-1}(U-\mu_U)=z^{\mathsf T}A_{\mathrm{mah}}z$ (where $A_{\mathrm{mah}}$ is symmetric with zero row sums and $\E[Q]=4$):
-\[
-c_n^{\mathrm{Edg}}:=1+\frac18\sum_{i=1}^4\kappa_{iiii}+\frac14\sum_{1\le i<j\le 4}\kappa_{iijj}=1+\frac{\E[Q^2]-24}8=1+\frac{\Var(Q)-8}8
-\]
-(since $\E[W_i^4]=\kappa_{iiii}+3$, $\E[W_i^2W_j^2]=\kappa_{iijj}+1$, and $\E[Q]=4$).
-Applying \Cref{prop:var_identity} to $A_{\mathrm{mah}}$ (\texttt{anc/gaussian\_estimate.py}) yields the exact rational Edgeworth correction and its asymptotic expansion:
-\[
-c_n^{\mathrm{Edg}}=\begin{cases}
-1-\dfrac{3(5n^5+69n^4+5n^3+13n^2-96)}{50\,n^2(n^4-1)} & (n\text{ odd}),\\[3mm]
-1-\dfrac{3(5n^6+54n^5-123n^4+8n^3-21n^2-86n+187)}{50\,n^2(n-2)(n^4-1)} & (n\text{ even}),
-\end{cases}
-\]
-so $c_n^{\mathrm{Edg}}=1-\frac3{10n}-\frac{c_2}{n^2}+O(n^{-3})$ with $c_2=\frac{207}{50}$ for odd $n$ and $c_2=\frac{96}{25}$ for even $n$, driven at order $n^{-1}$ by the platykurtosis of the two diagonal sums ($\kappa_{3333}=\kappa_{4444}=-\frac6{5n}+O(n^{-2})$; in the full Edgeworth expansion at $0$, the omitted $O(n^{-2})$ sixth-cumulant and squared-fourth-cumulant terms contribute $-\frac2{7n^2}+\frac{57}{200n^2}=-\frac1{1400n^2}$).
-At $n=5$ and $n=6$, $c_n^{\mathrm{Edg}}$ evaluates to $0.771$ and $0.841$—matching the Monte Carlo ratios $0.760\pm0.042$ and $0.776\pm0.099$ within standard error—and climbs past $0.93$ by $n=10$, indicating that $|L_n|/G_n\to1$ at rate $O(n^{-1})$.
-Rigorous local limit theorems for permutation statistics of this kind are studied in \cite{kuperberg2017probabilistic,eberhard2019additive}, and related counts of integer matrices with prescribed margins in \cite{canfield2010asymptotic}.
+At order $4$, however, this drop disappears: the explicit $4\times4$ witness displayed in \Cref{sec:kstar_exact} has $\rho=0$, $\gamma=(1,-3,3,-1)$, and both main diagonals summing to $M(4)=34$, so it lies in $\mathcal{M}_2(4)\setminus\mathcal{M}_3(4)$ and establishes $k_{\mathrm{mag}}^*(4)=3=k^*(4)$.
 
 
 \section{Open questions}
 \label{sec:discussion}
 
-Viewed through the parallel moment filtrations $\mathcal{Z}_k(n)$ and $\mathcal{M}_k(n)$, our results characterise both endpoints: at the top, a universal lower bound of order $\sqrt n$ for the permutation threshold ($k^*(n)\ge(\sqrt{12}-o(1))\sqrt n$, pairing with Schur's bound to give $(\sqrt{12}-o(1))\sqrt n\le k^*(n)\le2\sqrt2\,\sqrt{n\log n}$) together with exact certified values through order $40$ (computer-assisted for $18\le n\le40$); and at the bottom, exact second moments, finite-$n$ kurtosis and sampling-without-replacement variance deficits, an exponential limit law for $\Efour$, fourth-cumulant Edgeworth expansions, and complete filtration ladders for $n=3$ and $n=4$. Four open questions stand out for future work.
+Our main theorem brackets the permutation threshold between $(\sqrt{12}-o(1))\sqrt n$ and $2\sqrt2\,\sqrt{n\log n}$ for every order $n$, determines $k^*(n)$ by hand through $n=17$ and via exact arithmetic certificates through $n=40$, and separates the axial and diagonal-balanced filtrations at $n=3$ while restoring equality at $n=4$. Three open questions stand out for future work.
 
 \paragraph{The asymptotic order of the permutation threshold.}
-Whether the permutation threshold grows like $\sqrt n$ or like $\sqrt{n\log n}$ remains open, and the question splits into two distinct parts. On the lattice side, our upper bound uses only that the column deviations form a nonzero integer vector of bounded $\ell^1$ norm ($\|\gamma\|_1\le n^4/4$). Within the column-feasibility permutohedron $\Pi(v)$, the pigeonhole principle unconditionally guarantees vectors in $\Lambda_{n,k}\cap\Pi(v)$ vanishing at $1$ to order $(\sqrt{12}-o(1))\sqrt n$ (with cyclotomic constructions suggesting constants up to $\sqrt{24}$ when extrapolated below Amoroso's auxiliary proof regime; \Cref{sec:kstar_upper}), whereas deciding whether vectors vanish to higher order up to $\sqrt{n\log n}$ is the classical logarithmic gap for the least height of an integer polynomial with a high-order zero at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995}. On the combinatorial side, the question specific to arrangements is realisability: which vectors in $\Lambda_{n,k}\cap\Pi(v)$ actually occur as column-deviation vectors. Our interleaved-dipole constructions realise vectors vanishing to order $(\sqrt{12}-o(1))\sqrt n$ for every $n$, matching the unrestricted pigeonhole limit, and \Cref{conj:lattice} asserts that realisability imposes no further restriction at the threshold ($k^*(n)=U(n)$), reducing the asymptotic order entirely to the permutohedral lattice problem.
+Whether $k^*(n)$ grows like $\sqrt n$ or like $\sqrt{n\log n}$ remains open, and the question splits into two distinct parts.
+On the lattice side, our upper bound uses only that the column deviations form a nonzero integer vector of bounded $\ell^1$ norm ($\|\gamma\|_1\le n^4/4$).
+Within the column-feasibility permutohedron $\Pi(v)$, Dirichlet's box principle unconditionally guarantees vectors in $\Lambda_{n,k}\cap\Pi(v)$ vanishing at $1$ to order $(\sqrt{12}-o(1))\sqrt n$ (with cyclotomic constructions suggesting constants up to $\sqrt{24}$ when extrapolated below Amoroso's auxiliary proof regime; \Cref{sec:kstar_upper}), whereas deciding whether vectors vanish to higher order up to $\sqrt{n\log n}$ is the classical logarithmic gap for the least height of an integer polynomial with a high-order zero at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995,BEK1999}.
+On the combinatorial side, the question specific to arrangements is realisability: which vectors in $\Lambda_{n,k}\cap\Pi(v)$ actually occur as column-deviation vectors.
+Our interleaved-dipole constructions realise vectors vanishing to order $(\sqrt{12}-o(1))\sqrt n$ for every $n$, matching the unrestricted pigeonhole limit, and \Cref{conj:lattice} asserts that realisability imposes no further restriction at the threshold ($k^*(n)=U(n)$), reducing the asymptotic order entirely to the permutohedral lattice problem.
 
 \paragraph{The permutohedral lattice threshold conjecture.}
-A direct next step is to prove that the permutation threshold always coincides with the permutohedral lattice threshold, or else to find a near-extremal order where tight majorisation slack separates the two ($k^*(n)<U(n)$; \Cref{conj:lattice}). Equality holds unconditionally through order $40$, and explicit witness arrangements confirm the lower bound through order $46$ ($k^*(n)\ge U(n)$ for $41\le n\le46$, yielding equality if the uncertified values of $U(n)$ are exact).
+A direct next step is to prove that $k^*(n)=U(n)$ for every $n\ge3$, or else to find a near-extremal order where tight majorisation slack separates the two ($k^*(n)<U(n)$; \Cref{conj:lattice}).
+Equality holds unconditionally through order $40$, and explicit witness arrangements confirm the lower bound $k^*(n)\ge U(n)$ through order $46$ (yielding equality if the uncertified values of $U(n)$ are exact).
+At $n=42$, $(\Lambda_{42,26}\cap\Pi(v))\setminus\{0\}$ already shrinks to a single vector up to sign with slack only $7$ at $p=3$, suggesting that any counterexample to \Cref{conj:lattice} would occur at a similarly tight majorisation bottleneck.
 
-\paragraph{A genuine local limit theorem for $L_n$ and asymptotic normality of $\Efull$.}
-Because the weight-difference lattice of $(U_1,\dots,U_4)$ has covolume $1$ in $\Z^4$, a genuine local limit theorem asserts that $|L_n|=\bigl(1+o(1)\bigr)\,N!\,(2\pi)^{-2}\det(\Sigma_U)^{-1/2}$ (i.e.\ $|L_n|/G_n\to1$ as $n\to\infty$). Our fourth-cumulant Edgeworth expansion via \Cref{prop:var_identity} predicts $|L_n|/G_n=1-\frac{3}{10n}+O(n^{-2})$, capturing the qualitative depression at $n=4$ ($0.803$ vs.\ $c_4^{\mathrm{Edg}}=0.674$) and matching the Monte Carlo ratios at $n=5,6$ within standard error ($0.760\pm0.042$ vs.\ $0.771$ at $n=5$); proving the local limit theorem rigorously (e.g.\ via characteristic-function saddle-point estimates \cite{canfield2010asymptotic,kuperberg2017probabilistic,eberhard2019additive}), alongside a growing-dimension central limit theorem for $(\Efull-\E[\Efull])/\sqrt{\Var(\Efull)}\xrightarrow{d}\mathcal{N}(0,1)$, remains open.
-
-\paragraph{The magic threshold $k_{\mathrm{mag}}^*(n)$ and constrained square families.}
-Although adjoining the two main diagonals lowers the threshold at order $3$ ($k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$), equality already returns at order $4$ ($k_{\mathrm{mag}}^*(4)=3=k^*(4)$). Does $k_{\mathrm{mag}}^*(n)=k^*(n)$ hold for every $n\ge4$, or can diagonal balance lower the threshold at larger orders? (Upgrading the base square of \Cref{prop:chain} to a complementary-row magic square and adjoining the two diagonal shifts $(\Delta_{\mathrm m},\Delta_{\mathrm a})$ to the collision of \Cref{lem:box2}—at an $O(\log n)$ volume cost—offers a natural route toward transferring the $(\sqrt{12}-o(1))\sqrt n$ lower bound to $k_{\mathrm{mag}}^*(n)$.) More broadly, replacing the line space $W$ by the span of all broken diagonals extends the same orthogonality framework to pandiagonal and Franklin squares \cite{loly2007franklin}, whose corresponding moment thresholds and random-arrangement energy laws remain to be determined.
+\paragraph{The magic permutation threshold $k_{\mathrm{mag}}^*(n)$ and constrained square families.}
+Although adjoining the two main diagonals lowers the threshold at order $3$ ($k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$), equality already returns at order $4$ ($k_{\mathrm{mag}}^*(4)=3=k^*(4)$; \Cref{sec:magic_slice}).
+Does $k_{\mathrm{mag}}^*(n)=k^*(n)$ hold for every $n\ge4$, or can diagonal balance lower the threshold at larger orders?
+Upgrading the base square of \Cref{prop:chain} to a complementary-row magic square and adjoining the two diagonal shifts $(\Delta_{\mathrm m},\Delta_{\mathrm a})$ to the collision of \Cref{lem:box2}—at an $O(\log n)$ volume cost—offers a natural route toward transferring the $(\sqrt{12}-o(1))\sqrt n$ lower bound to $k_{\mathrm{mag}}^*(n)$.
+More broadly, imposing pandiagonal or Franklin broken-diagonal constraints \cite{loly2007franklin} defines analogous filtrations on $S_{n^2}$ whose collapse thresholds remain to be determined.
 
 
 \paragraph{Funding.} This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
@@ -1146,44 +688,33 @@ During the preparation of this manuscript the author used Anthropic's Claude and
 \bibliography{references}
 
 \appendix
-\section{Computational methods}
+\section{Exact lattice certification and verification}
 \label{sec:appendix}
 
-All exact verification scripts, figure generators, and C/Python enumerators were run on an Apple M4 Max under macOS with Python~3.9 (NumPy, SciPy, SymPy) and Apple clang (only the multi-hour two-stage simulated-annealing searches discovering the $41\le n\le46$ witnesses in \texttt{anc/kstar\_beyond40.json} were executed on a Linux workstation, and their archived witnesses verify in a few seconds on any standard Python environment); uniformly random arrangements were generated by Fisher--Yates shuffles.
-The scripts and data are in \texttt{anc/}, with a \texttt{README} listing the commands that regenerate every table and figure.
+All verification scripts, lattice enumerators, and figure generators were run on an Apple M4 Max under macOS with Python~3.9 (NumPy, SymPy, Matplotlib) and Apple clang (only the multi-hour two-stage simulated-annealing searches discovering the $41\le n\le46$ witnesses in \texttt{anc/kstar\_beyond40.json} were executed on a Linux workstation, and all archived witnesses verify in a few seconds on any standard Python environment).
+The scripts and data are in \texttt{anc/}, with a \texttt{README} listing the commands that reproduce every table, figure, and certificate.
 
-\paragraph{The permutation threshold.}
-\texttt{anc/kstar\_verify.py} checks in exact integer arithmetic that each witness arrangement ($5\le n\le40$) is a permutation of $1,\dots,N$ with all row sums $M(n)$, and computes the order of vanishing of $P_\gamma$ at $1$ from the binomial moments $\sum_j\binom jr\gamma_j$.
+\paragraph{Exact basis and Fincke--Pohst certification ($14\le n\le40$).}
 The standard set $B_{\mathrm{std}} = \{t^i(t-1)^{k+1}\}_{0 \le i < n-k-1}$ is a $\Z$-basis of $\Lambda_{n,k}$: because $(t-1)^{k+1}$ is monic in $\Z[t]$, polynomial division of any $P_\gamma(t) \in \Z[t]_{<n}$ divisible by $(t-1)^{k+1}$ in $\R[t]$ yields an integer quotient $Q(t) \in \Z[t]_{<n-k-1}$, and the $(n-k-1)\times n$ coefficient matrix of $B_{\mathrm{std}}$ is upper-triangular with diagonal entries $(-1)^{k+1} = \pm 1$.
-For the upper bounds, the basis $\{t^i(t-1)^{k+1}\}$ of $\Lambda_{n,k}$ is reduced by LLL (exact integer arithmetic) and all lattice vectors with $\|\gamma\|_2^2\le n^5(n^2-1)/12$ are enumerated by the Fincke--Pohst method with exact rational Gram--Schmidt coefficients, testing \eqref{eq:col_feasible} for every $p$.
-Since $\Lambda_{n,k+1}\subset\Lambda_{n,k}$, the existence of a nonzero vector satisfying \eqref{eq:col_feasible} is monotone in $k$, and the least $k$ for which $\Lambda_{n,k}$ contains no such vector is the upper bound.
-A second implementation, written independently (\texttt{anc/kstar\_enum\_independent.py}, with its own exact LLL reduction and enumeration), reproduces the upper bounds for $14\le n\le40$ and writes the certificate \texttt{anc/kstar\_certificates.json}: for each $n$ the reduced basis of $\Lambda_{n,k^*(n)}$, the exact squared Gram--Schmidt norms, and every nonzero vector of the ball with a violated instance $(p,J)$ of \eqref{eq:col_feasible}.
-The standalone standard-library script \texttt{anc/kstar\_check\_certificates.py} verifies both directions of \Cref{thm:perm_threshold}(c),(d) in under one second: for the upper bounds ($14\le n\le40$), it asserts strict integer types and dimensions, checks that each basis $B = \{b_0,\dots,b_{r-1}\}$ lies in $\Lambda_{n,k^*(n)}$ and has the same exact rational Gram determinant as $B_{\mathrm{std}}$, $\prod_{i=0}^{r-1} \|b_i^*\|_2^2 = \det(B_{\mathrm{std}} B_{\mathrm{std}}^{\mathsf T})$ (certifying index $[\Lambda_{n,k^*(n)} : \mathrm{span}_\Z(B)] = 1$), recomputes the exact Fincke--Pohst ball enumeration, and checks that every listed vector violates \eqref{eq:col_feasible} on a subset $J\subset\{0,\dots,n-1\}$ of $p$ distinct indices; for the lower bounds, it verifies every archived witness in \texttt{anc/data\_witnesses\_variances.json} ($5\le n\le13$) and \texttt{anc/kstar\_witnesses.json} ($14\le n\le40$) in exact integer arithmetic.
-With Gram--Schmidt orthogonal vectors $b_j = b_j^* + \sum_{i<j} \mu_{ji} b_i^*$, every nonzero lattice vector $v = \sum_{j=0}^{r-1} x_j b_j \in \Lambda_{n,k^*(n)} \setminus \{0\}$ expands as
+For the upper bounds in \Cref{thm:perm_threshold}(c),(d), $B_{\mathrm{std}}$ is LLL-reduced in exact integer arithmetic, and all lattice vectors with $\|\gamma\|_2^2\le n^5(n^2-1)/12=:R^2$ are enumerated by the Fincke--Pohst algorithm in exact rational arithmetic, testing \eqref{eq:col_feasible} for every $p$.
+Since $\Lambda_{n,k+1}\subset\Lambda_{n,k}$, the existence of a nonzero vector satisfying \eqref{eq:col_feasible} is monotone in $k$, and the least $k$ for which $(\Lambda_{n,k}\cap\Pi(v))\setminus\{0\}=\emptyset$ is $U(n)$.
+
+Two independent implementations (\texttt{anc/kstar\_verify.py} and \texttt{anc/kstar\_enum\_\allowbreak independent.py}) reproduce the upper bounds for $14\le n\le40$ (with floating-point integer programming in \texttt{anc/kstar\_\allowbreak crosscheck/} confirming $n\le33$), writing the certificate \texttt{anc/kstar\_\allowbreak certificates.json}: for each $n$ the reduced basis $B=\{b_0,\dots,b_{r-1}\}$ of $\Lambda_{n,k^*(n)}$, the exact squared Gram--Schmidt norms, and every nonzero lattice vector in the ball $\|\gamma\|_2^2\le R^2$ together with a violated instance $(p,J)$ of \eqref{eq:col_feasible}.
+With Gram--Schmidt orthogonal vectors $b_j = b_j^* + \sum_{i<j} \mu_{ji} b_i^*$, every nonzero $v = \sum_{j=0}^{r-1} x_j b_j \in \Lambda_{n,k^*(n)} \setminus \{0\}$ satisfies
 \[
 \|v\|_2^2 = \sum_{i=0}^{r-1} \Bigl(x_i + \sum_{j>i} \mu_{ji} x_j\Bigr)^2 \|b_i^*\|_2^2 \ge x_{i_{\max}}^2 \|b_{i_{\max}}^*\|_2^2 \ge \min_{0\le i < r} \|b_i^*\|_2^2 ,
 \]
-where $i_{\max} = \max\{i : x_i \ne 0\}$ (so the inner sum vanishes at $i_{\max}$ and $x_{i_{\max}}^2 \ge 1$).
-When $\min_i \|b_i^*\|_2^2 > n^5(n^2-1)/12 =: R^2$, the ball contains no nonzero lattice vector.
-Otherwise, the Fincke--Pohst algorithm recursively enumerates integers $x_i$ with $(x_i - c_i)^2 \|b_i^*\|_2^2 \le \mathrm{rem}_i$ around the rational centers $c_i = -\sum_{j>i} \mu_{ji} x_j$.
-Because the input vectors $b_i$ are integer vectors, all $b_i^*$, $\|b_i^*\|_2^2$, $\mu_{ji}$, and interval endpoints lie in $\mathbb{Q}$, so Fincke--Pohst operates purely in exact rational arithmetic with zero rounding error.
-The script checks that the enumerated vectors are precisely the listed vectors (this happens for $n\in\{20,22,24,26,34,36,38\}$), and checks each violated instance.
-For $n\le33$ the upper bounds were also reproduced by floating-point integer programming (\texttt{anc/kstar\_crosscheck/}).
-The witnesses were found with \texttt{anc/realise.py} and \texttt{anc/anneal2.c}, starting from the squares of \Cref{lem:twin_squares} (\texttt{anc/constructions.py}; an independent implementation of the construction is \texttt{anc/twin\_squares.py}).
-\texttt{anc/kstar\_chain.py} constructs the interleaved-dipole squares of \Cref{prop:chain} across all residue classes ($n\in\{8,12,16,18,20,22,24\}$, every $25\le n\le102$, and $n\in\{199,200,201,202,400\}$, extending the odd construction down to $25\le n\le33$ via $D=H-5$ for $25\le n\le31$ and $D=H-3$ for $n=33$), checks semi-magicness, complementary rows, constant-sign shifted arithmetic-progression swap differences, and every step of \Cref{lem:ap_sums} in exact arithmetic, and evaluates \eqref{eq:box2} in exact integer/rational arithmetic with both the exact $|F_j|$ and the bound $qm^2/96$ (including $j=2D-2$, where $q=D-1<2m$ also satisfies \Cref{lem:ap_sums}); \texttt{anc/kstar\_subset\_sums.py} checks the non-overlapping precursor; \texttt{anc/kstar\_beyond40.py} (calling \texttt{anc/kstar\_upper\_second/lattice.py}, which—like \texttt{anc/kstar\_verify.py}—uses \texttt{DomainMatrix.lll\_transform()} and verifies in exact Python arithmetic that $TB=B_{\mathrm{red}}$ with $\det(B_{\mathrm{red}}B_{\mathrm{red}}^{\mathsf T})=\det(BB^{\mathsf T})>0$) checks the archived witnesses and candidate counts for $41\le n\le46$.
+where $i_{\max} = \max\{i : x_i \ne 0\}$.
+When $\min_i \|b_i^*\|_2^2 > R^2$, the ball contains no nonzero lattice vector; otherwise, Fincke--Pohst recursively enumerates integers $x_i$ with $(x_i - c_i)^2 \|b_i^*\|_2^2 \le \mathrm{rem}_i$ around the rational centres $c_i = -\sum_{j>i} \mu_{ji} x_j$, using exact rational arithmetic with zero rounding error.
 
-\paragraph{Variances.}
-\texttt{anc/variance\_proof.py} derives \eqref{eq:var_identity} symbolically by M\"obius inversion over the $15$ set partitions of $\{1,2,3,4\}$, checks it by enumerating all permutations for random matrices with $N\le7$, computes the invariants \eqref{eq:inv_low}--\eqref{eq:inv_full} symbolically and checks them against the explicit matrices for $3\le n\le25$, and compares the result with the enumeration of all $9!$ arrangements for $n=3$.
-Monte Carlo with $10^8$ arrangements per order ($3\le n\le8$) agrees with the exact means and standard deviations to within $5\times10^{-4}$ relative error (\texttt{anc/mc\_results.json}).
-The densities in \Cref{fig:random_energy} were computed by numerical inversion of the characteristic function \cite{imhof1961}.
+The standalone standard-library script \texttt{anc/kstar\_check\_certificates.py} verifies both directions of \Cref{thm:perm_threshold}(c),(d) in under one second:
+for the upper bounds ($14\le n\le40$), it asserts strict integer types and dimensions, checks that each basis $B$ lies in $\Lambda_{n,k^*(n)}$ and has exact rational Gram determinant $\prod_{i=0}^{r-1}\|b_i^*\|_2^2=\det(B_{\mathrm{std}}B_{\mathrm{std}}^{\mathsf T})$ (certifying index $[\Lambda_{n,k^*(n)}:\mathrm{span}_\Z(B)]=1$), recomputes the exact Fincke--Pohst ball enumeration (matching the listed vectors at $n\in\{20,22,24,26,34,36,38\}$ and confirming emptiness for the remaining $16$ orders), and checks each violated instance $(p,J)$ of \eqref{eq:col_feasible};
+for the lower bounds, it checks in exact integer arithmetic that every archived witness arrangement in \texttt{anc/data\_witnesses\_variances.json} ($5\le n\le13$) and \texttt{anc/kstar\_witnesses.json} ($14\le n\le40$) is a bijection onto $\{1,\dots,N\}$ with all row sums $M(n)$, $\gamma\ne0$, and vanishing binomial moments $\sum_j\binom jr\gamma_j=0$ for $0\le r\le k^*(n)-1$.
 
-\paragraph{Meet-in-the-middle enumeration of $L_4$, $\mathcal{Z}_2(4)$, and $\mathcal{M}_2(4)$.}
-The $16$ cells are split into the top two rows $A$ and the bottom two rows $B$.
-For each of the $\binom{16}{8}=12{,}870$ value sets $V$ and each of the $8!$ bijections $V\to A$ the partial vector of linear statistics (four statistics for $L_4=\mathcal{M}_1(4)$ and $\mathcal{Z}_2(4)$, six for $\mathcal{M}_2(4)$) is packed into a $64$-bit integer key; for the complementary set and each bijection $V^c\to B$ the key of the target minus the partial vector is formed; the two key lists are sorted and merged, and the sum over matching keys of the products of multiplicities gives the exact class size.
-This touches about $1.04\times10^9$ partial vectors instead of $16!\approx2.1\times10^{13}$ arrangements (\texttt{anc/lowmode\_enum.c}).
-The independent NumPy programs \texttt{anc/lowmode\_recount.py} and \texttt{anc/table4\_recount.py} use the same split with a different key packing and tag each half by its number of rows (and the sum of a chosen column) equal to $34$; together with a direct enumeration of the members of $L_4$ whose four rows all sum to $34$, they independently recount $|L_4|$, $|\mathcal{Z}_1(4)|$, $|\mathcal{Z}_2(4)|$, $|\mathcal{M}_2(4)|$, and every entry of \Cref{tab:L4}, while \texttt{anc/gaussian\_estimate.py} verifies the lattice covolumes by Smith normal form and derives the fourth-cumulant Edgeworth expansion symbolically from \Cref{prop:var_identity}.
-
-\texttt{anc/verify\_numbers.py} and \texttt{anc/n3\_lowmode\_proof.py} recompute the remaining small-order counts in exact arithmetic (supplementary local-search scripts are documented in \texttt{anc/README.md}).
+\paragraph{Interleaved dipoles, witness search, and tests beyond $n=40$.}
+The witnesses were found with \texttt{anc/realise.py} and \texttt{anc/anneal2.c}, seeded from the complementary-row squares of \Cref{lem:twin_squares} (\texttt{anc/constructions.py}, independently checked by \texttt{anc/twin\_squares.py}).
+\texttt{anc/kstar\_chain.py} builds the interleaved-dipole squares of \Cref{prop:chain} across all residue classes ($n\in\{8,12,16,18,20,22,24\}$, every $25\le n\le102$, and $n\in\{199,200,201,202,400\}$, extending the odd construction down to $25\le n\le33$ via $D=H-5$ for $25\le n\le31$ and $D=H-3$ for $n=33$), checks semi-magicness, complementary rows, constant-sign shifted arithmetic-progression swap differences, and every step of \Cref{lem:ap_sums} in exact arithmetic, and evaluates \eqref{eq:box2} in exact integer/rational arithmetic with both exact $|F_j|$ and $qm^2/96$ (including $j=2D-2$, where $q=D-1<2m$ also satisfies \Cref{lem:ap_sums}); \texttt{anc/kstar\_subset\_sums.py} checks the non-overlapping precursor.
+Finally, \texttt{anc/kstar\_beyond40.py} (calling \texttt{anc/kstar\_upper\_second/\allowbreak lattice.py}, which—like \texttt{anc/kstar\_verify.py}—uses \texttt{DomainMatrix.lll\_\allowbreak transform()} and checks in exact integer arithmetic that $TB=B_{\mathrm{red}}$ with $\det(B_{\mathrm{red}}B_{\mathrm{red}}^{\mathsf T})=\det(BB^{\mathsf T})>0$ for all $14\le n\le100$) verifies the archived witnesses for $41\le n\le46$, and \texttt{anc/n3\_lowmode\_\allowbreak proof.py} verifies each step of \Cref{prop:n3_lowmode} against all $9!$ arrangements of order $3$.
 
 \section{Interleaved-dipole and complementary-row squares}
 \label{sec:app_twin}
@@ -1300,78 +831,6 @@ The top row sums to $(h+1)(N+1)-A+B-\sum T_++\sum T_-=(2h+1)c=M(n)$, and the lef
 The bottom row and right column then sum to $n(N+1)-M(n)=M(n)$, each inner row and column to $N+1+(n-2)(N+1)/2=M(n)$, and every value $1,\dots,N$ occurs once.
 Bordering shifts the inner square by a constant $\omega$, and $(u+\omega)+(u'+\omega)=N+1$ whenever $u+u'$ equals the previous $N+1$, so earlier complementary relations persist; this gives the complementary rows $\ell,n-1-\ell$ on the columns $\ell+1,\dots,n-2-\ell$ for $0\le\ell\le(n-9)/2$.
 \end{proof}
-
-\section{Derivation of the variance formulas}
-\label{sec:app_variance}
-
-\paragraph{Joint moments.}
-Let $b$ be a vector with $\sum_vb_v=0$, $p_r=\sum_vb_v^r$, and $z$ a uniformly random permutation of $b$.
-For distinct cells, $\E[z_a^4]=p_4/N$, and with $(N)_k=N(N-1)\cdots(N-k+1)$,
-\[
-\E[z_a^3z_b]=\frac{-p_4}{(N)_2},\quad \E[z_a^2z_b^2]=\frac{p_2^2-p_4}{(N)_2},\quad \E[z_a^2z_bz_c]=\frac{2p_4-p_2^2}{(N)_3},\quad \E[z_az_bz_cz_d]=\frac{3p_2^2-6p_4}{(N)_4},
-\]
-by M\"obius inversion of the power sums over set partitions.
-Because $\sum_v b_v = p_1 = 0$, the odd power sum $p_3$ drops out of the four-index expectation $\E[z_a z_b z_c z_d]$: any partition of $\{a,b,c,d\}$ containing a block of size $3$ must have its remaining block of size $1$, contributing a factor of $p_3 p_1 = 0$.
-Write $m_\nu$ for $\E[z_az_bz_cz_d]$ when the equality pattern of $(a,b,c,d)$ is exactly the partition $\nu$ of the positions $\{1,2,3,4\}$, and $m_\lambda=m_\nu$ for any $\nu$ of block type $\lambda$ (e.g.\ $m_{211}$ for $12|3|4$); the displayed moments are $m_4$, $m_{31}$, $m_{22}$, $m_{211}$ and $m_{1111}$.
-
-\paragraph{Evaluation of the M\"obius coefficients in \Cref{prop:var_identity}.}
-From the M\"obius inversion on $\Pi_4$ in the proof of \Cref{prop:var_identity}, the coefficients of the four surviving singleton-free partitions $12|34$, $13|24$, $14|23$ and $1234$ are
-\[
-\begin{aligned}\theta(12|34)=\theta(13|24)=\theta(14|23)&=m_{22}-2m_{211}+m_{1111},\\ \theta(1234)&=m_4-4m_{31}-3m_{22}+12m_{211}-6m_{1111}.\end{aligned}
-\]
-For the centred values $1,\dots,N$, $p_2=N(N^2-1)/12$ and $p_4=N(N^2-1)(3N^2-7)/240$.
-The identities for $p_2, p_4$ give $3p_2^2 - 6p_4 = \frac{1}{240}N(N+1)(5N+7)(N-1)(N-2)(N-3)$, which contains exact factors of $(N-1)(N-2)(N-3)$ cancelling the falling-factorial denominator $(N)_4$, leaving $\E[z_a z_b z_c z_d] = \frac{(N+1)(5N+7)}{240}$; similarly, $2p_4 - p_2^2 = -\frac{1}{720}N(N+1)(5N+7)(N-1)(N-2)(N-3)$ cancels $(N)_3$ in $m_{211}$.
-These coefficients simplify to $N(N^2-1)(5N+6)/720$ and $-N^2(N+1)^2/120$; subtracting $\bigl(\frac{N(N+1)}{12}\tr A\bigr)^2$ gives \eqref{eq:var_identity}.
-
-\paragraph{The invariants.}
-With $\Gamma_{\ell\ell'}=\langle\tilde\varphi_\ell,\tilde\varphi_{\ell'}\rangle$ and $h_c=A_{cc}=\sum_\ell a_{\ell,c}^2$,
-\[
-\tr A=\frac1N\tr\Gamma,\qquad\tr A^2=\frac1{N^2}\sum_{\ell,\ell'}\Gamma_{\ell\ell'}^2,\qquad\sum_aA_{aa}^2=\sum_ch_c^2 .
-\]
-For a line, $(\mathbf 1_L(c)-\frac1n)^2=\frac1{n^2}+(1-\frac2n)\mathbf 1_L(c)$.
-Hence $N^2h_c=x_c^2+y_c^2+\frac2{n^2}+(1-\frac2n)(d_{\mathrm m}+d_{\mathrm a})(c)$ for $\Efour$ and $N^2h_c=\frac{2n+2}{n^2}+(1-\frac2n)(2+d_{\mathrm m}(c)+d_{\mathrm a}(c))$ for $\Efull$, where $d_{\mathrm m},d_{\mathrm a}$ are the diagonal indicators.
-The entries of $\Gamma$ are given in the proof of \Cref{prop:random_energy_moments}.
-The sums needed are $\sum_cx_c^2=\frac{n^2(n^2-1)}{12}$, $\sum_cx_c^4=\frac{n^2(n^2-1)(3n^2-7)}{240}$, $\sum_cx_c^2y_c^2=\bigl(\frac{n(n^2-1)}{12}\bigr)^2$, $\sum_{c\in D}x_c^2=\sum_{c\in D}y_c^2=\frac{n(n^2-1)}{12}$ for either diagonal $D$, $\sum_c(d_{\mathrm m}+d_{\mathrm a})=2n$ and $\sum_c(d_{\mathrm m}+d_{\mathrm a})^2=2n+2\,|D_{\mathrm m}\cap D_{\mathrm a}|$, where $|D_{\mathrm m}\cap D_{\mathrm a}|$ is $1$ for odd and $0$ for even $n$.
-Collecting terms gives the following invariants; where two values are given, the first is for odd and the second for even $n$.
-For $\Efour$:
-\begin{equation}
-\begin{aligned}
-\tr A&=\frac{(n-1)(n^3+n^2+12)}{6n^4},\\
-\tr A^2&=\frac{(n-1)^2(n^6+2n^5+n^4+144)}{72n^8},\qquad\frac{n^8-2n^6+n^4+144n^2-288n+288}{72n^8},\\
-\sum_aA_{aa}^2&=\frac{(n-1)(7n^7+7n^6-13n^5+107n^4+240n^2-720n+720)}{180n^{10}},\\
-&\qquad\frac{7n^8-20n^6+120n^5-107n^4+240n^3-1320n^2+2880n-2160}{180n^{10}}.
-\end{aligned}
-\label{eq:inv_low}
-\end{equation}
-For $\Efull$:
-\begin{equation}
-\begin{aligned}
-\tr A&=\frac{2(n^2-1)}{n^4},\qquad
-\tr A^2=\frac{2(n-1)(n^2+n-1)}{n^8},\ \ \frac{2(n^3-2n+2)}{n^8},\\
-\sum_aA_{aa}^2&=\frac{2(n-1)(2n-1)(n^2+2n-2)}{n^{10}},\ \ \frac{2(2n^4+n^3-10n^2+12n-6)}{n^{10}}.
-\end{aligned}
-\label{eq:inv_full}
-\end{equation}
-
-\section{Witnesses for \texorpdfstring{$k^*(n)=n-1$, $5\le n\le13$}{k*(n)=n-1, 5<=n<=13}}
-\label{sec:app_witnesses}
-
-The arrangement
-\[
-\begin{pmatrix}1&22&11&24&7\\23&3&12&2&25\\18&6&19&17&5\\4&21&14&10&16\\20&9&15&8&13\end{pmatrix}
-\]
-has all row sums $M(5)=65$ and column sums $66,61,71,61,66$, i.e.\ $\gamma=(1,-4,6,-4,1)$ and $P_\gamma=(1-t)^4$; it satisfies the degree-$3$ conditions without being semi-magic.
-The arrangements below have, in the same way, all row sums $M(n)$ and $\gamma_j=(-1)^j\binom{n-1}j$, so $P_\gamma=(1-t)^{n-1}$, and prove $k^*(n)\ge n-1$ for $6\le n\le13$.
-They are also in \texttt{anc/data\_witnesses\_variances.json}; the witnesses for $14\le n\le40$ are in \texttt{anc/kstar\_witnesses.json}.
-
-\medskip
-{\scriptsize\setlength{\arraycolsep}{1.25pt}\renewcommand{\arraystretch}{0.95}
-\noindent\hfill $n=6$\quad$\left(\begin{array}{@{}rrrrrr@{}}30&26&1&17&2&35\\15&3&23&33&28&9\\20&10&34&24&11&12\\14&22&21&4&19&31\\25&32&6&5&27&16\\8&13&36&18&29&7\end{array}\right)$\hfill $n=7$\quad$\left(\begin{array}{@{}rrrrrrr@{}}43&8&28&17&29&14&36\\30&7&12&33&39&35&19\\13&4&48&16&42&32&20\\22&44&10&9&23&49&18\\1&45&31&38&46&3&11\\41&27&37&2&6&15&47\\26&34&24&40&5&21&25\end{array}\right)$\hfill\null\par\medskip
-\noindent\hfill $n=8$\quad$\left(\begin{array}{@{}rrrrrrrr@{}}46&7&49&19&34&2&55&48\\8&64&62&4&3&1&61&57\\54&14&47&26&29&51&28&11\\38&27&42&24&43&37&44&5\\16&53&9&40&35&39&18&50\\52&15&6&59&63&32&21&12\\22&60&10&20&58&36&23&31\\25&13&56&33&30&41&17&45\end{array}\right)$\hfill $n=9$\quad$\left(\begin{array}{@{}rrrrrrrrr@{}}39&14&20&55&65&27&32&41&76\\33&72&71&4&26&50&2&58&53\\5&28&46&69&68&43&62&1&47\\61&13&74&52&10&9&73&56&21\\38&77&51&11&70&36&59&12&15\\19&8&24&3&79&18&80&57&81\\78&40&22&54&44&25&6&63&37\\48&64&60&34&42&30&67&7&17\\49&45&29&31&35&75&16&66&23\end{array}\right)$\hfill\null\par\medskip
-\noindent\hfill $n=10$\quad$\left(\begin{array}{@{}rrrrrrrrrr@{}}88&18&48&77&39&93&9&85&14&34\\25&44&82&52&80&24&89&2&70&37\\38&46&63&75&73&36&27&31&54&62\\26&81&90&45&10&53&64&5&57&74\\97&83&7&22&71&6&72&84&12&51\\19&35&66&20&65&47&40&28&91&94\\50&61&76&3&41&79&92&33&55&15\\16&4&87&8&99&17&67&69&60&78\\98&56&21&96&58&13&43&32&59&29\\49&68&1&23&95&11&86&100&42&30\end{array}\right)$\hfill $n=11$\quad$\left(\begin{array}{@{}rrrrrrrrrrr@{}}108&47&96&27&101&8&31&32&98&67&56\\97&50&73&57&106&52&116&29&1&4&86\\40&109&78&12&100&70&117&68&15&16&46\\115&17&37&105&110&21&45&91&76&36&18\\59&71&103&88&6&42&113&22&51&34&82\\120&20&60&14&118&72&92&13&55&49&58\\10&64&35&114&44&89&75&33&93&66&48\\26&112&63&24&107&2&81&5&94&62&95\\9&54&80&25&77&7&19&69&111&121&99\\65&79&30&11&28&53&102&104&39&119&41\\23&38&61&74&84&3&90&85&83&87&43\end{array}\right)$\hfill\null\par\medskip
-\noindent\hfill $n=12$\quad$\left(\begin{array}{@{}rrrrrrrrrrrr@{}}65&101&75&47&115&52&138&42&133&33&16&53\\79&98&24&13&122&1&144&23&84&18&121&143\\55&8&64&43&116&22&129&92&139&45&60&97\\9&15&111&62&68&76&136&61&128&102&14&88\\10&86&77&72&93&41&58&31&19&118&131&134\\100&67&57&3&37&11&135&40&117&105&113&85\\90&17&112&63&137&12&106&30&130&108&36&29\\142&141&103&74&104&44&78&28&34&21&99&2\\80&20&96&94&126&50&123&87&4&119&32&39\\140&69&120&81&51&46&71&6&56&7&132&91\\66&110&48&83&124&26&89&95&82&25&73&49\\35&127&38&70&107&27&125&5&109&114&54&59\end{array}\right)$\hfill\null\par\medskip
-\noindent\hfill $n=13$\quad$\left(\begin{array}{@{}rrrrrrrrrrrrr@{}}67&120&59&47&117&17&123&8&94&111&167&129&46\\57&4&64&105&124&56&156&41&151&54&96&69&128\\148&10&138&24&130&6&163&12&150&55&127&40&102\\122&65&109&21&147&19&159&26&136&42&80&86&93\\43&52&58&95&165&49&154&33&137&23&146&63&87\\107&99&110&81&60&31&168&1&149&61&39&114&85\\66&143&142&88&38&53&164&11&133&76&62&78&51\\157&118&74&104&119&18&162&7&84&92&112&22&36\\20&161&75&73&116&15&169&34&106&27&100&70&139\\50&77&90&48&152&3&166&16&140&98&68&126&71\\89&82&144&79&145&9&158&13&135&30&101&5&115\\72&125&83&29&153&35&132&14&141&113&45&131&32\\108&37&25&91&134&2&155&97&44&103&28&160&121\end{array}\right)$\hfill\null\par\medskip
-}
 
 
 \end{document}

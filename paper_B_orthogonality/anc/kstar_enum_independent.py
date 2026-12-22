@@ -8,11 +8,11 @@ Written separately from kstar_verify.py (which uses SymPy's LLL and its own Finc
 reduction in rational arithmetic (delta = 99/100), exact Gram--Schmidt data, and a Schnorr--Euchner style
 enumeration of all vectors of Lambda_{n,k} = {gamma in Z^n : (t-1)^{k+1} | P_gamma} with
 ||gamma||_2^2 <= R^2 = n^5(n^2-1)/12 (the l2 bound of the majorisation lemma).  Each vector found is tested
-against the inequalities (10): for every p, the p largest entries sum to at most pn(N-pn)/2 and the p smallest
-to at least -pn(N-pn)/2.  At k = k*(n) no nonzero vector satisfies (10), which proves k*(n) <= k.
+against the inequalities (4): for every p, the p largest entries sum to at most pn(N-pn)/2 and the p smallest
+to at least -pn(N-pn)/2.  At k = k*(n) no nonzero vector satisfies (4), which proves k*(n) <= k.
 
 The certificate records, for each n: k, the reduced basis, the exact squared Gram--Schmidt norms, R^2, and every
-nonzero vector of the ball with a violated instance (p, sign, J) of (10) with p minimal.  It is checked by
+nonzero vector of the ball with a violated instance (p, sign, J) of (4) with p minimal.  It is checked by
 kstar_check_certificates.py.
 """
 import json, math, os, sys
@@ -86,7 +86,7 @@ def enumerate_ball(B, mu, nrm, R2):
 
 
 def violation(g, n):
-    """Minimal p (and sign, column set J) with |sum_{j in J} g_j| > pn(N-pn)/2, or None if g satisfies (10)."""
+    """Minimal p (and sign, column set J) with |sum_{j in J} g_j| > pn(N-pn)/2, or None if g satisfies (4)."""
     N = n * n
     up = sorted(range(n), key=lambda j: -g[j]); dn = sorted(range(n), key=lambda j: g[j])
     for p in range(1, n + 1):
@@ -116,7 +116,7 @@ def main():
         k = KSTAR[n]
         B, nrm, R2, vecs = run(n, k)
         viol = [violation(g, n) for g in vecs]
-        assert all(v is not None for v in viol), 'a vector satisfies (10): k*(%d) <= %d is not proved' % (n, k)
+        assert all(v is not None for v in viol), 'a vector satisfies (4): k*(%d) <= %d is not proved' % (n, k)
         print('n=%d k=%d rank=%d min|b*|^2/R^2=%.3f vectors_in_ball=%d feasible=0 p_needed=%s'
               % (n, k, len(B), float(min(nrm) / R2), len(vecs), sorted({v[0] for v in viol})), flush=True)
         cert[str(n)] = {'k': k, 'R2': str(R2), 'basis': B, 'gs_norms_sq': [str(t) for t in nrm],

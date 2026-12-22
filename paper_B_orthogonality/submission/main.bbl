@@ -33,19 +33,6 @@ Matthias Beck and Thomas Zaslavsky.
 \newblock Inside-out polytopes.
 \newblock {\em Advances in Mathematics}, 205(1):134--162, 2006.
 
-\bibitem{bloemena1964}
-A.~R. Bloemena.
-\newblock {\em Sampling from a Graph}, volume~2 of {\em Mathematical Centre
-  Tracts}.
-\newblock Mathematisch Centrum, Amsterdam, 1964.
-
-\bibitem{bolthausen1984}
-Erwin Bolthausen.
-\newblock An estimate of the remainder in a combinatorial central limit
-  theorem.
-\newblock {\em Zeitschrift f{\"u}r Wahrscheinlichkeitstheorie und Verwandte
-  Gebiete}, 66:379--386, 1984.
-
 \bibitem{bombieri1987low}
 E.~Bombieri and J.~D. Vaaler.
 \newblock Polynomials with low height and prescribed vanishing.
@@ -68,31 +55,6 @@ Peter Borwein, Tam{\'a}s Erd{\'e}lyi, and G{\'e}za K{\'o}s.
 Peter Borwein and Michael~J. Mossinghoff.
 \newblock Polynomials with height 1 and prescribed vanishing at 1.
 \newblock {\em Experimental Mathematics}, 9(3):425--433, 2000.
-
-\bibitem{cameron2013signatura}
-Ian Cameron, Adam Rogers, and Peter~D. Loly.
-\newblock Signatura of magic and {L}atin integer squares: isentropic clans and
-  indexing.
-\newblock {\em Discussiones Mathematicae Probability and Statistics},
-  33(1-2):121--149, 2013.
-
-\bibitem{canfield2010asymptotic}
-E.~Rodney Canfield and Brendan~D. McKay.
-\newblock Asymptotic enumeration of integer matrices with large equal row and
-  column sums.
-\newblock {\em Combinatorica}, 30:655--680, 2010.
-
-\bibitem{daniels1944}
-H.~E. Daniels.
-\newblock The relation between measures of correlation in the universe of
-  sample permutations.
-\newblock {\em Biometrika}, 33(2):129--135, 1944.
-
-\bibitem{eberhard2019additive}
-Sean Eberhard, Freddie Manners, and Rudi Mrazovi{\'c}.
-\newblock Additive triples of bijections, or the toroidal semiqueens problem.
-\newblock {\em Journal of the European Mathematical Society}, 21:441--463,
-  2019.
 
 \bibitem{ehrhart1973magic}
 Eug{\`e}ne Ehrhart.
@@ -118,32 +80,6 @@ Bernard Fr{\'e}nicle~de Bessy.
   Messieurs de l'Acad{\'e}mie Royale des Sciences}, pages 423--483. Imprimerie
   Royale, Paris, 1693.
 
-\bibitem{gardner1976}
-Martin Gardner.
-\newblock Mathematical games: A breakthrough in magic squares, and the first
-  perfect magic cube.
-\newblock {\em Scientific American}, 234(1):118--123, 1976.
-
-\bibitem{hoeffding1951}
-Wassily Hoeffding.
-\newblock A combinatorial central limit theorem.
-\newblock {\em Annals of Mathematical Statistics}, 22(4):558--566, 1951.
-
-\bibitem{hubert1987assignment}
-Lawrence Hubert.
-\newblock {\em Assignment Methods in Combinatorial Data Analysis}.
-\newblock Marcel Dekker, New York, 1987.
-
-\bibitem{imhof1961}
-J.~P. Imhof.
-\newblock Computing the distribution of quadratic forms in normal variables.
-\newblock {\em Biometrika}, 48(3/4):419--426, 1961.
-
-\bibitem{kuperberg2017probabilistic}
-Greg Kuperberg, Shachar Lovett, and Ron Peled.
-\newblock Probabilistic existence of regular combinatorial structures.
-\newblock {\em Geometric and Functional Analysis}, 27:919--972, 2017.
-
 \bibitem{loly2004invariance}
 Peter~D. Loly.
 \newblock The invariance of the moment of inertia of magic squares.
@@ -161,12 +97,6 @@ Peter~D. Loly, Ian Cameron, Walter Trump, and Daniel Schindel.
 \newblock Magic square spectra.
 \newblock {\em Linear Algebra and its Applications}, 430(10):2659--2680, 2009.
 
-\bibitem{mantel1967}
-Nathan Mantel.
-\newblock The detection of disease clustering and a generalized regression
-  approach.
-\newblock {\em Cancer Research}, 27:209--220, 1967.
-
 \bibitem{mathewson_gems}
 Kyle~Elliott Mathewson.
 \newblock Magic gems: Convex hulls of lifted magic squares.
@@ -180,36 +110,15 @@ Maurice Mignotte.
   volume~56 of {\em London Mathematical Society Lecture Note Series}, pages
   364--371. Cambridge University Press, Cambridge, 1982.
 
-\bibitem{motoo1957}
-Minoru Motoo.
-\newblock On the {H}oeffding's combinatorial central limit theorem.
-\newblock {\em Annals of the Institute of Statistical Mathematics}, 8:145--154,
-  1957.
-
-\bibitem{noether1949}
-Gottfried~E. Noether.
-\newblock On a theorem by {W}ald and {W}olfowitz.
-\newblock {\em Annals of Mathematical Statistics}, 20:455--458, 1949.
-
 \bibitem{nordgren2012properties}
 R.~P. Nordgren.
 \newblock On properties of special magic square matrices.
 \newblock {\em Linear Algebra and its Applications}, 437(8):2009--2025, 2012.
 
-\bibitem{nordgren2014spectra}
-R.~P. Nordgren.
-\newblock Spectra of order-4 special magic squares.
-\newblock {\em Linear Algebra and its Applications}, 458:80--98, 2014.
-
 \bibitem{pickover2002zen}
 Clifford~A. Pickover.
 \newblock {\em The Zen of Magic Squares, Circles, and Stars}.
 \newblock Princeton University Press, 2002.
-
-\bibitem{pinn1998number}
-K.~Pinn and C.~Wieczerkowski.
-\newblock Number of magic squares from parallel tempering {M}onte {C}arlo.
-\newblock {\em International Journal of Modern Physics C}, 9(4):541--546, 1998.
 
 \bibitem{rogers2004inertia}
 Adam Rogers and Peter~D. Loly.
@@ -232,17 +141,6 @@ Richard~P. Stanley.
 \newblock Linear homogeneous {D}iophantine equations and magic labelings of
   graphs.
 \newblock {\em Duke Mathematical Journal}, 40:607--632, 1973.
-
-\bibitem{trump2012enumeration}
-Walter Trump.
-\newblock Notes on magic squares and cubes.
-\newblock \url{https://www.trump.de/magic-squares/}.
-\newblock Accessed March 2026.
-
-\bibitem{waldwolfowitz1944}
-Abraham Wald and Jacob Wolfowitz.
-\newblock Statistical tests based on permutations of the observations.
-\newblock {\em Annals of Mathematical Statistics}, 15(4):358--372, 1944.
 
 \bibitem{ward1980vector}
 James~E. Ward, III.

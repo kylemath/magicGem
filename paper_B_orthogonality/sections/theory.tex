@@ -1,80 +1,7 @@
-\section{Moment conditions and the permutation threshold}
+\section{The permutation threshold}
 \label{sec:theory}
 
-\subsection{Moment conditions}
-\label{sec:theory_hierarchy}
-
-For a centred $f\in\mathcal F$ let $\gamma_j(f)=\sum_if_{ij}$ and $\rho_i(f)=\sum_jf_{ij}$ be its column and row sums; for $f=z(S)$ these are the deviations $\gamma,\rho$ of $S$.
-For $\gamma\in\R^n$ put $P_\gamma(t)=\sum_{j=0}^{n-1}\gamma_jt^j$.
-
-\begin{definition}[Degree-$k$ conditions]
-\label{def:degree_k}
-A centred $f\in\mathcal F$ satisfies the \emph{degree-$k$ conditions} ($k\ge1$) if $\langle x^{m},f\rangle=\langle y^{m},f\rangle=0$ for $1\le m\le k$.
-For $f=z(S)$ these read $\sum_{i,j}z_{ij}x_j^m=\sum_{i,j}z_{ij}y_i^m=0$.
-\end{definition}
-
-\begin{lemma}[Polynomial form]
-\label{lem:poly_form}
-If $\varphi$ depends only on the column index, $\langle\varphi,f\rangle=\frac1N\sum_j\varphi(j)\gamma_j(f)$; similarly for rows.
-For $\gamma\in\R^{n}$ and $k\ge0$ the following are equivalent:
-(i)~$\sum_jx_j^{m}\gamma_j=0$ for $0\le m\le k$;
-(ii)~$\sum_j\binom{j}{r}\gamma_j=0$ for $0\le r\le k$;
-(iii)~$(t-1)^{k+1}$ divides $P_\gamma(t)$.
-Hence a centred $f$ satisfies the degree-$k$ conditions if and only if $(t-1)^{k+1}$ divides both $P_{\gamma(f)}$ and $P_{\rho(f)}$.
-\end{lemma}
-
-\begin{proof}
-The first statement is $\sum_{i,j}\varphi(j)f_{ij}=\sum_j\varphi(j)\gamma_j(f)$.
-The families $(x_j^{m})_{m\le k}$ and $(\binom{j}{r})_{r\le k}$ both span the restrictions to $\{0,\dots,n-1\}$ of the polynomials of degree at most $k$ in $j$, so (i)$\Leftrightarrow$(ii); and $P_\gamma(t)=\sum_{r}\bigl(\sum_j\binom jr\gamma_j\bigr)(t-1)^{r}$ is the Taylor expansion at $t=1$, so (ii)$\Leftrightarrow$(iii).
-The case $m=0$ of (i) holds for every centred $f$.
-\end{proof}
-
-\begin{proposition}[Moment conditions]
-\label{prop:hierarchy}
-Let $n\ge3$ and let $f\in\mathcal F$ be centred.
-\begin{enumerate}
-\item[(a)] If $\gamma(f)=\rho(f)=0$, then $\langle a(x)+b(y),f\rangle=0$ for all functions $a,b$ on $\{x_0,\dots,x_{n-1}\}$; in particular $f$ satisfies the degree-$k$ conditions for every $k$.
-For $f=z(S)$ with $S$ magic, also $\langle a(x)+b(y)+c_1\mathbf 1_{D_{\mathrm m}}+c_2\mathbf 1_{D_{\mathrm a}},z\rangle=0$.
-\item[(b)] If $k\ge n-1$, the degree-$k$ conditions imply $\gamma(f)=\rho(f)=0$.
-\item[(c)] If $1\le k\le n-2$, the function $f_{ij}=\frac1n(-1)^{j}\binom{k+1}{j}$ ($0\le j\le k+1$), $f_{ij}=0$ ($j>k+1$), satisfies the degree-$k$ conditions but not the degree-$(k+1)$ conditions, and $\gamma(f)\ne0$.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-(a) is the first statement of \Cref{lem:poly_form}.  (b) A nonzero polynomial of degree at most $n-1$ is not divisible by $(t-1)^{n}$.  (c) Here $\rho(f)=0$ and $P_{\gamma(f)}(t)=(1-t)^{k+1}$.
-\end{proof}
-
-Part (a) contains the vanishing of the centre of mass $\sum_cz_c(x_c,y_c)$ and of all axial moments $\sum_cz_cx_c^m$, $\sum_cz_cy_c^m$ of a semi-magic square, in the spirit of the multipole analysis of a magic cube by Rogers and Loly \cite{rogers2005multipole}.
-Parts (b) and (c) are the invertibility of a Vandermonde matrix.
-The mixed moments are not determined by the line sums:
-
-\begin{remark}[Mixed moments]
-\label{rem:product_inertia}
-The magic square with rows $(1,6,11,16)$, $(8,15,2,9)$, $(12,3,14,5)$, $(13,10,7,4)$ (square $\#45$ in the Fr\'enicle numbering of \cite{mathewson_gems}) has mixed moment $\sum_cz_cx_cy_c=60$ (Loly's product of inertia).
-Among the $880$ magic squares of order $4$ up to $D_4$, the mixed moment $\sum_cz_cx_cy_c$ is nonzero for $824$ and takes $48$ distinct absolute values between $0$ and $60$, and the mixed moments $\sum_cz_cx_c^2y_c$, $\sum_cz_cx_cy_c^2$ are nonzero for $623$ and $773$ of them.
-For $n=3$ the mixed moment $\sum_cz_cx_cy_c$ vanishes for all eight magic squares, because $s_c+s_{-c}=10$ for centrally opposite cells, so $z$ is odd under $(x,y)\mapsto(-x,-y)$ while $xy$ is even.
-\end{remark}
-
-\begin{corollary}[Loly's invariant {\cite{loly2004invariance}}]
-\label{cor:loly}
-Let $I(S)=\sum_{i,j}s_{ij}(x_{j}^{2}+y_{i}^{2})$ be the moment of inertia about the centre of the masses $s_{ij}$ placed at $(x_j,y_i)$.  For every arrangement,
-\begin{equation}
-I(S)=N\,\langle x^{2}+y^{2},z\rangle+\frac{n^{2}(n^{4}-1)}{12}
-=\sum_j x_j^{2}\gamma_j+\sum_i y_i^{2}\rho_i+\frac{n^{2}(n^{4}-1)}{12}.
-\label{eq:loly_identity}
-\end{equation}
-Hence $I(S)=n^{2}(n^{4}-1)/12$ if and only if the single condition $\langle x^2+y^2,z\rangle=0$ holds; it is implied by the degree-$2$ conditions, hence by the semi-magic property.
-\end{corollary}
-
-\begin{proof}
-Substitute $s_{ij}=z_{ij}+\frac{N+1}2$ and use \Cref{lem:variances} and \Cref{lem:poly_form}: $\frac{N+1}2\sum_{i,j}(x_j^{2}+y_i^{2})=\frac{N+1}2\cdot\frac{n^{2}(n^{2}-1)}{6}$.
-\end{proof}
-
-Loly's derivation uses the row and column sums in the same way \cite{loly2004invariance}.
-The single condition is much weaker than the degree-$2$ conditions: for $n=3$, $24{,}192$ of the $9!$ arrangements have $I=60$, while $72$ (the semi-magic squares, \Cref{rem:n3_enum}) satisfy the degree-$2$ conditions.
-The energy $\Efour$ of \eqref{eq:Elow} combines the degree-$1$ conditions with the two diagonal conditions: $\Efour=\langle x,z\rangle^2+\langle y,z\rangle^2+(\delta_{\mathrm m}^2+\delta_{\mathrm a}^2)/N^2$.
-
-\subsection{The permutation threshold}
+\subsection{The filtrations and main theorem}
 \label{sec:kstar}
 
 By \Cref{prop:hierarchy}, for real-valued $f$ the degree-$k$ conditions force equal row and column sums exactly when $k\ge n-1$.
@@ -120,7 +47,7 @@ The question is therefore how large $k$ can be for vectors that are column-devia
 
 Part (a) is Schur's bound on real zeros applied to $P_\gamma$ (\Cref{lem:schur}) and does not use that $\gamma$ comes from an arrangement beyond the bound $\|\gamma\|_1\le n^4/4$ of \Cref{lem:col_feasible}; the constant $2\sqrt2$ is about $2.83$.
 It is below $n-1$ from $n=24$ on, gives $k^*(n)\le n-3$ from $n=27$ on and improves on (c) from $n=30$ on; at $n=40$ and $n=100$ it gives $32$ and $58$, against the exact value $26$ and the uncertified computed upper bound $U(100)=45$ (\Cref{fig:kstar}).
-In part (c) the lower bounds rest on witness arrangements checked in exact arithmetic (printed in Appendix~\ref{sec:app_witnesses} for $n\le13$ and documented in Appendix~\ref{sec:appendix} for $14\le n\le17$), while the upper bounds are proved by hand.
+In part (c) the lower bounds rest on witness arrangements checked in exact arithmetic (displayed inline for $n=3,4$ and archived in \texttt{anc/} for $5\le n\le17$; Appendix~\ref{sec:appendix}), while the upper bounds are proved by hand.
 Part (d) is computer-assisted: its upper bounds come from an exact lattice enumeration backed by an arithmetic certificate, and its lower bounds from witness arrangements found by computer search and checked in exact arithmetic (\Cref{sec:kstar_exact}).
 
 \subsection{Proof of the upper bound}
@@ -328,7 +255,7 @@ For small orders not covered by \Cref{prop:chain}, simpler complementary-row squ
 \begin{pmatrix}12&3&9&10\\14&2&5&13\\1&11&16&6\\8&15&7&4\end{pmatrix}\ \ \gamma=(1,-3,3,-1),\ \rho=0.
 \]
 In both cases $P_\gamma=(1-t)^{n-1}$ and $P_\rho\in\{0,-2(1-t)^2\}$, so the degree-$(n-2)$ conditions hold; moreover, the $4\times4$ witness also has both main diagonals summing to $M(4)=34$ ($\delta_{\mathrm m}=\delta_{\mathrm a}=0$), so it lies in $\mathcal{M}_2(4)\setminus\mathcal{M}_3(4)$ and proves $k_{\mathrm{mag}}^*(4)=3=k^*(4)$ alongside $k^*(3)=2$.
-For $5\le n\le13$ we found arrangements with $\rho=0$ and $\gamma_j=(-1)^j\binom{n-1}j$, i.e.\ $P_\gamma=(1-t)^{n-1}$ (Appendix~\ref{sec:app_witnesses}).
+For $5\le n\le13$ we found witness arrangements with $\rho=0$ and $\gamma_j=(-1)^j\binom{n-1}j$, i.e.\ $P_\gamma=(1-t)^{n-1}$, archived in \texttt{anc/data\_witnesses\_variances.json} and verified in exact integer arithmetic by \texttt{anc/kstar\_check\_certificates.py} (Appendix~\ref{sec:appendix}).
 
 \emph{The lattices $\Lambda_{n,n-2}$ and $\Lambda_{n,n-3}$.}  $\Lambda_{n,n-2}$ has rank $1$ and is spanned by $v=\bigl((-1)^j\binom{n-1}j\bigr)_j$.  If $\gamma=av\ne0$ with $a\in\Z$, then $\max_j|\gamma_j|\ge\binom{n-1}{\lfloor(n-1)/2\rfloor}$, which exceeds $n^2(n-1)/2$ for $n\ge14$, contradicting \Cref{lem:col_feasible}.
 (At $n=14$, $\binom{13}6=1716>1274$; passing from $n$ to $n+1$ multiplies the left side by $2$ for even $n$ and by $2n/(n+1)\ge15/8$ for odd $n\ge15$, and the right side by $(n+1)^2/(n(n-1))$, which decreases in $n$ and equals $225/182<15/8$ at $n=14$.)
@@ -400,3 +327,36 @@ This near-extremal example illustrates why \Cref{conj:lattice} is delicate: memb
 Beyond $n=40$ the computed values of $U(n)$ remain uncertified upper-bound candidates (two enumeration pipelines—both verified for exact LLL unimodularity across $14\le n\le100$—agree for every $n\le100$, labeled ``not certified'' in \Cref{fig:kstar} because the Fincke--Pohst tree visits millions of nodes, precluding a compact exported certificate; for instance $U(50)=30$, $U(80)=39$, and $U(100)=45$).
 In \Cref{fig:kstar}(b), $k^*(n)/\sqrt n$ (and $U(n)/\sqrt n$ beyond $n=40$) grows from $3.2$ at $n=14$ to $4.5$ at $n=100$, while the same values divided by $\sqrt{n\log n}$ stay between $2.06$ and $2.18$ for $20\le n\le100$.
 These data do not discriminate between the orders $\sqrt n$ and $\sqrt{n\log n}$: by \Cref{sec:kstar_upper}, the unconditional pigeonhole bound already gives $U(n)\ge(\sqrt{12}-o(1))\sqrt n\approx3.46\sqrt n$ (with cyclotomic constructions suggesting constants up to $\sqrt{24}\approx4.90$), so a steady rise of $U(n)/\sqrt n$ across $n\le100$ is expected even if $U(n)$ is of order $\sqrt n$.
+
+\subsection{The diagonal-balanced slice at small orders}
+\label{sec:magic_slice}
+
+Because $\mathcal{M}_k(n)=\mathcal{Z}_k(n)\cap\{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}$, we always have $k_{\mathrm{mag}}^*(n)\le k^*(n)$.
+At order $3$, adjoining the two main diagonals strictly lowers the collapse threshold below $k^*(3)=2$.
+
+\begin{proposition}
+\label{prop:n3_lowmode}
+For $n=3$, every arrangement in $\mathcal{M}_1(3)$ is magic; hence $k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$.
+\end{proposition}
+
+\begin{proof}
+Write the centred entries $z_c=s_c-5\in\{-4,\dots,4\}$ as $\left(\begin{smallmatrix}a&b&c\\d&e&f\\g&h&i\end{smallmatrix}\right)$, so that $\sum_cz_c=0$, $\sum_cz_c^2=60$, and every line sum of $z$ is the deviation of that line.
+The degree-$1$ conditions with $\sum_j\gamma_j=\sum_i\rho_i=0$ give $\gamma=(\xi,-2\xi,\xi)$ and $\rho=(\eta,-2\eta,\eta)$, and the diagonal conditions give $a+e+i=c+e+g=0$.
+The middle row, the middle column and the two diagonals cover every cell once and the centre three more times, so $3e=-2(\xi+\eta)$; as $e$ is an integer, $\xi+\eta=3\kappa$ and $e=-2\kappa$ with $\kappa\in\Z$.
+Put $a'=a-\kappa$, $c'=c-\kappa$, $\xi'=\xi-\kappa$, $\eta'=\eta-\kappa$, so that $\xi'+\eta'=\kappa$.
+The diagonals give $i=\kappa-a'$, $g=\kappa-c'$; the first and last rows (sum $\eta$) and columns (sum $\xi$) then give
+\[
+z=\begin{pmatrix}\kappa+a'&-\xi'-a'-c'&\kappa+c'\\-\eta'-a'+c'&-2\kappa&-\eta'+a'-c'\\\kappa-c'&-\xi'+a'+c'&\kappa-a'\end{pmatrix},
+\qquad
+\sum_cz_c^2=2\bigl(4\kappa^2+3(a'^2+c'^2)+\xi'^2+\eta'^2\bigr),
+\]
+so $4\kappa^2+3(a'^2+c'^2)+\xi'^2+\eta'^2=30$.
+Because the four corners of $z$ equal $\kappa\pm a'$ and $\kappa\pm c'$, pairwise distinctness of the nine arrangement entries forces $a',c'\in\Z\setminus\{0\}$ with $|a'|\ne|c'|$, whence $a'^2+c'^2\ge 1^2+2^2=5$.
+Therefore $4\kappa^2+\xi'^2+\eta'^2$ is a multiple of $3$ and at most $15$, and $a'^2+c'^2=10-(4\kappa^2+\xi'^2+\eta'^2)/3$.
+So $|\kappa|\le1$.
+If $|\kappa|=1$, then $\xi'+\eta'=\pm1$ makes $\xi'^2+\eta'^2$ odd, so $4\kappa^2+\xi'^2+\eta'^2\in\{9,15\}$ (as it is at least $5$) and $\xi'^2+\eta'^2\in\{5,11\}$; $11$ is not a sum of two squares, and $\xi'^2+\eta'^2=5$ gives $a'^2+c'^2=7$, which is not either.
+So $\kappa=0$, $\eta'=-\xi'$, and $2\xi'^2\le15$ divisible by $3$ forces $\xi'=0$.
+Hence $\xi=\eta=0$: all rows, columns and diagonals have deviation $0$, and $S$ is magic.
+\end{proof}
+
+At order $4$, however, this drop disappears: the explicit $4\times4$ witness displayed in \Cref{sec:kstar_exact} has $\rho=0$, $\gamma=(1,-3,3,-1)$, and both main diagonals summing to $M(4)=34$, so it lies in $\mathcal{M}_2(4)\setminus\mathcal{M}_3(4)$ and establishes $k_{\mathrm{mag}}^*(4)=3=k^*(4)$.

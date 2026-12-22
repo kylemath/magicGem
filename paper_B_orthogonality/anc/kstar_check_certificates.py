@@ -7,7 +7,7 @@
    to lie in Lambda_{n,k}, and to preserve the exact rational Gram determinant of the standard basis
    {t^i (t-1)^{k+1}} (certifying index 1). The vector list of each n is checked to be complete: empty if
    min |b_i*|^2 > R^2, else equal to the exact rational Fincke--Pohst enumeration of all nonzero lattice
-   vectors (v and -v both listed) with |v|^2 <= R^2; and each listed vector violates eq. (10) on a valid
+   vectors (v and -v both listed) with |v|^2 <= R^2; and each listed vector violates eq. (4) on a valid
    subset J subset {0,...,n-1} of size p (1 <= p < n) with no duplicate or out-of-range indices.
 
 2. Lower-bound witnesses (5 <= n <= 13 in data_witnesses_variances.json; 14 <= n <= 40 in kstar_witnesses.json):
@@ -105,9 +105,9 @@ def verify_all(cert, wit_small, wit_14_40):
             assert type(p) is int and 1 <= p < n and sgn in ('+', '-')
             assert isinstance(J, list) and len(J) == p and len(set(J)) == p and all(type(j) is int and 0 <= j < n for j in J)
             s = sum(g[j] for j in J) * (1 if sgn == '+' else -1)
-            assert 2 * s > p * n * (N - p * n), 'listed vector satisfies (10)'
+            assert 2 * s > p * n * (N - p * n), 'listed vector satisfies (4)'
         certified_k[n] = k
-        tail = ', each violates (10)' if c['vectors'] else ''
+        tail = ', each violates (4)' if c['vectors'] else ''
         print('n=%d k=%d: basis of Lambda_{n,k} ok, min|b*|^2/R^2 = %.3f, %d vectors in the ball (%s)%s'
               % (n, k, float(min(nrm) / R2), len(c['vectors']),
                  'min |b*|^2 > R^2' if min(nrm) > R2 else 'complete by enumeration', tail))
