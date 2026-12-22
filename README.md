@@ -28,10 +28,10 @@ is a polyhedral sculpture—the **Magic Gem** of $S$. This repository is the can
 
 | Paper | Title & Directory | Venues & Status | Compiled PDF | Exact Verification Suite |
 | :--- | :--- | :--- | :--- | :--- |
-| **Paper A** | *Magic Gems: Convex Hulls of Lifted Magic Squares* (`paper_A_gems/`) | `arXiv:2512.09170` · *Experimental Mathematics* (`263179413`) | [`paperA.pdf`](paperA.pdf) | `python3 paper_A_gems/anc/verify_paper_a.py` |
-| **Paper B** | *Polynomial Moments of Magic Squares and the Permutation Threshold* (`paper_B_orthogonality/`) | arXiv Preprint Ready · *The Electronic Journal of Combinatorics* (submission ready) | [`paperB.pdf`](paperB.pdf) | `python3 paper_B_orthogonality/anc/kstar_check_certificates.py` · `bash paper_B_orthogonality/anc/run_all.sh` |
-| **Paper C** | *Balance in Inequality: Testing the Physical Equilibrium, Precession, and Structural Stability of Magic Gems* (`paper_C_mechanics/`) | arXiv (`submit/8319388`) · *Journal of Mathematics and the Arts* (`263584067`) | [`paperC.pdf`](paperC.pdf) | `python3 paper_C_mechanics/anc/verify_paper_c.py` |
-| **Paper D** | *Spectral Energy Landscapes, Multiscale Window Entropies, and Continuous Bubble Relaxation of Magic Squares* (`paper_D_solver/`) | Manuscript & arXiv Archive Ready | [`paperD.pdf`](paperD.pdf) | `python3 paper_D_solver/anc/verify_paper_d.py` |
+| **Paper A** | *Magic Gems: Convex Hulls of Lifted Magic Squares* (`paper_A_gems/`) | `arXiv:2512.09170` · Under review at *Experimental Mathematics* | [`paperA.pdf`](paperA.pdf) | `python3 paper_A_gems/anc/verify_paper_a.py` |
+| **Paper B** | *Polynomial Moments of Magic Squares and the Permutation Threshold* (`paper_B_orthogonality/`) | arXiv Preprint Ready · Submission ready for *The Electronic Journal of Combinatorics* | [`paperB.pdf`](paperB.pdf) | `python3 paper_B_orthogonality/anc/kstar_check_certificates.py` · `bash paper_B_orthogonality/anc/run_all.sh` |
+| **Paper C** | *Balance in Inequality: Testing the Physical Equilibrium, Precession, and Structural Stability of Magic Gems* (`paper_C_mechanics/`) | Under review at *Journal of Mathematics and the Arts* | [`paperC.pdf`](paperC.pdf) | `python3 paper_C_mechanics/anc/verify_paper_c.py` |
+| **Paper D** | *Spectral Energy Landscapes, Multiscale Window Entropies, and Continuous Bubble Relaxation of Magic Squares* (`paper_D_solver/`) | Exploratory Draft (on back burner) | [`paperD.pdf`](paperD.pdf) | `python3 paper_D_solver/anc/verify_paper_d.py` |
 
 ---
 

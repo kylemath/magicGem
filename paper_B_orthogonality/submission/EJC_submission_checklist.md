@@ -8,7 +8,8 @@
 ## 1. Files for Initial Submission
 - **Manuscript PDF (upload as main submission):** [paperB.pdf](file:///Users/kylemathewson/MagicGem/paper_B_orthogonality/paperB.pdf) *(34 pages, 3 figures, 4 tables; 0 LaTeX/BibTeX warnings, 0 overfull hboxes)*
 - **Cover letter / Comments to the Editor:** [cover_letter_EJC.txt](file:///Users/kylemathewson/MagicGem/paper_B_orthogonality/submission/cover_letter_EJC.txt)
-- **LaTeX source:** Not required at initial submission (keep [paperB_arxiv.tar.gz](file:///Users/kylemathewson/MagicGem/paper_B_orthogonality/paperB_arxiv.tar.gz) for arXiv posting and `anc/` public at `https://github.com/kylemath/magicGem`).
+- **LaTeX source:** Not required at initial submission (keep [paperB_arxiv.tar.gz](file:///Users/kylemathewson/MagicGem/paper_B_orthogonality/paperB_arxiv.tar.gz) for arXiv posting and `anc/` public at `https://github.com/kylemath/magicGem/tree/main/paper_B_orthogonality/anc`).
+- **OJS policy confirmations:** Confirm compliance with E-JC's 3-month per-author submission-frequency rule (at most one submission per author every three months) and consent to E-JC editors optionally using AI tools for a final pre-publication check.
 
 ---
 
