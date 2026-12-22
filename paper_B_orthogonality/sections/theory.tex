@@ -88,7 +88,7 @@ Because the deviations of an arrangement are integers of bounded size, both filt
 \begin{definition}
 \label{def:kstar}
 For $n\ge3$, the \emph{permutation threshold} $k^*(n)$ is the least $k\ge1$ such that $\mathcal{Z}_k(n)=\mathcal{Z}_{n-1}(n)$ (every arrangement of order $n$ satisfying the degree-$k$ conditions is semi-magic), and the \emph{magic permutation threshold} $k_{\mathrm{mag}}^*(n)\le k^*(n)$ is the least $k\ge1$ such that $\mathcal{M}_k(n)=\mathcal{M}_{n-1}(n)$.
-A \emph{witness} for $k^*(n)\ge K$ is an arrangement in $\mathcal{Z}_{K-1}(n)$ that is not semi-magic.
+A \emph{witness} for $k^*(n)\ge K$ is an arrangement in $\mathcal{Z}_{K-1}(n)$ that is not semi-magic (and analogously in $\mathcal{M}_{K-1}(n)\setminus\mathcal{M}_{n-1}(n)$ for $k_{\mathrm{mag}}^*(n)\ge K$).
 \end{definition}
 
 By \Cref{prop:hierarchy}(b), $k^*(n)\le n-1$.
@@ -151,7 +151,7 @@ Let $\gamma\in\Z^{n}\setminus\{0\}$ with $(t-1)^{K}\mid P_\gamma$ for some $K\ge
 By a theorem of Schur \cite{schur1933} (see \cite[(1.4)]{erdosturan1950}), a real or complex polynomial $f=\sum_{j=0}^ma_jt^j$ with $a_0a_m\ne0$ has at most $\bigl(4m\log\bigl(\sum_j|a_j|/\sqrt{|a_0a_m|}\bigr)\bigr)^{1/2}$ real zeros, counted with multiplicity.
 Write $P_\gamma=t^{\nu}Q$ with $Q(0)\ne0$, and let $d=\deg Q\le n-1$.
 The nonzero coefficients of $Q$ are the nonzero entries of $\gamma$, so the product of its constant and leading coefficients is a nonzero integer, the sum of their absolute values is $\|\gamma\|_1$, and $(t-1)^K\mid Q$.
-The polynomial $Q(t^2)$ has degree $2d$, the same nonzero coefficients, and is divisible by $(t^2-1)^K$, so it has the real zeros $\pm1$, each of multiplicity at least $K$.
+The polynomial $Q(t^2)$ has degree $2d$, the same nonzero coefficients (hence the same constant and leading coefficients as $Q$), and is divisible by $(t^2-1)^K$, so it has the real zeros $\pm1$, each of multiplicity at least $K$.
 Hence $(2K)^2\le8d\log\|\gamma\|_1$.
 \end{proof}
 
@@ -167,7 +167,7 @@ The second inequality follows from $(n-1)\log(n^4/4)<4n\log n$.
 \end{proof}
 
 \Cref{lem:schur} uses only that $\gamma$ is a nonzero integer vector with $\|\gamma\|_1\le n^4/4$, and restricting $\gamma$ to the permutohedron $\Pi(v)$ does not lower the order of vanishing below $\sqrt n$.
-Unconditionally, Dirichlet's box principle gives the constant $\sqrt{12}$: for every $\varepsilon>0$ and $k=\lfloor\alpha\sqrt n\rfloor$ with $\alpha^2/4<3-\varepsilon$, the box $\{|\gamma_j|\le n^{3-\varepsilon}\}$ contains $n^{(3-\varepsilon+o(1))n}$ integer vectors, while the $k+1$ moments $\sum_j\gamma_j\binom js$ ($0\le s\le k$) take at most $n^{(1/4+o(1))k^2}=n^{(\alpha^2/4+o(1))n}$ joint values, so two vectors with equal moments differ by a nonzero vector of $\Lambda_{n,k}$ in $\{|\gamma_j|\le 2n^{3-\varepsilon}\}\subset\Pi(v)$ for large $n$.
+Unconditionally, Dirichlet's box principle gives the constant $\sqrt{12}$: for every $\varepsilon>0$ and $k=\lfloor\alpha\sqrt n\rfloor$ with $\alpha^2/4<3-\varepsilon$, the box $\{|\gamma_j|\le n^{3-\varepsilon}\}$ contains $n^{(3-\varepsilon+o(1))n}$ integer vectors, while the $k+1$ moments $\sum_j\gamma_j\binom js$ ($0\le s\le k$) take at most $n^{(1/4+o(1))k^2}=n^{(\alpha^2/4+o(1))n}$ joint values (since $\binom ns\le n^s/s!\approx n^{s/2}$ for $s\asymp\sqrt n$), so two vectors with equal moments differ by a nonzero vector of $\Lambda_{n,k}$ in $\{|\gamma_j|\le 2n^{3-\varepsilon}\}\subset\Pi(v)$ for large $n$.
 (Applying the Bombieri--Vaaler form of Siegel's lemma \cite{bombieri1987low} directly to the $(k+1)\times n$ binomial-moment matrix yields the same exponent $(\frac12+o(1))\frac{k^2}n\log\frac nk$ and hence the same constant $\sqrt{12}$. Amoroso \cite[Thm.~2]{amoroso1995} improves this exponent from $\frac12$ to $\frac14$—which for $D=n$ and coefficient bound $n^3/4$ would yield vectors in $\Lambda_{n,k}\cap\Pi(v)$ up to $k=(\sqrt{24}-o(1))\sqrt n$—by forcing auxiliary vanishing at small cyclotomic points; however, although his Theorem~2 is stated under $K\sqrt{\log D/D}\to\infty$, the auxiliary construction in its proof operates in the regime $\sqrt{D\log D}/K\to0$, strictly above the critical scaling $K\asymp\sqrt D$. We therefore treat $\sqrt{12}$ as the unconditional lattice benchmark at scale $\sqrt n$ and $\sqrt{24}$ only as a heuristic cyclotomic target.)
 Thus any upper bound for $k^*(n)$ below $(\sqrt{12}-o(1))\sqrt n$ must use more than $\gamma\in\Lambda_{n,k}\cap\Pi(v)$, and this unconditional $\sqrt{12}$ constant is attained for every $n$ by the realisable vectors of \Cref{sec:kstar_lower}.
 Between the order $\sqrt n$ and \Cref{lem:schur} lies the classical gap, by a factor of order $\log(D/K)$ in the logarithmic height, between the known lower and upper bounds for the least height of an integer polynomial of degree less than $D$ with a zero of order $K$ at $1$ \cite{mignotte1982,bombieri1987low,amoroso1995}; for coefficients in $\{-1,0,1\}$ the analogous gap lies between $\sqrt{n/\log n}$ and $\sqrt n$, and closing it ``looks quite difficult'' \cite[Sect.~2]{BEK1999}.
@@ -306,8 +306,9 @@ Hence
 Since $J\subseteq\{0,\dots,n-2\}$, $r_j\le H\le n$, and $N=n^2$, we have $\sum_{j\in J}r_j\binom js\le n\sum_{j=0}^{n-2}\binom js=n\binom{n-1}{s+1}\le n\binom n{s+1}$, so each factor on the right of \eqref{eq:box2} is at most $n^4\binom n{s+1}\le n^4\,n^{s+1}/(s+1)!$.
 Because $x\log x$ increases on $[1,\infty)$ and $\int_0^1 x\log x\,dx=-\frac14<0$, we have $\sum_{t=1}^{k}t\log t\ge\int_1^kx\log x\,dx>\int_0^kx\log x\,dx=\frac{k^2}2\log k-\frac{k^2}4$; combined with $\log t!\ge t\log t-t$, this gives $\sum_{t=1}^{k}\log t!\ge\frac{k^2}2\log k-\frac34k^2-\frac k2$, and therefore
 \[
-\log(\text{right side})\ \le\ 4k\log n+\sum_{t=1}^{k}\bigl(t\log n-\log t!\bigr)\ \le\ \frac{k^2}2\log\frac nk+O(k^2+k\log n)=\frac{\alpha^2}4\,n\log n+O(n).
+\log(\text{right side})\ \le\ 4k\log n+\sum_{t=1}^{k}\bigl(t\log n-\log t!\bigr)\ \le\ \frac{k^2}2\log\frac nk+O(k^2+k\log n)=\frac{\alpha^2}4\,n\log n+O(n),
 \]
+using $\log(n/k)=\frac12\log n+O(1)$.
 Since $\alpha^2/4<3$, \eqref{eq:box2} holds for all sufficiently large $n$, and \Cref{lem:box2} gives $k^*(n)\ge k+1=\lfloor\alpha\sqrt n\rfloor+1$.
 \end{proof}
 
@@ -335,7 +336,7 @@ So $k^*(n)\le n-2$ for $n\ge14$; at $n=13$ the bound fails ($\binom{12}6=924<101
 
 $\Lambda_{n,n-3}$ has rank $2$: $P_\gamma=(t-1)^{n-2}(a+bt)$ with $a,b\in\Z$.
 At $t=-1$, $2^{n-2}|a-b|=|P_\gamma(-1)|\le\|\gamma\|_1\le N^2/4=n^4/4$ by \Cref{lem:col_feasible}; since $n^4<2^n$ for $n\ge17$, $a=b$ and $P_\gamma=a(t-1)^{n-2}(t+1)$.
-By Parseval, $\|\gamma\|_2^2=a^2\sum_j\bigl(\binom{n-2}j-\binom{n-2}{j-1}\bigr)^2=2a^2\binom{2n-4}{n-2}/(n-1)$ (twice a Catalan number).
+By Parseval (equivalently, Vandermonde's identity on the coefficients of $(t-1)^{n-2}(t+1)$), $\|\gamma\|_2^2=a^2\sum_j\bigl(\binom{n-2}j-\binom{n-2}{j-1}\bigr)^2=2a^2\binom{2n-4}{n-2}/(n-1)$ (twice a Catalan number).
 At $n=18$ this factor is $70{,}715{,}340>50{,}860{,}872=18^5(18^2-1)/12$.
 From $n$ to $n+1$ the left side grows by the factor $2(2n-3)/n\ge11/3$ and the right side by $(n+1)^4(n+2)/(n^4(n-1))<3/2$.
 So for $n\ge18$ the bound $\|\gamma\|_2^2\le n^5(n^2-1)/12$ of \Cref{lem:col_feasible} forces $a=0$, and $k^*(n)\le n-3$.

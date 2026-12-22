@@ -54,7 +54,7 @@ Let $n\ge3$.  For lines $L,L'$, $N\langle\tilde{\mathbf 1}_L,\tilde{\mathbf 1}_{
 \end{lemma}
 
 \begin{proof}
-Each line has $n$ of the $N$ cells, which gives the inner products: a row meets every column and each diagonal in one cell, two distinct rows (or columns) are disjoint, and the diagonals meet in the centre cell if and only if $n$ is odd.  The projection onto the functions of the row index replaces $z$ by its row means $\rho_i/n$.  Finally $\langle\tilde{\mathbf 1}_L,z\rangle=\delta_L/N$ by \Cref{lem:variances}.
+Each line has $n$ of the $N$ cells, which gives the inner products: a row meets every column and each diagonal in one cell, two distinct rows (or columns) are disjoint, and the diagonals meet in the centre cell if and only if $n$ is odd (so $|D_{\mathrm m}\cap D_{\mathrm a}|-1$ is $0$ or $-1$).  The projection onto the functions of the row index replaces $z$ by its row means $\rho_i/n$.  Finally $\langle\tilde{\mathbf 1}_L,z\rangle=\delta_L/N$ by \Cref{lem:variances}.
 \end{proof}
 
 Part~3 is equivalent to the classical fact that real magic squares of order $n\ge3$ with a prescribed magic sum (such as $0$ in $\mathbf 1^\perp$) form a subspace of dimension $N-2n$ (or $N-2n+1$ when the common line sum is allowed to vary freely, as in Ward \cite{ward1980vector}). By contrast, the two first-degree moment conditions $\langle x,z\rangle=\langle y,z\rangle=0$ leave an $(N-3)$-dimensional subspace in $\mathbf 1^\perp$.
@@ -80,7 +80,7 @@ This is the energy of the Monte Carlo study of Pinn and Wieczerkowski \cite{pinn
 $\Efull(S)=0$ if and only if $S$ is magic, and $\Efull$ depends on $z$ only through its projection onto $W$ (\Cref{fig:decomposition}).
 Both energies are invariant under the dihedral group $D_4$ of the square, which permutes the lines and maps $\{\pm x,\pm y\}$ to itself.
 All $n$ rows and $n$ columns are kept in \eqref{eq:Efull}: the last row and column are redundant for the zero set, but omitting them would destroy the $D_4$-invariance.
-Exchanging the entries of two distinct cells $a\ne b$ ($S\mapsto S^{ab}$, $d=s_b-s_a$) changes \eqref{eq:Efull_devs} by $N^2(\Efull(S^{ab})-\Efull(S))=d^2\lambda(a,b)+2d(u_S(a)-u_S(b))$ \cite{pinn1998number}, where $u_S(c)=\sum_{L\ni c}\delta_L(S)$ and $\lambda(a,b)\in\{2,\dots,6\}$ counts the lines containing exactly one of $a,b$; in particular, for a magic square $N^2\Efull(S^{ab})=d^2\lambda(a,b)\ge2$, so no two magic squares differ by a single transposition.
+Exchanging the entries of two distinct cells $a\ne b$ ($S\mapsto S^{ab}$, $d=s_b-s_a$) changes \eqref{eq:Efull_devs} by $N^2(\Efull(S^{ab})-\Efull(S))=d^2\lambda(a,b)+2d(u_S(a)-u_S(b))$ \cite{pinn1998number} (since each line through $a$ alone changes by $+d$ and through $b$ alone by $-d$), where $u_S(c)=\sum_{L\ni c}\delta_L(S)$ and $\lambda(a,b)\in\{2,\dots,6\}$ counts the lines containing exactly one of $a,b$; in particular, for a magic square $N^2\Efull(S^{ab})=d^2\lambda(a,b)\ge2$, so no two magic squares differ by a single transposition.
 
 \begin{remark}[The four conditions]
 \label{rem:four_term_insufficient}

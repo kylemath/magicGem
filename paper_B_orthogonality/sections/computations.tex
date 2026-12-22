@@ -60,7 +60,7 @@ Two independent NumPy programs (\texttt{anc/lowmode\_recount.py} and \texttt{anc
 The diagonal-only count also follows directly: there are $2150$ ordered pairs of disjoint $4$-subsets of $\{1,\dots,16\}$ with sum $34$, and $2150\cdot(4!)^2\cdot8!=49{,}932{,}288{,}000$.
 \end{proof}
 
-Since $D_4$ acts freely on the set of all arrangements (entries are distinct) and preserves each filtration class, $L_4$ consists of $1{,}829{,}930$ $D_4$-orbits of size $8$. Moreover, combining the $4$-element row- and column-preserving subgroup $H\subset D_4$ with entry complementation $\iota\colon S\mapsto 17-S$ gives an $8$-element group $H\times\langle\iota\rangle$ that acts freely on the off-diagonal cells $(0,1),(1,0),(1,4),(4,1)$ of \Cref{tab:L4}, explaining their divisibility by $8$ (on $(4,0)$ and $(0,4)$, the fixed-point loci of $s_{\mathrm h}\iota$ and $r_2\iota$, of sizes $6{,}544$ and $496$, form size-$4$ orbits under $H\times\langle\iota\rangle$ and are divisible by $8$ via additional fixed-point-free row-pair involutions preserving them).
+Since $D_4$ acts freely on the set of all arrangements (entries are distinct) and preserves each filtration class, $L_4$ consists of $1{,}829{,}930$ $D_4$-orbits of size $8$. Moreover, combining the $4$-element row- and column-preserving subgroup $H=\{\mathrm{id},s_{\mathrm h},s_{\mathrm v},r_2\}\subset D_4$ (identity, horizontal and vertical reflections, and half-turn) with entry complementation $\iota\colon S\mapsto 17-S$ gives an $8$-element group $H\times\langle\iota\rangle$ that acts freely on the off-diagonal cells $(0,1),(1,0),(1,4),(4,1)$ of \Cref{tab:L4}, explaining their divisibility by $8$ (on $(4,0)$ and $(0,4)$, the fixed-point loci of $s_{\mathrm h}\iota$ and $r_2\iota$, of sizes $6{,}544$ and $496$, form size-$4$ orbits under $H\times\langle\iota\rangle$ and are divisible by $8$ via additional fixed-point-free row-pair involutions preserving them).
 
 \begin{table}[htbp]
 \centering
@@ -104,8 +104,9 @@ Evaluating $G_n$ with the \emph{exact} determinant $\det(\Sigma_U)^{1/2}$ from \
 Why do the empirical ratios $|L_n|/G_n$ for $4\le n\le6$ sit near $0.76$--$0.80$ rather than $1$?
 Because $U-\mu_U$ is odd under entry complementation $s\mapsto N+1-s$, all third cumulants vanish; with $\Sigma_U^{-1/2}$ the symmetric positive-definite square root of $\Sigma_U^{-1}$, evaluating the $4$-variate Hermite polynomials at $0$ expresses the fourth-cumulant Edgeworth factor of the whitened vector $W=\Sigma_U^{-1/2}(U-\mu_U)$ directly in terms of the Mahalanobis quadratic form $Q=\|W\|_2^2=(U-\mu_U)^{\mathsf T}\Sigma_U^{-1}(U-\mu_U)=z^{\mathsf T}A_{\mathrm{mah}}z$ (where $A_{\mathrm{mah}}$ is symmetric with zero row sums and $\E[Q]=4$):
 \[
-c_n^{\mathrm{Edg}}:=1+\frac18\sum_{i=1}^4\kappa_{iiii}+\frac14\sum_{1\le i<j\le 4}\kappa_{iijj}=1+\frac{\E[Q^2]-24}8=1+\frac{\Var(Q)-8}8.
+c_n^{\mathrm{Edg}}:=1+\frac18\sum_{i=1}^4\kappa_{iiii}+\frac14\sum_{1\le i<j\le 4}\kappa_{iijj}=1+\frac{\E[Q^2]-24}8=1+\frac{\Var(Q)-8}8
 \]
+(since $\E[W_i^4]=\kappa_{iiii}+3$, $\E[W_i^2W_j^2]=\kappa_{iijj}+1$, and $\E[Q]=4$).
 Applying \Cref{prop:var_identity} to $A_{\mathrm{mah}}$ (\texttt{anc/gaussian\_estimate.py}) yields the exact rational Edgeworth correction and its asymptotic expansion:
 \[
 c_n^{\mathrm{Edg}}=\begin{cases}
