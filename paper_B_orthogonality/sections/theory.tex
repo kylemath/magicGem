@@ -12,12 +12,12 @@ S_{n^2}\ &\supseteq\ \mathcal{Z}_1(n)\ \supseteq\ \mathcal{Z}_2(n)\ \supseteq\ \
 \{\delta_{\mathrm m}=\delta_{\mathrm a}=0\}\ &\supseteq\ \mathcal{M}_1(n)\ \supseteq\ \mathcal{M}_2(n)\ \supseteq\ \cdots\ \supseteq\ \mathcal{M}_{n-1}(n)\ =\ \{\text{magic squares of order }n\}.
 \end{align*}
 
-By \Cref{lem:poly_form}, an arrangement belongs to $\mathcal{Z}_k(n)$ if and only if both $\gamma$ and $\rho$ lie in the vanishing lattice
+By \Cref{lem:poly_form}, an arrangement belongs to $\mathcal{Z}_k(n)$ if and only if both $\gamma$ and $\rho$ lie in the \emph{vanishing lattice} of integer vectors whose generating polynomials have a zero of order at least $k+1$ at $t=1$:
 \[
 \Lambda_{n,k}=\{\gamma\in\Z^{n}:(t-1)^{k+1}\mid P_\gamma(t)\}=(t-1)^{k+1}\,\Z[t]_{<n-k-1}
 \]
 (identifying $\gamma$ with $P_\gamma$; because $(t-1)^{k+1}$ is monic, polynomial division in $\R[t]$ preserves integer coefficients), a lattice of rank $n-k-1$.
-Writing $\gamma=\gamma^+-\gamma^-$ with $\gamma^\pm\ge0$, membership $\gamma\in\Lambda_{n,k}$ states that the multisets in which $j$ occurs $\gamma^+_j$ and $\gamma^-_j$ times share equal power sums of degrees $0,\dots,k$: a Prouhet--Tarry--Escott system \cite{wright1959prouhet,borwein2002computational}.
+In combinatorial terms, splitting $\gamma=\gamma^+-\gamma^-$ into its positive and negative parts shows that $\gamma\in\Lambda_{n,k}$ says precisely that the multisets in which $j$ occurs $\gamma^+_j$ and $\gamma^-_j$ times share equal power sums of degrees $0,\dots,k$: a Prouhet--Tarry--Escott system \cite{wright1959prouhet,borwein2002computational}.
 Short vectors in $\Lambda_{n,k}$ are classical: the Prouhet--Thue--Morse vector $\bigl((-1)^{s_2(j)}\bigr)_{0\le j<2^{k+1}}$ ($s_2$ the binary digit sum) has entries $\pm1$ and lies in $\Lambda_{2^{k+1},k}$ \cite{wright1959prouhet,allouche1999ubiquitous}; Borwein, Erd\'elyi, and K\'os construct polynomials of degree $n$ with coefficients in $\{-1,0,1\}$ vanishing at $1$ to order $\ge c\sqrt{n/\log n}$ \cite[Thm.~2.7]{BEK1999}; and Borwein and Mossinghoff determine the minimal degree of height-$1$ polynomials vanishing at $1$ to order $m\le10$ \cite{borwein2000height}.
 
 \begin{remark}[Prouhet--Thue--Morse sign patterns versus polynomial collisions]
@@ -26,7 +26,8 @@ Although the explicit Prouhet--Thue--Morse vector solves the Prouhet--Tarry--Esc
 By contrast, non-constructive pigeonhole collisions in $\Z[t]$ modulo $(t-1)^{k+1}$ exploit the full integer coefficient range of column deviations, unlocking vanishing degrees at the much larger $\sqrt n$ scale (\Cref{sec:kstar_lower}).
 \end{remark}
 
-In addition to integrality, the distinct-entry permutation constraint confines $\gamma$ and $\rho$ to a bounded polytope.
+In addition to integrality, the distinct-entry permutation constraint limits how large any group of column sums can be: any $p$ columns contain $pn$ distinct integers from $\{1,\dots,N\}$, so their combined deviation cannot exceed what is achieved by placing the $pn$ largest entries into those columns.
+Geometrically, these partial-sum bounds confine $\gamma$ and $\rho$ to a single bounded convex polytope.
 
 \begin{lemma}[Majorisation and the column-feasibility permutohedron]
 \label{lem:col_feasible}
@@ -88,9 +89,10 @@ Let $\gamma\in\Z^{n}\setminus\{0\}$ with $(t-1)^{K}\mid P_\gamma(t)$ for some $K
 
 \begin{proof}
 By a theorem of Schur \cite{schur1933} (see \cite[(1.4)]{erdosturan1950}), a real or complex polynomial $f=\sum_{j=0}^m a_j t^j$ with $a_0 a_m\ne0$ has at most $\bigl(4m\log\bigl(\sum_j|a_j|/\sqrt{|a_0a_m|}\bigr)\bigr)^{1/2}$ real zeros, counted with multiplicity.
-Write $P_\gamma(t)=t^{\nu}Q(t)$ with $Q(0)\ne0$, and let $d=\deg Q\le n-1$.
+Factor out any zero roots by writing $P_\gamma(t)=t^{\nu}Q(t)$ with $Q(0)\ne0$, and let $d=\deg Q\le n-1$.
 The nonzero coefficients of $Q$ are the nonzero entries of $\gamma$, so the product of its constant and leading coefficients is a nonzero integer, the sum of their absolute values is $\|\gamma\|_1$, and $(t-1)^K\mid Q(t)$.
-The symmetrised polynomial $Q(t^2)$ has degree $2d$, the same nonzero coefficients as $Q$, and is divisible by $(t^2-1)^K$, giving real zeros at $\pm1$ each of multiplicity at least $K$; hence $(2K)^2\le8d\log\|\gamma\|_1$.
+To sharpen the constant, we symmetrise by substituting $t^2$ for $t$: the polynomial $Q(t^2)$ has degree $2d$, the same nonzero coefficients as $Q$, and is divisible by $(t^2-1)^K$, mirroring the root at $+1$ to $-1$ and giving at least $2K$ real zeros counted with multiplicity.
+Applying Schur's bound to $Q(t^2)$ therefore yields $(2K)^2\le8d\log\|\gamma\|_1$, which simplifies to $K^2\le 2(n-1)\log\|\gamma\|_1$.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:perm_threshold}(a)]
@@ -104,7 +106,8 @@ Likewise, feeding the sharper $\ell^\infty$ and $\ell^2$ bounds of \Cref{lem:col
 In fact, no argument that uses integrality solely through the size of an extremal coefficient can beat $\sqrt{n\log n}$: matching real-polynomial constructions \cite[Thm.~2.3]{BEK1999}, \cite[Thm.~2.2]{erdelyi2016} show that real polynomials of degree $n$ with constant term $1$ and coefficients bounded by $H\ge1$ can vanish at $1$ to order $\Theta(\sqrt{n(1+\log H)})$.
 
 At the opposite end of the classical height gap \cite{mignotte1982,bombieri1987low,amoroso1995}, restricting $\gamma$ to the permutohedron $\Pi(v)$ still unconditionally admits nonzero lattice vectors up to $(\sqrt{12}-o(1))\sqrt n$.
-By Dirichlet's box principle, for any $\varepsilon>0$ and $k=\lfloor\alpha\sqrt n\rfloor$ with $\alpha^2/4<3-\varepsilon$, the integer box $\{|\gamma_j|\le n^{3-\varepsilon}\}$ contains $n^{(3-\varepsilon+o(1))n}$ vectors while the $k+1$ binomial moments $\sum_j\gamma_j\binom js$ ($0\le s\le k$) take at most $n^{(1/4+o(1))k^2}=n^{(\alpha^2/4+o(1))n}$ joint values (since $\binom ns\le n^s/s!\approx n^{s/2}$ for $s\asymp\sqrt n$); two colliding vectors differ by a nonzero vector in $\Lambda_{n,k}\cap\{|\gamma_j|\le 2n^{3-\varepsilon}\}\subset\Pi(v)$ for large $n$, giving $\liminf_{n\to\infty}U(n)/\sqrt n\ge\sqrt{12}$.
+The idea is a simple pigeonhole count: if the number of integer vectors inside a box contained in $\Pi(v)$ exceeds the number of possible tuples of their first $k+1$ binomial moments, then two distinct vectors must share the exact same moments, and their difference gives a nonzero vector in $\Lambda_{n,k}\cap\Pi(v)$.
+Concretely, for any $\varepsilon>0$ and $k=\lfloor\alpha\sqrt n\rfloor$ with $\alpha^2/4<3-\varepsilon$, the integer box $\{|\gamma_j|\le n^{3-\varepsilon}\}$ contains $n^{(3-\varepsilon+o(1))n}$ vectors while the $k+1$ binomial moments $\sum_j\gamma_j\binom js$ ($0\le s\le k$) take at most $n^{(1/4+o(1))k^2}=n^{(\alpha^2/4+o(1))n}$ joint values (since $\binom ns\le n^s/s!\approx n^{s/2}$ for $s\asymp\sqrt n$); two colliding vectors differ by a nonzero vector in $\Lambda_{n,k}\cap\{|\gamma_j|\le 2n^{3-\varepsilon}\}\subset\Pi(v)$ for large $n$, giving $\liminf_{n\to\infty}U(n)/\sqrt n\ge\sqrt{12}$.
 The Bombieri--Vaaler form of Siegel's lemma \cite{bombieri1987low} yields the same exponent $(\frac12+o(1))\frac{k^2}n\log\frac nk$ and constant $\sqrt{12}$.
 Amoroso \cite[Thm.~2]{amoroso1995} halves this exponent to $\frac14$ by enforcing auxiliary vanishing at small cyclotomic points—which for $D=n$ and height $n^3/4$ suggests vectors in $\Lambda_{n,k}\cap\Pi(v)$ up to $(\sqrt{24}-o(1))\sqrt n$—though the auxiliary construction in his proof operates under $\sqrt{D\log D}/K\to0$, strictly above the critical scaling $K\asymp\sqrt D$.
 We therefore take $\sqrt{12}$ as the unconditional lattice benchmark on $U(n)$ at scale $\sqrt n$, and show next that $k^*(n)$ attains this same constant for every $n$.
@@ -113,10 +116,12 @@ We therefore take $\sqrt{12}$ as the unconditional lattice benchmark on $U(n)$ a
 \label{sec:kstar_lower}
 
 To prove $k^*(n)\ge K$, we must construct a witness arrangement with balanced rows ($\rho=0$) whose column-deviation vector $\gamma\ne0$ satisfies $(t-1)^K\mid P_\gamma(t)$.
-Starting from a semi-magic square $S$ containing $H\approx n/2$ pairs of \emph{complementary rows} (summing to $N+1$ in every column), horizontal transpositions between adjacent columns $(j,j+1)$ ($j\in J\subseteq\{0,\dots,n-2\}$) preserve every row sum while shifting $\gamma$ along the dipoles $e_j-e_{j+1}$:
+Starting from a semi-magic square $S$ containing $H\approx n/2$ pairs of \emph{complementary rows} (summing to $N+1$ in every column), exchanging two entries within the same row automatically preserves every row sum while transferring weight from column $j$ to column $j+1$—a discrete \emph{dipole} $e_j-e_{j+1}$.
+Combining net dipole amplitudes $\zeta_j$ across adjacent column pairs $j\in J\subseteq\{0,\dots,n-2\}$ produces
 \[
-\gamma=\sum_{j\in J}\zeta_j(e_j-e_{j+1}),\qquad P_\gamma(t)=(1-t)\sum_{j\in J}\zeta_j t^j.
+\gamma=\sum_{j\in J}\zeta_j(e_j-e_{j+1}),\qquad P_\gamma(t)=(1-t)\sum_{j\in J}\zeta_j t^j,
 \]
+where the leading factor $(1-t)$ automatically supplies one order of vanishing at $t=1$, reducing the problem to making the dipole-amplitude polynomial $\sum_{j\in J}\zeta_j t^j$ vanish to order $K-1$ at $t=1$.
 Because adjacent dipoles $\{j,j+1\}$ and $\{j+1,j+2\}$ share column $j+1$, we interleave the rows by parity—assigning even-indexed complementary row pairs to even $j$ and odd-indexed pairs to odd $j$—so all swaps act on pairwise disjoint cells.
 Applying the pigeonhole principle to the product $\prod_{j\in J}F_j$ of subset-sum sets $F_j$ of the swap differences $d_{j,i}=s_{i,j+1}-s_{i,j}$ produces two distinct selections $g\ne g'$ with equal binomial moments $B_s(\zeta)=\sum_{j\in J}\zeta_j\binom js=0$ for $0\le s\le K-2$ ($\zeta=g-g'$), realised on disjoint cells by applying $+d_{j,i}$ in the first row of pairs in $I_j\setminus I'_j$ and $-d_{j,i}$ in the complementary second row of pairs in $I'_j\setminus I_j$.
 Designing $S$ so that the swap differences in dipole $j$ form a shifted arithmetic progression of step $8$ makes $|F_j|=\Theta(jn^2)$ rather than $\Theta(n)$, yielding $\log\prod_{j\in J}|F_j|=3n\log n-O(n)$ across $|J|=n-O(1)$ dipoles and matching the unrestricted lattice constant $\sqrt{12}$.
@@ -135,6 +140,8 @@ Exchanges on pairwise disjoint cell sets commute, and their column shifts add.
 \begin{proof}
 $s_{i'j}-s_{i'j'}=(N+1-s_{ij})-(N+1-s_{ij'})=d$.
 \end{proof}
+
+The next lemma turns this parity-interleaved swap mechanism into an explicit pigeonhole inequality: the left-hand side counts how many distinct tuples of dipole amplitudes can be generated across the active column pairs, while the right-hand side bounds how many distinct tuples of binomial moments they can produce.
 
 \begin{lemma}[Box principle for overlapping dipoles]
 \label{lem:box2}
@@ -155,6 +162,9 @@ Writing $g_j=\sum_{t\in I_j}d_{j,t}$ and $g'_j=\sum_{t\in I'_j}d_{j,t}$, perform
 Disjointness of $I_j\setminus I'_j$ and $I'_j\setminus I_j$ within each dipole, disjoint columns for $|j-j'|\ge2$, and disjoint row pairs for $|j-j'|=1$ ensure that all swaps act on pairwise disjoint cells.
 The perturbed arrangement has $\rho=0$ and $\gamma=\sum_{j\in J}\zeta_j(e_j-e_{j+1})$ with $\zeta=g-g'\ne0$, so $P_\gamma(t)=(1-t)\sum_{j\in J}\zeta_j t^j\ne0$ (since $J\subseteq\{0,\dots,n-2\}$) and $(t-1)^{K-1}\mid\sum_{j\in J}\zeta_j t^j$ by \Cref{lem:poly_form}, giving $(t-1)^K\mid P_\gamma(t)$.
 \end{proof}
+
+To make the left-hand side of \eqref{eq:box2} as large as possible, we need each dipole's swap differences to generate many distinct subset sums.
+The following elementary lemma shows that when the differences form a shifted arithmetic progression with a sufficiently large base value $a$, subset sums of different cardinalities separate into disjoint intervals, multiplying the total number of distinct sums.
 
 \begin{lemma}[Subset sums of a shifted arithmetic progression]
 \label{lem:ap_sums}
@@ -213,6 +223,8 @@ which has constant sign $-\epsilon_q$ and absolute value $a_j+8u$ with $a_j=4qh+
 The constructions for $n\equiv2\pmod4$ ($n\ge18$) and odd $n\ge35$ are given in Appendix~\ref{sec:app_twin}.
 \end{proof}
 
+Comparing the two sides of \eqref{eq:box2} in logarithmic scale makes the $\sqrt{12}$ constant transparent: the left-hand side grows like $3n\log n$ (the total combinatorial freedom of the swap subsets), whereas the right-hand side grows like $\frac{\alpha^2}{4}n\log n$ (the volume of the $k$ moment constraints), so a collision is guaranteed whenever $\alpha^2/4<3$, i.e.\ $\alpha<\sqrt{12}$.
+
 \begin{proof}[Proof of \Cref{thm:perm_threshold}(b)]
 Fix $\alpha\in(0,\sqrt{12})$, let $n\ge\max(35,\lceil\alpha^{-2}\rceil)$, and set $k=\lfloor\alpha\sqrt n\rfloor\ge1$ and $K=k+1\ge2$.
 Take the square $S$ and parameters $(H,D)$ of \Cref{prop:chain}, with $J=\{0,\dots,2D-2\}$ and $m=\lfloor H/2\rfloor\ge2$, associating to each $j\in J$ the $r_j=|R_j|$ complementary pairs $\{(r,H+r):r\in R_j\}$.
@@ -248,13 +260,15 @@ At finite orders, the $-O(n)$ term makes convergence gradual: evaluating \eqref{
 satisfy $P_\gamma(t)=(1-t)^{n-1}$ and $P_\rho(t)\in\{0,-2(1-t)^2\}$, proving $k^*(3)=U(3)=2$ and $k^*(4)=U(4)=3$.
 For each $5\le n\le13$, explicit archived witnesses with $\rho=0$ and $\gamma_j=(-1)^j\binom{n-1}j$ ($P_\gamma(t)=(1-t)^{n-1}$) are verified in exact integer arithmetic (Appendix~\ref{sec:appendix}), proving $k^*(n)=U(n)=n-1$.
 
-\emph{Upper bounds on $U(n)$ via $\Lambda_{n,n-2}$ and $\Lambda_{n,n-3}$.}  The rank-$1$ lattice $\Lambda_{n,n-2}$ is spanned by $w=\bigl((-1)^j\binom{n-1}j\bigr)_j$.  Any nonzero $\gamma=aw\in\Lambda_{n,n-2}$ satisfies $\max_j|\gamma_j|\ge\binom{n-1}{\lfloor(n-1)/2\rfloor}$, which exceeds the $p=1$ bound $n^2(n-1)/2$ of \Cref{lem:col_feasible} at $n=14$ ($1716>1274$) and for all $n\ge14$ by induction (the binomial side grows by $2$ for even $n$ and $2n/(n+1)\ge15/8$ for odd $n\ge15$, exceeding $(n+1)^2/(n(n-1))\le 225/182$).
+\emph{Upper bounds on $U(n)$ via $\Lambda_{n,n-2}$ and $\Lambda_{n,n-3}$.}
+At the top two degrees $k=n-2$ and $k=n-3$, the vanishing lattice has rank only $1$ and $2$, allowing us to rule out nonzero vectors in $\Pi(v)$ by hand.
+First, the rank-$1$ lattice $\Lambda_{n,n-2}$ is spanned by the alternating binomial vector $w=\bigl((-1)^j\binom{n-1}j\bigr)_j$.  Any nonzero multiple $\gamma=aw\in\Lambda_{n,n-2}$ has middle coordinate at least $\binom{n-1}{\lfloor(n-1)/2\rfloor}$, which outgrows the single-column bound $n^2(n-1)/2$ of \Cref{lem:col_feasible} at $n=14$ ($1716>1274$) and for all $n\ge14$ by induction (the binomial side grows by $2$ for even $n$ and $2n/(n+1)\ge15/8$ for odd $n\ge15$, exceeding $(n+1)^2/(n(n-1))\le 225/182$).
 Hence $U(n)\le n-2$ for all $n\ge14$ (whereas at $n=13$, $\binom{12}6=924\le1014$ is realised).
 
-Next, $\Lambda_{n,n-3}$ has rank $2$, consisting of $P_\gamma(t)=(t-1)^{n-2}(a+bt)$ with $a,b\in\Z$.
-Evaluating at $t=-1$ gives $2^{n-2}|a-b|=|P_\gamma(-1)|\le\|\gamma\|_1\le n^4/4$ (\Cref{lem:col_feasible}); since $n^4<2^n$ for all $n\ge17$, any $\gamma\in\Lambda_{n,n-3}\cap\Pi(v)$ has $a=b$, so $P_\gamma(t)=a(t-1)^{n-2}(t+1)$.
-By Vandermonde's identity (or Parseval's theorem on the unit circle), $\|\gamma\|_2^2=a^2\sum_j\bigl(\binom{n-2}j-\binom{n-2}{j-1}\bigr)^2=2a^2\binom{2n-4}{n-2}/(n-1)$ (twice a Catalan number).
-At $n=18$ this equals $70{,}715{,}340\,a^2$, exceeding $\|v\|_2^2=18^5(18^2-1)/12=50{,}860{,}872$, and the Catalan factor grows by $2(2n-3)/n\ge11/3$ versus $(n+1)^4(n+2)/(n^4(n-1))<3/2$ for $\|v\|_2^2$.
+Next, $\Lambda_{n,n-3}$ has rank $2$, consisting of polynomials $P_\gamma(t)=(t-1)^{n-2}(a+bt)$ with $a,b\in\Z$.
+Evaluating at $t=-1$ forces the two parameters to agree for $n\ge17$: $2^{n-2}|a-b|=|P_\gamma(-1)|\le\|\gamma\|_1\le n^4/4$ (\Cref{lem:col_feasible}), and $n^4<2^n$ for all $n\ge17$, leaving $a=b$ and $P_\gamma(t)=a(t-1)^{n-2}(t+1)$.
+By Vandermonde's identity (or Parseval's theorem on the unit circle), the squared Euclidean norm of this remaining generator is twice a Catalan number: $\|\gamma\|_2^2=a^2\sum_j\bigl(\binom{n-2}j-\binom{n-2}{j-1}\bigr)^2=2a^2\binom{2n-4}{n-2}/(n-1)$.
+At $n=18$ this equals $70{,}715{,}340\,a^2$, exceeding the permutohedron radius squared $\|v\|_2^2=18^5(18^2-1)/12=50{,}860{,}872$, and the Catalan factor grows by $2(2n-3)/n\ge11/3$ versus $(n+1)^4(n+2)/(n^4(n-1))<3/2$ for $\|v\|_2^2$.
 Thus $a=0$ and $U(n)\le n-3$ for all $n\ge18$ (sharply: at $n=17$, $a=b=1$ has $\max_j|\gamma_j|=\binom{15}6-\binom{15}5=2002\le2312$, realised in \Cref{tab:kstar}).
 
 \emph{Lower bounds for $14\le n\le17$.}  Archived witnesses with $\rho=0$, $\gamma\ne0$, and $(t-1)^{n-2}\mid P_\gamma(t)$ establish $k^*(n)\ge n-2$, hence $k^*(n)=U(n)=n-2$ (\Cref{tab:kstar}, Appendix~\ref{sec:appendix}).
@@ -313,7 +327,8 @@ We have $k_{\mathrm{mag}}^*(3)=1<2=k^*(3)$, whereas $k_{\mathrm{mag}}^*(4)=3=k^*
 \end{proposition}
 
 \begin{proof}
-For $n=3$, let $S\in\mathcal{M}_1(3)$ and write its centred entries $z_c=s_c-5\in\{-4,\dots,4\}$ as $\left(\begin{smallmatrix}a&b&c\\d&e&f\\g&h&i\end{smallmatrix}\right)$, so $\sum_c z_c=0$ and $\sum_c z_c^2=60$.
+For $n=3$, the strategy is to parametrise all nine centred entries using the degree-$1$ and diagonal conditions, then show that the fixed sum of squares $\sum_c z_c^2=60$ and distinctness of the four corners leave no nonzero solution.
+Let $S\in\mathcal{M}_1(3)$ and write its centred entries $z_c=s_c-5\in\{-4,\dots,4\}$ as $\left(\begin{smallmatrix}a&b&c\\d&e&f\\g&h&i\end{smallmatrix}\right)$, so $\sum_c z_c=0$ and $\sum_c z_c^2=60$.
 The degree-$1$ conditions with $\sum_j\gamma_j=\sum_i\rho_i=0$ force $\gamma=(\xi,-2\xi,\xi)$ and $\rho=(\eta,-2\eta,\eta)$, while $\delta_{\mathrm m}=\delta_{\mathrm a}=0$ gives $a+e+i=c+e+g=0$.
 Summing the middle row, middle column, and both diagonals covers every cell once and the centre three extra times, giving $3e=-2(\xi+\eta)$, so $\xi+\eta=3\kappa$ and $e=-2\kappa$ for some $\kappa\in\Z$.
 Setting $a'=a-\kappa$, $c'=c-\kappa$, $\xi'=\xi-\kappa$, and $\eta'=\eta-\kappa$ ($\xi'+\eta'=\kappa$) determines the remaining entries from the row, column, and diagonal sums:

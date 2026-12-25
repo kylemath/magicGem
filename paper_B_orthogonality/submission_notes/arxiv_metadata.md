@@ -8,7 +8,7 @@
 
 **MSC 2020:** 05B20 (primary); 05A05, 11C08
 
-**Comments:** 17 pages, 1 figure, 1 table. Ancillary files (exact rational lattice certificates, standalone verification script `kstar_check_certificates.py`, interleaved-dipole verifier `kstar_chain.py`, witness arrangements, lattice enumerators, and figure script) in `anc/`. Companion paper: "Magic Gems: Convex Hulls of Lifted Magic Squares" (arXiv:2512.09170). Prepared with AI tools (Anthropic's Claude and Google's Gemini); see the statement at the end of the paper. Computer-assisted bounds come with a certificate checkable in under one second by a standalone standard-library script in `anc/`.
+**Comments:** 18 pages, 1 figure, 1 table. Ancillary files (exact rational lattice certificates, standalone verification script `kstar_check_certificates.py`, interleaved-dipole verifier `kstar_chain.py`, witness arrangements, lattice enumerators, and figure script) in `anc/`. Companion paper: "Magic Gems: Convex Hulls of Lifted Magic Squares" (arXiv:2512.09170). Prepared with AI tools (Anthropic's Claude and Google's Gemini); see the statement at the end of the paper. Computer-assisted bounds come with a certificate checkable in under one second by a standalone standard-library script in `anc/`.
 
 **Abstract (plain text / TeX):**
 

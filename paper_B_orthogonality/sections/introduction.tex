@@ -10,19 +10,20 @@ An \emph{arrangement} of order $n$ is a bijection $S=(s_{ij})$ from the cells of
 It is a \emph{magic square} if every row, every column, and both main diagonals sum to the magic constant $M(n)=n(n^2+1)/2$, and \emph{semi-magic} if every row and every column do.
 \end{definition}
 
-Centring both the grid coordinates and the entries around zero (\Cref{def:coords}), $(x_j,y_i)=(j-\frac{n-1}2,\frac{n-1}2-i)$ and $z_{ij}=s_{ij}-\frac{n^2+1}2$, every semi-magic square automatically satisfies all axial polynomial moment identities $\sum_{i,j}z_{ij}x_j^m=\sum_{i,j}z_{ij}y_i^m=0$ for $m\ge1$.
+Centring both the grid coordinates and the entries around zero (\Cref{def:coords}) places each cell at horizontal and vertical offsets $(x_j,y_i)=(j-\frac{n-1}2,\frac{n-1}2-i)$ from the middle of the square and shifts each entry to zero mean, $z_{ij}=s_{ij}-\frac{n^2+1}2$.
+In these coordinates, every semi-magic square automatically satisfies all \emph{axial polynomial moment identities} $\sum_{i,j}z_{ij}x_j^m=\sum_{i,j}z_{ij}y_i^m=0$ for $m\ge1$: weighting each cell by any power of its column or row offset yields zero total, reflecting balance of the centre of mass ($m=1$), rotational inertia ($m=2$), and all higher one-dimensional moments.
 In the companion paper \cite{mathewson_gems}, the lifted points $(x_j,y_i,z_{ij})\in\R^3$ are studied geometrically through their convex hull (the \emph{Magic Gem} of $S$).
 Here we ask a complementary algebraic and combinatorial question: \emph{how many axial polynomial moments are needed to force exact row- and column-sum balance when the entries are constrained to be a permutation of $\{1,\dots,n^2\}$?}
 
 To study this question systematically, we track how the moment collapse degree changes across four progressively tighter domains.
 On arbitrary zero-sum real arrays, Vandermonde invertibility forces all $n-1$ moments to be independent (\Cref{prop:hierarchy}).
 For an arrangement in $S_{n^2}$, however, the column-sum deviation vector $\gamma=(\gamma_0,\dots,\gamma_{n-1})$ is an integer vector whose generating polynomial $P_\gamma(t)=\sum_j\gamma_j t^j$ vanishes at $t=1$ to order $k+1$—placing $\gamma$ in the Prouhet--Tarry--Escott vanishing lattice $\Lambda_{n,k}$ \cite{wright1959prouhet,borwein2002computational}—and whose partial sums are majorised by the extremal column sums of $\{1,\dots,n^2\}$, confining $\gamma$ to a permutohedron $\Pi(v)\subset\R^n$ (\Cref{lem:col_feasible}).
-Writing $U(n)$ for the least degree $k$ at which $\Lambda_{n,k}\cap\Pi(v)=\{0\}$, $k^*(n)$ for the \emph{permutation threshold} at which the axial moment class $\mathcal{Z}_k(n)\subseteq S_{n^2}$ collapses to the semi-magic squares, and $k_{\mathrm{mag}}^*(n)$ for the collapse degree of the diagonal-balanced slice $\mathcal{M}_k(n)\subseteq\mathcal{Z}_k(n)$, we obtain a four-level relaxation chain (\Cref{def:kstar}):
+Writing $U(n)$ for the least degree $k$ at which $\Lambda_{n,k}\cap\Pi(v)=\{0\}$, $k^*(n)$ for the \emph{permutation threshold} at which the axial moment class $\mathcal{Z}_k(n)\subseteq S_{n^2}$ collapses to the semi-magic squares, and $k_{\mathrm{mag}}^*(n)$ for the collapse degree of the diagonal-balanced slice $\mathcal{M}_k(n)\subseteq\mathcal{Z}_k(n)$, we obtain a four-level relaxation chain comparing real arrays, lattice vectors inside the permutohedron, semi-magic permutations, and magic permutations (\Cref{def:kstar}):
 \[
 n - 1 \ \ge\ U(n) \ \ge\ k^*(n) \ \ge\ k_{\mathrm{mag}}^*(n).
 \]
 
-Our main theorem (\Cref{thm:perm_threshold}) analyses the first two gaps in this chain across all orders and determines $k^*(n)$ and $U(n)$ exactly through order $40$:
+Our main theorem (\Cref{thm:perm_threshold}) analyses the first two gaps in this chain across all orders, bracketing both $k^*(n)$ and $U(n)$ between a universal $\sqrt{n}$ lower bound and a $\sqrt{n\log n}$ upper bound while determining their exact values through order $40$:
 \[
 (\sqrt{12}-o(1))\sqrt n\ \le\ k^*(n)\ \le\ U(n)\ \le\ \Bigl\lfloor\sqrt{2(n-1)\log(n^4/4)}\Bigr\rfloor\ \le\ 2\sqrt2\,\sqrt{n\log n},
 \]

@@ -9,7 +9,7 @@ Cells of the $n\times n$ grid are indexed by pairs $c=(i,j)$ with $0\le i,j\le n
 
 \begin{definition}[Centred coordinates]
 \label{def:coords}
-To each cell $(i,j)$ of an arrangement $S=(s_{ij})$ assign
+To each cell $(i,j)$ of an arrangement $S=(s_{ij})$ assign its horizontal and vertical offsets from the centre of the grid together with its zero-mean shifted entry:
 \begin{equation}
 x_j=j-\frac{n-1}{2},\qquad y_i=\frac{n-1}{2}-i,\qquad z_{ij}=s_{ij}-\frac{N+1}{2}.
 \label{eq:coords}
@@ -18,11 +18,12 @@ We call $z=(z_{ij})$ the \emph{centred entries} of $S$; an arbitrary real matrix
 \end{definition}
 
 A \emph{line} $L$ of the grid is one of the $n$ rows $R_i$, the $n$ columns $C_j$, the main diagonal $D_{\mathrm m}=\{i=j\}$, or the anti-diagonal $D_{\mathrm a}=\{i+j=n-1\}$.
-Because each line contains $n$ cells and $M(n)=n(N+1)/2$, the \emph{deviation} of a line is simply the sum of the centred entries along it:
+Because each line contains $n$ cells and the magic constant $M(n)=n(N+1)/2$ is simply $n$ times the average entry, the \emph{deviation} of a line—how far its sum misses $M(n)$—is just the sum of the centred entries along that line:
 \begin{equation}
 \delta_L(S)=\sum_{c\in L}s_c-M(n)=\sum_{c\in L}z_c.
 \label{eq:line_dev}
 \end{equation}
+Thus an arrangement is semi-magic precisely when all row and column deviations vanish, and magic when the two main-diagonal deviations also vanish.
 We write $\rho_i=\sum_j z_{ij}$ and $\gamma_j=\sum_i z_{ij}$ for the row and column deviations ($\rho,\gamma\in\R^n$), and $\delta_{\mathrm m},\delta_{\mathrm a}$ for the two main-diagonal deviations.
 Since every arrangement satisfies $\sum_{i,j}z_{ij}=0$, we always have $\sum_i\rho_i=\sum_j\gamma_j=0$, while $\sum_j x_j=\sum_i y_i=0$ and $\sum_j x_j^2=\sum_i y_i^2=n(n^2-1)/12$.
 For vectors in $\R^n$, $\|\cdot\|_1$ and $\|\cdot\|_2$ denote the standard $\ell^1$ and Euclidean norms.
@@ -34,11 +35,14 @@ For any centred real array $z\in\R^{n\times n}$, let $\gamma_j(z)=\sum_i z_{ij}$
 
 \begin{definition}[Degree-$k$ conditions]
 \label{def:degree_k}
-A centred array $z\in\R^{n\times n}$ satisfies the \emph{degree-$k$ conditions} ($k\ge1$) if
+A centred array $z\in\R^{n\times n}$ satisfies the \emph{degree-$k$ conditions} ($k\ge1$) if its first $k$ horizontal and vertical axial moments vanish:
 \[
 \sum_{i,j}z_{ij}x_j^m=\sum_{i,j}z_{ij}y_i^m=0\qquad\text{for all }1\le m\le k.
 \]
 \end{definition}
+
+Because each weight $x_j^m$ depends only on the column index $j$ (and $y_i^m$ only on the row index $i$), summing first along each column or row collapses these two-dimensional moment conditions into one-dimensional polynomial conditions on the deviation vectors $\gamma(z)$ and $\rho(z)$.
+Equivalently, vanishing of the first $k$ moments means that the generating polynomial $P_\gamma(t)$ and its first $k$ derivatives all vanish at $t=1$.
 
 \begin{lemma}[Polynomial form]
 \label{lem:poly_form}

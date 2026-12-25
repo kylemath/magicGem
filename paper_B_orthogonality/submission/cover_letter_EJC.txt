@@ -7,7 +7,7 @@ MSC 2020: Primary 05B20; Secondary 05A05, 11C08
 
 Dear Editors,
 
-Please find enclosed my manuscript titled "Polynomial Moments of Magic Squares and the Permutation Threshold" (17 pages, 1 figure, 1 table), which I am submitting for consideration for publication in The Electronic Journal of Combinatorics.
+Please find enclosed my manuscript titled "Polynomial Moments of Magic Squares and the Permutation Threshold" (18 pages, 1 figure, 1 table), which I am submitting for consideration for publication in The Electronic Journal of Combinatorics.
 
 Every semi-magic square of order n automatically satisfies a hierarchy of axial polynomial moment identities equating its power-weighted row and column sums to those of a balanced grid. Imposing these identities through degree k on permutations of {1, ..., n^2} defines an axial filtration Z_1(n) contains ... contains Z_{n-1}(n) collapsing to the semi-magic squares at the permutation threshold k*(n), while intersecting with balanced main diagonals defines M_k(n) collapsing to the magic squares at k*_mag(n). In terms of column-sum deviations gamma_j, the degree-k conditions place gamma in the vanishing lattice Lambda_{n,k} of integer polynomials P_gamma(t) divisible by (t - 1)^{k+1} (a Prouhet-Tarry-Escott system) inside Rado's column-feasibility permutohedron Pi(v), yielding a unified four-level relaxation chain
 

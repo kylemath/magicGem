@@ -10,12 +10,11 @@ For the upper bounds in \Cref{thm:perm_threshold}(c),(d), $B_{\mathrm{std}}$ is 
 Since $\Lambda_{n,k+1}\subset\Lambda_{n,k}$, the existence of a nonzero vector satisfying \eqref{eq:col_feasible} is monotone in $k$, and the least $k$ for which $(\Lambda_{n,k}\cap\Pi(v))\setminus\{0\}=\emptyset$ is $U(n)$.
 
 Two independent implementations in \texttt{anc/} (\path{kstar_verify.py} and \path{kstar_enum_independent.py}) reproduce the upper bounds for $14\le n\le40$ (with floating-point integer programming in \path{kstar_crosscheck/} confirming $n\le33$), writing the certificate \path{kstar_certificates.json}: for each $n$ the reduced basis $B=\{b_0,\dots,b_{r-1}\}$ of $\Lambda_{n,k^*(n)}$, the exact squared Gram--Schmidt norms, and every nonzero lattice vector in the ball $\|\gamma\|_2^2\le R^2$ together with a violated instance $(p,J)$ of \eqref{eq:col_feasible}.
-With Gram--Schmidt orthogonal vectors $b_j = b_j^* + \sum_{i<j} \mu_{ji} b_i^*$, every nonzero $v = \sum_{j=0}^{r-1} x_j b_j \in \Lambda_{n,k^*(n)} \setminus \{0\}$ satisfies
+With Gram--Schmidt orthogonal vectors $b_j = b_j^* + \sum_{i<j} \mu_{ji} b_i^*$, any nonzero lattice vector $v = \sum_{j=0}^{r-1} x_j b_j \in \Lambda_{n,k^*(n)} \setminus \{0\}$ has a last nonzero integer coordinate $x_{i_{\max}}$ ($i_{\max} = \max\{i : x_i \ne 0\}$), whose orthogonal component alone contributes at least $\|b_{i_{\max}}^*\|_2^2$:
 \[
-\|v\|_2^2 = \sum_{i=0}^{r-1} \Bigl(x_i + \sum_{j>i} \mu_{ji} x_j\Bigr)^2 \|b_i^*\|_2^2 \ge x_{i_{\max}}^2 \|b_{i_{\max}}^*\|_2^2 \ge \min_{0\le i < r} \|b_i^*\|_2^2 ,
+\|v\|_2^2 = \sum_{i=0}^{r-1} \Bigl(x_i + \sum_{j>i} \mu_{ji} x_j\Bigr)^2 \|b_i^*\|_2^2 \ge x_{i_{\max}}^2 \|b_{i_{\max}}^*\|_2^2 \ge \min_{0\le i < r} \|b_i^*\|_2^2.
 \]
-where $i_{\max} = \max\{i : x_i \ne 0\}$.
-When $\min_i \|b_i^*\|_2^2 > R^2$, the ball contains no nonzero lattice vector; otherwise, Fincke--Pohst recursively enumerates integers $x_i$ with $(x_i - c_i)^2 \|b_i^*\|_2^2 \le \mathrm{rem}_i$ around the rational centres $c_i = -\sum_{j>i} \mu_{ji} x_j$, operating purely in exact rational arithmetic with zero rounding error.
+Consequently, whenever $\min_i \|b_i^*\|_2^2 > R^2$, the ball is immediately certified to contain no nonzero lattice vector; otherwise, Fincke--Pohst recursively enumerates all integer tuples with $(x_i - c_i)^2 \|b_i^*\|_2^2 \le \mathrm{rem}_i$ around the rational centres $c_i = -\sum_{j>i} \mu_{ji} x_j$, operating purely in exact rational arithmetic with zero rounding error.
 
 The standalone standard-library script \path{kstar_check_certificates.py} verifies both directions of \Cref{thm:perm_threshold}(c),(d) in under one second:
 for the upper bounds ($14\le n\le40$), it asserts strict integer types and dimensions, checks that each basis $B$ lies in $\Lambda_{n,k^*(n)}$ and has exact rational Gram determinant $\prod_{i=0}^{r-1}\|b_i^*\|_2^2=\det(B_{\mathrm{std}}B_{\mathrm{std}}^{\mathsf T})$ (certifying index $[\Lambda_{n,k^*(n)}:\mathrm{span}_\Z(B)]=1$), recomputes the exact Fincke--Pohst ball enumeration (matching the listed vectors at $n\in\{20,22,24,26,34,36,38\}$ and confirming emptiness for the remaining $16$ orders), and checks each violated instance $(p,J)$ of \eqref{eq:col_feasible};
@@ -30,6 +29,7 @@ Finally, \path{kstar_beyond40.py} (calling \path{kstar_upper_second/lattice.py},
 \label{sec:app_twin}
 
 We complete the proof of \Cref{prop:chain} in the remaining two residue regimes.
+In both cases, the core idea is the same as for $4\mid n$: we pair consecutive entry weights into signed \emph{dominoes} whose row-sum contributions cancel in alternating pairs, while reserving a small block of special entries (for $n\equiv2\pmod4$) or a bottom $K_0\times n$ zero-sum rectangle (for odd $n$) to absorb the parity mismatch.
 
 \begin{proof}[Proof of \Cref{prop:chain} for $n\equiv2\pmod4$]
 Let $n=2h$ with $h\ge9$ odd, $N=n^2$, $H=h$, $m=(h-1)/2$, and $D=h-7\ge2$ (even).
